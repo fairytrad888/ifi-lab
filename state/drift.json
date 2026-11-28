@@ -6,7 +6,7 @@
  },
  "E1_trigger_with_trend": {
   "ok": false,
-  "etfs": "REJECT",
+  "etfs": "PROMISING (not significant after correction)",
   "stocks": "ADOPT"
  }
 }
