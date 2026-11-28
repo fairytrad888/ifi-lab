@@ -190,3 +190,32 @@ week,symbol,group,group_state,reason,armed_week,acc_low,close,tag_ad_div,tag_tri
 2026-11-20,BTU,XLE,bullish,signal this week in a bullish group,2026-11-20,15.279999732971191,15.470000267028809,,,True,False
 2026-11-20,EIX,XLU,bullish,"group turned bullish, 8 weeks after the accumulation",2026-09-25,51.099998474121094,62.2400016784668,,,True,False
 2026-11-20,AAON,ITB,bullish,"group turned bullish, 1 week after the accumulation",2026-11-13,53.130001068115234,75.20999908447266,,,True,False
+2026-11-27,BFAM,XLY,bullish,signal this week in a bullish group,2026-11-27,49.04999923706055,53.369998931884766,,,True,False
+2026-11-27,CSCO,XLK,basing,signal this week in a basing group,2026-11-27,89.98999786376953,97.04000091552734,,,True,False
+2026-11-27,GLW,XLK,basing,"group turned basing, 1 week after the accumulation",2026-11-20,92.77999877929688,105.08000183105469,,,True,False
+2026-11-27,ANDE,XLP,bullish,signal this week in a bullish group,2026-11-27,42.34000015258789,43.369998931884766,,,True,False
+2026-11-27,SKYW,JETS,bullish,signal this week in a bullish group,2026-11-27,77.55999755859375,84.37000274658203,,,True,False
+2026-11-27,APTV,XLY,bullish,signal this week in a bullish group,2026-11-27,35.13999938964844,38.09000015258789,,,True,False
+2026-11-27,NEU,XLB,bullish,signal this week in a bullish group,2026-11-27,685.9600219726562,734.760009765625,,,True,False
+2026-11-27,FIS,XLF,bullish,signal this week in a bullish group,2026-11-27,25.649999618530273,28.209999084472656,,,True,False
+2026-11-27,JBL,XLK,basing,signal this week in a basing group,2026-11-27,213.22000122070312,235.91000366210938,,,True,False
+2026-11-27,MARA,XLK,basing,signal this week in a basing group,2026-11-27,4.920000076293945,5.590000152587891,,,True,False
+2026-11-27,ENPH,SMH,basing,signal this week in a basing group,2026-11-27,19.079999923706055,21.690000534057617,,,True,False
+2026-11-27,INTC,SMH,basing,signal this week in a basing group,2026-11-27,49.15999984741211,57.400001525878906,,,True,False
+2026-11-27,PLXS,XLK,basing,"group turned basing, 2 weeks after the accumulation",2026-11-13,177.13999938964844,194.6999969482422,,,True,False
+2026-11-27,DGII,XLK,basing,signal this week in a basing group,2026-11-27,50.70000076293945,55.75,,,True,False
+2026-11-27,BHE,XLK,basing,"group turned basing, 1 week after the accumulation",2026-11-20,52.72999954223633,58.06999969482422,,,True,False
+2026-11-27,DOCN,XLK,basing,"group turned basing, 1 week after the accumulation",2026-11-20,65.31999969482422,73.4800033569336,,,True,False
+2026-11-27,FLEX,XLK,basing,"group turned basing, 2 weeks after the accumulation",2026-11-13,60.93000030517578,69.7699966430664,,,True,False
+2026-11-27,SANM,XLK,basing,"group turned basing, 2 weeks after the accumulation",2026-11-13,126.3499984741211,145.22999572753906,,,True,False
+2026-11-27,VIAV,XLK,basing,"group turned basing, 3 weeks after the accumulation",2026-11-06,24.079999923706055,28.149999618530273,,,True,False
+2026-11-27,STX,XLK,basing,"group turned basing, 2 weeks after the accumulation",2026-11-13,432.0400085449219,509.6600036621094,,,True,False
+2026-11-27,WDC,XLK,basing,"group turned basing, 3 weeks after the accumulation",2026-11-06,244.77000427246094,292.1099853515625,,,True,False
+2026-11-27,MRVL,SMH,basing,signal this week in a basing group,2026-11-27,117.80000305175781,140.5399932861328,,,True,False
+2026-11-27,NVDA,SMH,basing,signal this week in a basing group,2026-11-27,124.5,150.49000549316406,,,True,False
+2026-11-27,MXL,SMH,basing,signal this week in a basing group,2026-11-27,36.970001220703125,44.83000183105469,,,True,False
+2026-11-27,SEDG,SMH,basing,signal this week in a basing group,2026-11-27,17.299999237060547,21.0,,,True,False
+2026-11-27,VSH,XLK,basing,"group turned basing, 2 weeks after the accumulation",2026-11-13,20.270000457763672,23.969999313354492,,,True,False
+2026-11-27,CIEN,XLK,basing,"group turned basing, 2 weeks after the accumulation",2026-11-13,216.8699951171875,256.5799865722656,,,True,False
+2026-11-27,LITE,XLK,basing,signal this week in a basing group,2026-11-27,430.2430114746094,514.6300048828125,,,True,False
+2026-11-27,COHR,XLK,basing,"group turned basing, 3 weeks after the accumulation",2026-11-06,160.22999572753906,223.7899932861328,,,True,False

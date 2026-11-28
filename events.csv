@@ -1212,3 +1212,122 @@ week,symbol,event
 2026-11-20,RSI,suppressed (alerted 2026-11-06): signal this week in a bullish group
 2026-11-20,SNDR,suppressed (alerted 2026-11-13): signal this week in a bullish group
 2026-11-20,WERN,suppressed (alerted 2026-11-13): signal this week in a bullish group
+2026-11-27,LNT,expired after 8 weeks
+2026-11-27,AEE,expired after 8 weeks
+2026-11-27,ATO,expired after 8 weeks
+2026-11-27,CCL,expired after 8 weeks
+2026-11-27,CMS,expired after 8 weeks
+2026-11-27,COST,expired after 8 weeks
+2026-11-27,DTE,expired after 8 weeks
+2026-11-27,DUK,expired after 8 weeks
+2026-11-27,EIX,expired after 8 weeks
+2026-11-27,EXC,expired after 8 weeks
+2026-11-27,PNW,expired after 8 weeks
+2026-11-27,PEG,expired after 8 weeks
+2026-11-27,ROL,expired after 8 weeks
+2026-11-27,SO,expired after 8 weeks
+2026-11-27,WEC,expired after 8 weeks
+2026-11-27,XEL,expired after 8 weeks
+2026-11-27,BURL,expired after 8 weeks
+2026-11-27,ESAB,expired after 8 weeks
+2026-11-27,IDA,expired after 8 weeks
+2026-11-27,SUI,expired after 8 weeks
+2026-11-27,XPO,expired after 8 weeks
+2026-11-27,ALHC,expired after 8 weeks
+2026-11-27,AVA,expired after 8 weeks
+2026-11-27,CRI,expired after 8 weeks
+2026-11-27,KAI,expired after 8 weeks
+2026-11-27,MWA,expired after 8 weeks
+2026-11-27,POOL,expired after 8 weeks
+2026-11-27,ALB,"armed: red accumulation + signals_trigger, accumulation_exit"
+2026-11-27,APTV,armed: red accumulation + accumulation_exit
+2026-11-27,ADM,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,AXON,armed: red accumulation + accumulation_exit
+2026-11-27,CARR,armed: red accumulation + accumulation_exit
+2026-11-27,CSCO,armed: red accumulation + accumulation_exit
+2026-11-27,C,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,COIN,armed: red accumulation + accumulation_exit
+2026-11-27,CMI,armed: red accumulation + accumulation_exit
+2026-11-27,FIS,armed: red accumulation + accumulation_exit
+2026-11-27,FCX,armed: red accumulation + accumulation_exit
+2026-11-27,INTC,armed: red accumulation + accumulation_exit
+2026-11-27,JBL,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,LITE,armed: red accumulation + accumulation_exit
+2026-11-27,MRVL,armed: red accumulation + accumulation_exit
+2026-11-27,NVDA,armed: red accumulation + accumulation_exit
+2026-11-27,HOOD,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,BROS,armed: red accumulation + accumulation_exit
+2026-11-27,BWA,armed: red accumulation + accumulation_exit
+2026-11-27,ENS,armed: red accumulation + accumulation_exit
+2026-11-27,GNTX,armed: red accumulation + accumulation_exit
+2026-11-27,HXL,armed: red accumulation + accumulation_exit
+2026-11-27,LEA,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,NEU,armed: red accumulation + accumulation_exit
+2026-11-27,PINS,armed: red accumulation + accumulation_exit
+2026-11-27,SLM,armed: red accumulation + accumulation_exit
+2026-11-27,STWD,armed: red accumulation + accumulation_exit
+2026-11-27,ANDE,armed: red accumulation + down9
+2026-11-27,BFAM,armed: red accumulation + accumulation_exit
+2026-11-27,BTU,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,DGII,armed: red accumulation + accumulation_exit
+2026-11-27,ENPH,armed: red accumulation + accumulation_exit
+2026-11-27,GNW,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,KALU,armed: red accumulation + accumulation_exit
+2026-11-27,LMAT,armed: red accumulation + accumulation_exit
+2026-11-27,MARA,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,MXL,armed: red accumulation + accumulation_exit
+2026-11-27,PBI,armed: red accumulation + accumulation_exit
+2026-11-27,PRLB,armed: red accumulation + accumulation_exit
+2026-11-27,RCUS,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,ROCK,armed: red accumulation + accumulation_exit
+2026-11-27,RSI,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,SEDG,armed: red accumulation + accumulation_exit
+2026-11-27,SKYW,armed: red accumulation + accumulation_exit
+2026-11-27,SNDR,armed: red accumulation + accumulation_exit
+2026-11-27,TRIP,"armed: red accumulation + ad_divergence, accumulation_exit"
+2026-11-27,WERN,"armed: red accumulation + down9, accumulation_exit"
+2026-11-27,COHR,"released: group turned basing, 3 weeks after the accumulation"
+2026-11-27,WDC,"released: group turned basing, 3 weeks after the accumulation"
+2026-11-27,VIAV,"released: group turned basing, 3 weeks after the accumulation"
+2026-11-27,CIEN,"released: group turned basing, 2 weeks after the accumulation"
+2026-11-27,FLEX,"released: group turned basing, 2 weeks after the accumulation"
+2026-11-27,STX,"released: group turned basing, 2 weeks after the accumulation"
+2026-11-27,SANM,"released: group turned basing, 2 weeks after the accumulation"
+2026-11-27,PLXS,"released: group turned basing, 2 weeks after the accumulation"
+2026-11-27,VSH,"released: group turned basing, 2 weeks after the accumulation"
+2026-11-27,ALB,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-11-27,CARR,suppressed (alerted 2026-11-20): signal this week in a bullish group
+2026-11-27,GLW,"released: group turned basing, 1 week after the accumulation"
+2026-11-27,BWA,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-11-27,DOCN,"released: group turned basing, 1 week after the accumulation"
+2026-11-27,LEA,suppressed (alerted 2026-11-20): signal this week in a bullish group
+2026-11-27,SLM,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-11-27,STWD,suppressed (alerted 2026-11-20): signal this week in a bullish group
+2026-11-27,BHE,"released: group turned basing, 1 week after the accumulation"
+2026-11-27,BTU,suppressed (alerted 2026-11-20): signal this week in a bullish group
+2026-11-27,GNW,suppressed (alerted 2026-11-20): signal this week in a bullish group
+2026-11-27,RCUS,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-11-27,ROCK,suppressed (alerted 2026-11-20): signal this week in a bullish group
+2026-11-27,RSI,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-11-27,SNDR,suppressed (alerted 2026-11-13): signal this week in a bullish group
+2026-11-27,WERN,suppressed (alerted 2026-11-13): signal this week in a bullish group
+2026-11-27,APTV,released: signal this week in a bullish group
+2026-11-27,CSCO,released: signal this week in a basing group
+2026-11-27,FIS,released: signal this week in a bullish group
+2026-11-27,INTC,released: signal this week in a basing group
+2026-11-27,JBL,released: signal this week in a basing group
+2026-11-27,LITE,released: signal this week in a basing group
+2026-11-27,MRVL,released: signal this week in a basing group
+2026-11-27,NVDA,released: signal this week in a basing group
+2026-11-27,BROS,suppressed (alerted 2026-10-30): signal this week in a bullish group
+2026-11-27,GNTX,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-11-27,NEU,released: signal this week in a bullish group
+2026-11-27,ANDE,released: signal this week in a bullish group
+2026-11-27,BFAM,released: signal this week in a bullish group
+2026-11-27,DGII,released: signal this week in a basing group
+2026-11-27,ENPH,released: signal this week in a basing group
+2026-11-27,LMAT,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-11-27,MARA,released: signal this week in a basing group
+2026-11-27,MXL,released: signal this week in a basing group
+2026-11-27,SEDG,released: signal this week in a basing group
+2026-11-27,SKYW,released: signal this week in a bullish group

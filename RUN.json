@@ -1,11 +1,12 @@
 {
- "week": "2026-11-20",
- "released": 57,
+ "week": "2026-11-27",
+ "released": 29,
  "pushed": 0,
- "armed_waiting": 50,
- "groups_ok": 23,
+ "armed_waiting": 48,
+ "groups_ok": 20,
  "groups": 36,
  "missing": [
+  "ACA",
   "BLFS",
   "CWEN-A",
   "HLX",
