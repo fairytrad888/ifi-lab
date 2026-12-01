@@ -910,7 +910,9 @@
   "daily|TSLA|2026-11-27 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|XBI|2026-11-27 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|XPH|2026-11-27 00:00|Playbook E4 anchor reclaim": "skipped",
-  "daily|XLC|2026-11-30 00:00|Playbook E4 anchor reclaim": "pending"
+  "daily|XLC|2026-11-30 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|FDX|2026-12-01 00:00|Playbook E4 anchor reclaim": "skipped",
+  "daily|IYT|2026-12-01 00:00|Playbook E4 anchor reclaim": "pending"
  },
  "status": {
   "E4_anchor_reclaim": "0.00%",
@@ -920,5 +922,5 @@
   "E4_anchor_reclaim": true,
   "E1_trigger_with_trend": false
  },
- "updated": "2026-12-01T10:51:51.113355+00:00"
+ "updated": "2026-12-01T21:49:14.094843+00:00"
 }

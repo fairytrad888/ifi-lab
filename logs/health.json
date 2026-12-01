@@ -1,11 +1,11 @@
 {
  "E4_anchor_reclaim": {
-  "live_signals": 138,
+  "live_signals": 140,
   "cancel_live": 0.0,
   "cancel_pre": 0.0,
-  "skip_live": 0.38405797101449274,
+  "skip_live": 0.38571428571428573,
   "skip_pre": 0.48059701492537316,
-  "stop_width_live": 0.0703670365416669,
+  "stop_width_live": 0.07054692502106148,
   "stop_width_pre": 0.07095498409784175,
   "ks": 0.5527477919528949,
   "ks_p": 4.499074249879444e-10,
