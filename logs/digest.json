@@ -1,12 +1,12 @@
 {
- "generated_utc": "2026-12-01 21:47",
+ "generated_utc": "2026-12-02 17:26",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-01",
   "stale": false,
   "still_stale": [],
   "check_failed": false,
-  "spy_last": "2026-12-01"
+  "spy_last": "2026-12-02"
  },
  "allocation": {
   "E4_anchor_reclaim": {
@@ -1178,15 +1178,15 @@
     "status": "pending",
     "fill_date": null,
     "fill": null,
-    "stop": 77.9808,
+    "stop": 77.9801,
     "target": null,
     "exit_date": null,
     "exit_reason": null,
     "r": null,
     "cancel_if_open_below": 78.85,
     "tag_stage": 3,
-    "tag_dist_anchor_atr": 0.1768,
-    "tag_stop_width": 0.0675,
+    "tag_dist_anchor_atr": 0.1765,
+    "tag_stop_width": 0.0676,
     "tag_spy_trend200": true,
     "tag_signals_same_day": 2,
     "f1_view": "take"
@@ -1419,22 +1419,8 @@
   "universe_rows": 913
  },
  "playbook_new": [],
- "alerts_this_run": [
-  "Paper fill: XLC E4 @ 109.25 stop 100.1479 target 136.5563",
-  "Paper skipped: FDX E4 (a trade from this setup is already open)",
-  "IWM daily: Stage -1 -> 2 | stage 2 score 1 | stop 258.0796 size 10",
-  "XLI daily: Stage 0 -> 2 | stage 2 score 1 | stop 155.6186 size 13",
-  "SPY h4: Stage 1 -> 2 | stage 2 score 3 | stop 707.3911 size 6",
-  "RSP h4: Stage 2 -> 3 | stage 3 score 4 | stop 213.7405 size 39",
-  "RSP h4: Anchor reclaimed | stage 3 score 4 | stop 213.7405 size 39",
-  "IWM h4: Stage 2 -> 3 | stage 3 score 4 | stop 265.9014 size 19",
-  "IWM h4: Anchor reclaimed | stage 3 score 4 | stop 265.9014 size 19",
-  "XLB h4: Stage 3 -> 2 | stage 2 score 2 | stop 51.0026 size 272",
-  "XLB h4: Anchor lost | stage 2 score 2 | stop 51.0026 size 272",
-  "XLE h4: Stage 0 -> 2 | stage 2 score 3 | stop 60.3824 size 70",
-  "VST h4: Stage 1 -> 2 | stage 2 score 3 | stop 118.375 size 15"
- ],
- "alerts_last_7d": 80,
+ "alerts_this_run": [],
+ "alerts_last_7d": 62,
  "candidates": [
   {
    "id": "L1",
