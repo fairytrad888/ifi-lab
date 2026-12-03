@@ -740,7 +740,7 @@
   "daily|IYZ|2026-10-01 00:00|Playbook E1 trigger with trend": "closed",
   "daily|SCHW|2026-10-01 00:00|Playbook E1 trigger with trend": "closed",
   "daily|IWM|2026-10-02 00:00|Playbook E1 trigger with trend": "closed",
-  "daily|KRE|2026-10-02 00:00|Playbook E1 trigger with trend": "open",
+  "daily|KRE|2026-10-02 00:00|Playbook E1 trigger with trend": "closed",
   "daily|RSP|2026-10-02 00:00|Playbook E1 trigger with trend": "closed",
   "daily|TXN|2026-10-02 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|EWC|2026-10-05 00:00|Playbook E1 trigger with trend": "closed",
@@ -913,13 +913,15 @@
   "daily|XLC|2026-11-30 00:00|Playbook E4 anchor reclaim": "open",
   "daily|FDX|2026-12-01 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|IYT|2026-12-01 00:00|Playbook E4 anchor reclaim": "open",
-  "daily|BMY|2026-12-02 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|EWU|2026-12-02 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|PLTR|2026-12-02 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|PWR|2026-12-02 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|RSP|2026-12-02 00:00|Playbook E4 anchor reclaim": "pending",
+  "daily|BMY|2026-12-02 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|EWU|2026-12-02 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|PLTR|2026-12-02 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|PWR|2026-12-02 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|RSP|2026-12-02 00:00|Playbook E4 anchor reclaim": "open",
   "daily|RTX|2026-12-02 00:00|Playbook E4 anchor reclaim": "skipped",
-  "daily|TMUS|2026-12-02 00:00|Playbook E4 anchor reclaim": "skipped"
+  "daily|TMUS|2026-12-02 00:00|Playbook E4 anchor reclaim": "skipped",
+  "daily|ITA|2026-12-03 00:00|Playbook E4 anchor reclaim": "pending",
+  "daily|XLI|2026-12-03 00:00|Playbook E4 anchor reclaim": "pending"
  },
  "status": {
   "E4_anchor_reclaim": "0.00%",
@@ -929,5 +931,5 @@
   "E4_anchor_reclaim": true,
   "E1_trigger_with_trend": false
  },
- "updated": "2026-12-03T02:55:54.008768+00:00"
+ "updated": "2026-12-03T21:34:14.452996+00:00"
 }
