@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-04 04:42",
+ "generated_utc": "2026-12-04 11:02",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-03",
@@ -49,7 +49,7 @@
   "E4_anchor_reclaim": {
    "live_signals": 149,
    "skip_live": 0.3758,
-   "skip_pre": 0.4806,
+   "skip_pre": 0.482,
    "stop_width_live": 0.0702,
    "stop_width_pre": 0.071,
    "ks_p": 0.0,
@@ -1570,7 +1570,7 @@
   ],
   "live_closed_n": 44,
   "live_signals_n": 162,
-  "universe_rows": 922
+  "universe_rows": 920
  },
  "playbook_new": [],
  "alerts_this_run": [],
@@ -1680,9 +1680,9 @@
    "slice": "E1 all",
    "n": 9,
    "mean_r": -1.0628,
-   "n_random": 347,
-   "random_r": -0.6315,
-   "edge": -0.4313
+   "n_random": 343,
+   "random_r": -0.6242,
+   "edge": -0.4386
   },
   {
    "slice": "E1 etfs",
@@ -1696,17 +1696,17 @@
    "slice": "E1 stocks",
    "n": 1,
    "mean_r": -1.009,
-   "n_random": 211,
-   "random_r": -0.6019,
-   "edge": -0.4071
+   "n_random": 207,
+   "random_r": -0.5892,
+   "edge": -0.4198
   },
   {
    "slice": "E4 all",
    "n": 35,
    "mean_r": -1.049,
-   "n_random": 347,
-   "random_r": -0.6315,
-   "edge": -0.4175
+   "n_random": 343,
+   "random_r": -0.6242,
+   "edge": -0.4248
   },
   {
    "slice": "E4 etfs",
@@ -1720,9 +1720,9 @@
    "slice": "E4 stocks",
    "n": 17,
    "mean_r": -1.0349,
-   "n_random": 211,
-   "random_r": -0.6019,
-   "edge": -0.4331
+   "n_random": 207,
+   "random_r": -0.5892,
+   "edge": -0.4457
   },
   {
    "slice": "all setups, core symbols",
@@ -1736,17 +1736,17 @@
    "slice": "all setups, extended symbols",
    "n": 27,
    "mean_r": -1.0699,
-   "n_random": 195,
-   "random_r": -0.4737,
-   "edge": -0.5962
+   "n_random": 191,
+   "random_r": -0.4574,
+   "edge": -0.6126
   },
   {
    "slice": "all setups",
    "n": 44,
    "mean_r": -1.0518,
-   "n_random": 347,
-   "random_r": -0.6315,
-   "edge": -0.4203
+   "n_random": 343,
+   "random_r": -0.6242,
+   "edge": -0.4276
   }
  ],
  "shadow_books": {
