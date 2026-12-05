@@ -35,6 +35,7 @@
   "daily|KO|2025-11-07 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|BMY|2025-11-11 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|MCD|2025-11-11 00:00|Playbook E4 anchor reclaim": "skipped",
+  "daily|MDT|2025-11-11 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|XLRE|2025-11-11 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|COF|2025-11-12 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|DE|2025-11-12 00:00|Playbook E4 anchor reclaim": "closed",
@@ -542,6 +543,7 @@
   "daily|XLY|2026-07-06 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|ADBE|2026-07-07 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|DUK|2026-07-07 00:00|Playbook E4 anchor reclaim": "skipped",
+  "daily|MDT|2026-07-07 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|PLD|2026-07-07 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|PLTR|2026-07-07 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|PYPL|2026-07-07 00:00|Playbook E4 anchor reclaim": "skipped",
@@ -918,8 +920,10 @@
   "daily|RSP|2026-12-02 00:00|Playbook E4 anchor reclaim": "open",
   "daily|RTX|2026-12-02 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|TMUS|2026-12-02 00:00|Playbook E4 anchor reclaim": "skipped",
-  "daily|ITA|2026-12-03 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|XLI|2026-12-03 00:00|Playbook E4 anchor reclaim": "pending"
+  "daily|ITA|2026-12-03 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|XLI|2026-12-03 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|DE|2026-12-04 00:00|Playbook E4 anchor reclaim": "pending",
+  "daily|EWU|2026-12-04 00:00|Playbook E4 anchor reclaim": "skipped"
  },
  "status": {
   "E4_anchor_reclaim": "0.00%",
@@ -929,5 +933,5 @@
   "E4_anchor_reclaim": true,
   "E1_trigger_with_trend": false
  },
- "updated": "2026-12-04T11:05:09.012788+00:00"
+ "updated": "2026-12-05T03:40:23.759573+00:00"
 }
