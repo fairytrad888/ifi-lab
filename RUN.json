@@ -1,15 +1,18 @@
 {
- "week": "2026-11-27",
+ "week": "2026-12-04",
  "released": 29,
  "pushed": 0,
- "armed_waiting": 48,
- "groups_ok": 20,
+ "armed_waiting": 25,
+ "groups_ok": 21,
  "groups": 36,
  "missing": [
   "ACA",
+  "AES",
   "BLFS",
   "CWEN-A",
+  "DV",
   "HLX",
+  "HZO",
   "INDV",
   "LEG",
   "LXP",
@@ -17,6 +20,8 @@
   "QRVO",
   "RAMP",
   "TCBI",
+  "TECH",
+  "VAL",
   "VYLR"
  ],
  "notes": [

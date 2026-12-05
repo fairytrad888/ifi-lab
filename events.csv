@@ -1331,3 +1331,77 @@ week,symbol,event
 2026-11-27,MXL,released: signal this week in a basing group
 2026-11-27,SEDG,released: signal this week in a basing group
 2026-11-27,SKYW,released: signal this week in a bullish group
+2026-12-04,YELP,expired after 8 weeks
+2026-12-04,CPT,expired after 8 weeks
+2026-12-04,CASY,expired after 8 weeks
+2026-12-04,HSY,expired after 8 weeks
+2026-12-04,HII,expired after 8 weeks
+2026-12-04,NKE,expired after 8 weeks
+2026-12-04,PCG,expired after 8 weeks
+2026-12-04,O,expired after 8 weeks
+2026-12-04,UDR,expired after 8 weeks
+2026-12-04,VMC,expired after 8 weeks
+2026-12-04,WM,expired after 8 weeks
+2026-12-04,BYD,expired after 8 weeks
+2026-12-04,ELS,expired after 8 weeks
+2026-12-04,NNN,expired after 8 weeks
+2026-12-04,OGS,expired after 8 weeks
+2026-12-04,SMG,expired after 8 weeks
+2026-12-04,AMTM,expired after 8 weeks
+2026-12-04,CALM,expired after 8 weeks
+2026-12-04,EPRT,expired after 8 weeks
+2026-12-04,NTST,expired after 8 weeks
+2026-12-04,YOU,expired after 8 weeks
+2026-12-04,GLPI,disarmed: weekly close below the accumulation low
+2026-12-04,DAN,disarmed: weekly close below the accumulation low
+2026-12-04,HUBG,disarmed: weekly close below the accumulation low
+2026-12-04,COIN,disarmed: weekly close below the accumulation low
+2026-12-04,LMAT,disarmed: weekly close below the accumulation low
+2026-12-04,DDOG,armed: red accumulation + accumulation_exit
+2026-12-04,FFIV,armed: red accumulation + accumulation_exit
+2026-12-04,FIS,"armed: red accumulation + ad_divergence, accumulation_exit"
+2026-12-04,ORCL,armed: red accumulation + down9
+2026-12-04,TWLO,armed: red accumulation + accumulation_exit
+2026-12-04,CTVA,armed: red accumulation + accumulation_exit
+2026-12-04,GNTX,"armed: red accumulation + signals_trigger, accumulation_exit"
+2026-12-04,LOPE,armed: red accumulation + accumulation_exit
+2026-12-04,ANDE,"armed: red accumulation + down9, accumulation_exit"
+2026-12-04,FHB,armed: red accumulation + accumulation_exit
+2026-12-04,GNL,"armed: red accumulation + signals_trigger, down9, accumulation_exit"
+2026-12-04,QDEL,armed: red accumulation + accumulation_exit
+2026-12-04,RSI,"armed: red accumulation + signals_trigger, down9, accumulation_exit"
+2026-12-04,STRA,armed: red accumulation + accumulation_exit
+2026-12-04,EFX,"released: group turned bullish, 8 weeks after the accumulation"
+2026-12-04,OTIS,"released: group turned bullish, 8 weeks after the accumulation"
+2026-12-04,PNR,"released: group turned bullish, 8 weeks after the accumulation"
+2026-12-04,HAYW,"released: group turned bullish, 8 weeks after the accumulation"
+2026-12-04,WSO,"released: group turned bullish, 7 weeks after the accumulation"
+2026-12-04,WSC,"released: group turned bullish, 6 weeks after the accumulation"
+2026-12-04,CAR,"released: group turned bullish, 5 weeks after the accumulation"
+2026-12-04,RBC,"released: group turned bullish, 4 weeks after the accumulation"
+2026-12-04,FIX,"released: group turned bullish, 3 weeks after the accumulation"
+2026-12-04,IESC,"released: group turned bullish, 3 weeks after the accumulation"
+2026-12-04,NVT,"released: group turned bullish, 3 weeks after the accumulation"
+2026-12-04,STRL,"released: group turned bullish, 3 weeks after the accumulation"
+2026-12-04,CAT,"released: group turned bullish, 2 weeks after the accumulation"
+2026-12-04,AIT,"released: group turned bullish, 2 weeks after the accumulation"
+2026-12-04,CRS,"released: group turned bullish, 2 weeks after the accumulation"
+2026-12-04,MLI,"released: group turned bullish, 2 weeks after the accumulation"
+2026-12-04,VMI,"released: group turned bullish, 2 weeks after the accumulation"
+2026-12-04,ALG,"released: group turned bullish, 2 weeks after the accumulation"
+2026-12-04,GNL,suppressed (alerted 2026-11-20): signal this week in a bullish group
+2026-12-04,KMT,"released: group turned bullish, 2 weeks after the accumulation"
+2026-12-04,RSI,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-12-04,SXI,"released: group turned bullish, 2 weeks after the accumulation"
+2026-12-04,CMI,"released: group turned bullish, 1 week after the accumulation"
+2026-12-04,FIS,suppressed (alerted 2026-11-27): signal this week in a bullish group
+2026-12-04,ENS,"released: group turned bullish, 1 week after the accumulation"
+2026-12-04,GNTX,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-12-04,ANDE,suppressed (alerted 2026-11-27): signal this week in a bullish group
+2026-12-04,PBI,"released: group turned bullish, 1 week after the accumulation"
+2026-12-04,PRLB,"released: group turned bullish, 1 week after the accumulation"
+2026-12-04,FFIV,released: signal this week in a basing group
+2026-12-04,CTVA,released: signal this week in a bullish group
+2026-12-04,LOPE,released: signal this week in a bullish group
+2026-12-04,QDEL,released: signal this week in a bullish group
+2026-12-04,STRA,released: signal this week in a bullish group
