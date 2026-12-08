@@ -1,0 +1,57 @@
+# IFI reversal learner (Dec 8, 2026). Weekly: flag stocks with accumulation candles, learn which chart character and
+# macro landscape go with a reversal up. Reads weekscan's definitions; writes only to the branch `revlearn-results`.
+version: 1
+
+history: "20y"                 # daily bars from Yahoo, resampled to weeks ending Friday (events from ~2008)
+min_weekly_bars: 160           # an event needs this much weekly history (104-week lookbacks + indicator warm-up)
+
+events:                        # the live weekscan v1.1 arm event, without the group release (group state is a feature)
+  window_weeks: 4
+  pair_signals: [signals_trigger, ad_divergence, matrix_divergence, down9, accumulation_exit]
+  block_weeks: 8               # one event per stock per 8 weeks (as weekscan's repeat block)
+
+outcome:                       # what "a reversal up" means (fixed; changing it starts a new model version)
+  entry: next_open             # the first daily open after the event Friday
+  stop: weekly_close           # exit when a weekly close is below the event window's lowest low (T2 ST_WK)
+  min_risk_atr: 1.0            # the target uses risk = max(entry - stop, 1.0 x weekly ATR14)
+  target_r: 2.0                # label 1 = a weekly high reaches entry + 2 x risk before the stop exit ...
+  horizon_weeks: 13            # ... within 13 weeks; a week that hits both counts as the stop (conservative)
+  cost_per_side: 0.001
+
+embargo:                       # held out so the T2 holdout (R007 sets S3 + E) stays unseen. Their live flags are still
+  sets_file_env: R007_SETS     # reported; they never enter training, the knowledge table or the backtest numbers.
+  sets: [S3, E]
+  live_from: "2026-12-04"      # their events from this week on are new data: scored in the live ledger, never trained on
+
+learn:
+  first_test_year: 2013        # walk-forward: each year is predicted by a model trained only on outcomes known before it
+  eval_years: 6                # the trust gate reads the last 6 walk-forward years
+  min_train_events: 400
+  gate:                        # the learned probability is shown as "trusted" only if, on the eval years:
+    brier_skill_min: 0.0       #   it beats the running base rate (Brier skill > 0), and
+    auc_ci_low_min: 0.5        #   the week-cluster bootstrap 90% CI of the AUC is above 0.5
+  bootstrap: 400
+  seed: 20261208
+
+knowledge:                     # the "what it has learned" table: one condition vs the rest
+  min_share: 0.15              # each side holds >= 15% of events
+  min_lift_pp: 3.0             # success-rate gap of at least 3 percentage points
+  confirm_min_forward: 150     # a frozen finding is "confirmed" after >= 150 forward events with one-sided p < 0.05
+
+report:
+  top: 15                      # candidates listed with their reasons
+  push_top: 8
+
+macro:                         # Yahoo symbols (missing ones are skipped and the feature left blank)
+  spx: SPY
+  vix: ^VIX
+  vix3m: ^VIX3M
+  tnx: ^TNX
+  irx: ^IRX
+  hyg: HYG
+  ief: IEF
+  usd: UUP
+  copper: HG=F
+  gold: GC=F
+  rsp: RSP
+  iwm: IWM

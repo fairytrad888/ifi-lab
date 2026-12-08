@@ -1,0 +1,98 @@
+name: Weekly reversal learner
+
+# Flags this week's accumulation events and learns which chart character and macro landscape go with a reversal up.
+# Separate from the frozen IFI Lab, the Eye Lab, R007 and the weekly scan:
+#  - its own schedule (Saturday 16:40 UTC, after the weekly scan) and concurrency group
+#  - it never commits to the default branch (results go to the branch `revlearn-results`)
+#  - it reads the R007 symbol sets from `r007-results` only to keep S3 + E (the T2 holdout) out of learning
+#  - the checkout must be untouched after the run (isolation check)
+
+on:
+  schedule:
+    - cron: "40 16 * * 6"
+  workflow_dispatch:
+    inputs:
+      push:
+        description: "Send the phone push (ntfy)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: revlearn
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Output folder outside the checkout
+        run: |
+          echo "REVLEARN_OUT=$RUNNER_TEMP/revlearn-results" >> "$GITHUB_ENV"
+          echo "R007_SETS=$RUNNER_TEMP/r007_universe_sets.csv" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r revlearn/requirements.txt
+
+      - name: Guard window (not while the prior system downloads or commits)
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import sys
+          n = datetime.now(timezone.utc); hm = n.hour * 60 + n.minute; d = n.weekday()
+          wins = [((0,1,2,3,4), 21*60+45, 23*60+15), ((1,2,3,4,5), 3*60, 4*60+15), ((5,), 11*60+45, 13*60+45)]
+          hit = [w for w in wins if d in w[0] and w[1] <= hm < w[2]]
+          print("window:", "inside a prior-system window" if hit else "clear"); sys.exit(1 if hit else 0)
+          PY
+
+      - name: R007 symbol sets (embargo list for the T2 holdout)
+        run: |
+          git fetch --depth 1 origin r007-results
+          git show FETCH_HEAD:universe_sets.csv > "$R007_SETS"
+          python -c "import pandas as pd, os; s = pd.read_csv(os.environ['R007_SETS']); print(s['set'].value_counts().to_dict())"
+
+      - name: Results branch (separate from the default branch)
+        run: |
+          git config user.name "revlearn-bot"
+          git config user.email "revlearn-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin revlearn-results >/dev/null; then
+            git fetch --depth 1 origin revlearn-results
+            git worktree add "$REVLEARN_OUT" FETCH_HEAD
+            git -C "$REVLEARN_OUT" checkout -B revlearn-results
+          else
+            git worktree add --detach "$REVLEARN_OUT"
+            git -C "$REVLEARN_OUT" checkout --orphan revlearn-results
+            git -C "$REVLEARN_OUT" rm -rfq . || true
+            git -C "$REVLEARN_OUT" clean -fdq
+          fi
+
+      - name: Tests
+        run: python revlearn/tests/test_revlearn.py
+
+      - name: Weekly learn and flag
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.push }}" = "false" ]; then
+            python -m revlearn.run --no-push
+          else
+            python -m revlearn.run
+          fi
+
+      - name: Isolation check (the checkout must be untouched)
+        run: |
+          CHANGES=$(git status --porcelain --ignored=no | grep -v '^?? revlearn/_out/' || true)
+          if [ -n "$CHANGES" ]; then echo "ISOLATION BREACH:"; echo "$CHANGES"; exit 1; fi
+          echo "checkout untouched"
+
+      - name: Push results to revlearn-results
+        run: |
+          cd "$REVLEARN_OUT"
+          git add -A
+          git commit -qm "Reversal learner $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nothing to commit"; exit 0; }
+          git push origin revlearn-results
