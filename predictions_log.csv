@@ -1,0 +1,10 @@
+week,symbol,model_version,champion,trusted,prob,base_rate,group_gate_open,embargoed,logged_utc
+2026-12-04,TWLO,d62a0740a52d,boosted_trees,False,0.3094,0.3327,0,False,2026-12-08 23:25
+2026-12-04,CTVA,d62a0740a52d,boosted_trees,False,0.3031,0.3327,1,False,2026-12-08 23:25
+2026-12-04,DDOG,d62a0740a52d,boosted_trees,False,0.3031,0.3327,0,False,2026-12-08 23:25
+2026-12-04,FHB,d62a0740a52d,boosted_trees,False,0.3031,0.3327,0,True,2026-12-08 23:25
+2026-12-04,FFIV,d62a0740a52d,boosted_trees,False,0.3031,0.3327,1,True,2026-12-08 23:25
+2026-12-04,LOPE,d62a0740a52d,boosted_trees,False,0.3031,0.3327,1,True,2026-12-08 23:25
+2026-12-04,ORCL,d62a0740a52d,boosted_trees,False,0.3031,0.3327,0,False,2026-12-08 23:25
+2026-12-04,QDEL,d62a0740a52d,boosted_trees,False,0.3031,0.3327,1,False,2026-12-08 23:25
+2026-12-04,STRA,d62a0740a52d,boosted_trees,False,0.3031,0.3327,1,False,2026-12-08 23:25

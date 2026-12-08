@@ -1,0 +1,37 @@
+{
+ "week": "2026-12-04",
+ "version": "d62a0740a52d",
+ "events_total": 4818,
+ "learnable": 4515,
+ "candidates": 9,
+ "champion": "boosted_trees",
+ "trusted": false,
+ "brier_skill": -0.020026417449342748,
+ "auc": 0.5732687176778175,
+ "frozen_findings": 9,
+ "logged_now": 9,
+ "week_was_logged": false,
+ "live": {
+  "logged": 9,
+  "weeks": 1,
+  "resolved": 0
+ },
+ "missing": [
+  "ACA",
+  "BLFS",
+  "DV",
+  "HLX",
+  "HZO",
+  "INDV",
+  "LXP",
+  "PCRX",
+  "QRVO",
+  "RAMP",
+  "VYLR"
+ ],
+ "notes": [
+  "embargo: 272 symbols of R007 sets S3+E kept out of learning"
+ ],
+ "pushed": 0,
+ "push": "push skipped: NTFY_TOPIC not set"
+}

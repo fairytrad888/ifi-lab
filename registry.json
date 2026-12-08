@@ -1,0 +1,182 @@
+{
+ "vix_term>=0.9626": {
+  "id": "vix_term>=0.9626",
+  "feature": "vix_term",
+  "op": ">=",
+  "value": 0.9625912549283687,
+  "text": "VIX / VIX3M (backwardation > 1): high third (\u2265 0.963)",
+  "kind": "macro",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 17.03,
+  "discovery_ci90_pp": [
+   9.32,
+   24.05
+  ],
+  "discovery_n": 4515,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "univ_red_share>=0.02921": {
+  "id": "univ_red_share>=0.02921",
+  "feature": "univ_red_share",
+  "op": ">=",
+  "value": 0.02920723226703755,
+  "text": "share of stocks printing a red accumulation bar: high third (\u2265 0.0292)",
+  "kind": "macro",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 14.18,
+  "discovery_ci90_pp": [
+   6.17,
+   21.17
+  ],
+  "discovery_n": 4515,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "spy_ret_13w<=-0.04414": {
+  "id": "spy_ret_13w<=-0.04414",
+  "feature": "spy_ret_13w",
+  "op": "<=",
+  "value": -0.04413782174029934,
+  "text": "SPY 13-week return: low third (\u2264 -0.0441)",
+  "kind": "macro",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 11.4,
+  "discovery_ci90_pp": [
+   3.33,
+   19.79
+  ],
+  "discovery_n": 4515,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "vix>=23.43": {
+  "id": "vix>=23.43",
+  "feature": "vix",
+  "op": ">=",
+  "value": 23.43000030517578,
+  "text": "VIX: high third (\u2265 23.4)",
+  "kind": "macro",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 11.32,
+  "discovery_ci90_pp": [
+   3.16,
+   19.78
+  ],
+  "discovery_n": 4515,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "copper_gold_13w<=-0.07898": {
+  "id": "copper_gold_13w<=-0.07898",
+  "feature": "copper_gold_13w",
+  "op": "<=",
+  "value": -0.0789796135826665,
+  "text": "copper/gold 13-week change: low third (\u2264 -0.079)",
+  "kind": "macro",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 10.5,
+  "discovery_ci90_pp": [
+   3.22,
+   17.8
+  ],
+  "discovery_n": 4515,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "spy_dd_52w<=-0.08222": {
+  "id": "spy_dd_52w<=-0.08222",
+  "feature": "spy_dd_52w",
+  "op": "<=",
+  "value": -0.0822203488348946,
+  "text": "SPY drawdown from its 52-week high: low third (\u2264 -0.0822)",
+  "kind": "macro",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 10.04,
+  "discovery_ci90_pp": [
+   1.82,
+   18.62
+  ],
+  "discovery_n": 4515,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "yield10_chg_13w<=-0.146": {
+  "id": "yield10_chg_13w<=-0.146",
+  "feature": "yield10_chg_13w",
+  "op": "<=",
+  "value": -0.14599990844726562,
+  "text": "10-year yield 13-week change: low third (\u2264 -0.146)",
+  "kind": "macro",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 9.09,
+  "discovery_ci90_pp": [
+   1.17,
+   17.11
+  ],
+  "discovery_n": 4515,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "vix_pct_52w>=0.8654": {
+  "id": "vix_pct_52w>=0.8654",
+  "feature": "vix_pct_52w",
+  "op": ">=",
+  "value": 0.8653846153846154,
+  "text": "VIX 52-week percentile: high third (\u2265 0.865)",
+  "kind": "macro",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 8.44,
+  "discovery_ci90_pp": [
+   0.54,
+   16.75
+  ],
+  "discovery_n": 4515,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "breadth_stage2>=0.4": {
+  "id": "breadth_stage2>=0.4",
+  "feature": "breadth_stage2",
+  "op": ">=",
+  "value": 0.4,
+  "text": "group stage-2 breadth: high third (\u2265 0.4)",
+  "kind": "chart",
+  "direction": -1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": -8.37,
+  "discovery_ci90_pp": [
+   -13.32,
+   -3.44
+  ],
+  "discovery_n": 4515,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ }
+}

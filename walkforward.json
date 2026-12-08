@@ -1,0 +1,109 @@
+{
+ "version": "d62a0740a52d",
+ "features": [
+  "close_loc",
+  "upper_wick_rng",
+  "body_atr",
+  "range_atr",
+  "c1_decisive",
+  "c2_rejection_wick",
+  "c3_prior_held",
+  "first_accumulation",
+  "c4_new_2y_low",
+  "gap_down_20d",
+  "c5_unrepaired_gap",
+  "c7_exhaustion",
+  "down_count",
+  "above_sma40",
+  "sma40_slope_13w",
+  "dist_sma40_atr",
+  "depth_2y",
+  "ret_13w",
+  "ret_52w",
+  "vol_surge",
+  "rsi",
+  "stage",
+  "dist_anchor_atr",
+  "dist_line_atr",
+  "stop_pct",
+  "stop_atr",
+  "atr_pct",
+  "f_signals_trigger",
+  "f_ad_divergence",
+  "f_matrix_divergence",
+  "f_down9",
+  "f_accumulation_exit",
+  "n_types",
+  "red_age",
+  "flow_min",
+  "group_state_code",
+  "sector_state_code",
+  "group_gate_open",
+  "breadth_acc",
+  "breadth_stage2",
+  "c6_group_at_ma",
+  "group_dist_line",
+  "group_ret_13w",
+  "leader",
+  "spy_dd_52w",
+  "spy_above_sma40",
+  "spy_sma40_slope",
+  "spy_ret_13w",
+  "spy_ret_4w",
+  "vix",
+  "vix_pct_52w",
+  "vix_chg_4w",
+  "vix_term",
+  "yield10_chg_13w",
+  "curve_10y_3m",
+  "credit_13w",
+  "copper_gold_13w",
+  "equal_weight_13w",
+  "small_caps_13w",
+  "usd_13w",
+  "univ_red_share",
+  "univ_above_sma40"
+ ],
+ "eval_years": [
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "n_eval": 2438,
+ "base_rate_eval": 0.32608695652173914,
+ "models": {
+  "logistic": {
+   "brier_skill": -0.10300195484660102,
+   "auc": 0.4958822831375342,
+   "auc_ci90": [
+    0.44149941935339954,
+    0.5542221151298912
+   ],
+   "top_quintile_rate": 0.3360655737704918,
+   "bottom_quintile_rate": 0.2997946611909651,
+   "skill_by_half": [
+    -0.17469853016877734,
+    -0.0318809272247218
+   ]
+  },
+  "boosted_trees": {
+   "brier_skill": -0.020026417449342748,
+   "auc": 0.5732687176778175,
+   "auc_ci90": [
+    0.5045564141242064,
+    0.6278289146125531
+   ],
+   "top_quintile_rate": 0.47950819672131145,
+   "bottom_quintile_rate": 0.30390143737166325,
+   "skill_by_half": [
+    -0.03354081940524045,
+    -0.006620503003924805
+   ]
+  }
+ },
+ "champion": "boosted_trees",
+ "trusted": false
+}
