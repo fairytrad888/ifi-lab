@@ -10,6 +10,8 @@ w_defend (buyers defending with a W / double bottom and a higher low), a status 
   W complete         after the higher low, a weekly close above P: buyers defended (the check box)
 defending_bar: green week, close in the top 40% of its range, volume above its 20-week average (latest week, and the
   count since the window start).
+confirm_week: on the week ending `confirm_by`, a green weekly close (close > open) above the prior week's close and
+  above the stop = confirmed ("strong" if it also closes above the prior week's high); before that week: pending.
 monthly_green: the month's close above its open with volume >= monthly_min_volume (last completed month and month to date).
 """
 from __future__ import annotations
@@ -97,6 +99,22 @@ def defending_bar(w: pd.DataFrame, start: pd.Timestamp) -> dict:
             "green": bool(c.iloc[-1] > o.iloc[-1]), "week": str(last.date())}
 
 
+def confirm_week(w: pd.DataFrame, by: pd.Timestamp, stop: float) -> dict:
+    by = pd.Timestamp(by)
+    if w.index[-1] < by:
+        return {"confirm": "pending", "confirm_detail": f"graded on the week ending {by.date()}"}
+    if by not in w.index:
+        return {"confirm": "no bar", "confirm_detail": f"no weekly bar for {by.date()}"}
+    k = w.index.get_loc(by)
+    o, h, c = w["open"].iloc[k], w["high"].iloc[k - 1], w["close"].iloc[k]
+    pc = w["close"].iloc[k - 1]
+    ok = c > o and c > pc and c >= stop
+    strong = ok and c > h
+    return {"confirm": "confirmed (strong)" if strong else "confirmed" if ok else "not confirmed",
+            "confirm_detail": f"week {by.date()}: {o:.2f} → {c:.2f} ({'green' if c > o else 'red'}), prior close {pc:.2f}, "
+                              f"prior high {h:.2f}"}
+
+
 def monthly_green(daily: pd.DataFrame, min_vol: float, now) -> dict:
     d = daily[daily.index < pd.Timestamp(now.date())]
     m = d.resample("ME").agg({"open": "first", "close": "last", "volume": "sum"}).dropna()
@@ -141,6 +159,8 @@ def check(daily: dict, now) -> list[dict]:
             r.update(w="invalidated", detail=f"weekly close {w['close'].iloc[-1]:.2f} below the stop {e['stop']:.2f}")
         if "defending_bar" in e["checks"] or "w_defend" in e["checks"]:
             r.update(defending_bar(w, start))
+        if "confirm_week" in e["checks"]:
+            r.update(confirm_week(w, e["confirm_by"], e["stop"]))
         if "monthly_green" in e["checks"]:
             r.update(monthly_green(d, e.get("monthly_min_volume", 0), now))
         rows.append(r)
@@ -151,7 +171,8 @@ def report(rows: list[dict]) -> list[str]:
     if not rows:
         return []
     L = ["", "## Watchlist: next check box", "",
-         "| stock | close | stop | W (buyers defending) | defending bar | monthly | note |", "|---|---|---|---|---|---|---|"]
+         "| stock | close | stop | W (buyers defending) | defending bar | confirmation / monthly | note |",
+         "|---|---|---|---|---|---|---|"]
     for r in rows:
         w = f"**{r['w']}**: {r.get('detail', '')}" if "w_defend" in r["checks"] or r.get("w") == "invalidated" else ""
         db = ""
@@ -164,6 +185,8 @@ def report(rows: list[dict]) -> list[str]:
             mo = "; ".join(x for x in (
                 (f"{r['last_month']}: {'**met**' if r['last_month_met'] else 'not met'}, {r['last_month_detail']}"
                  if "last_month" in r else ""), (f"month to date: {r['mtd_detail']}" if "mtd_detail" in r else "")) if x)
+        if "confirm" in r:
+            mo = f"**{r['confirm']}**: {r['confirm_detail']}" + (f"; {mo}" if mo else "")
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | {r['stop']:.2f} | {w} | {db} | {mo} | "
                  f"{r['note']} |")
     return L
@@ -177,6 +200,8 @@ def push_lines(rows: list[dict]) -> list[str]:
             bits.append(f"W: {r['w']}")
         if r.get("bar_this_week"):
             bits.append("defending bar this week")
+        if "confirm" in r:
+            bits.append(f"confirmation {r['confirm']}")
         if "monthly_green" in r["checks"] and "last_month_met" in r:
             bits.append(f"{r['last_month']} monthly {'met' if r['last_month_met'] else 'not met'}")
         out.append(f"{r['symbol']}: " + (", ".join(bits) or "no defending bar yet"))

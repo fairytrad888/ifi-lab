@@ -27,3 +27,17 @@
   stop: 22.08
   checks: [defending_bar]
   note: "R007 holdout symbol: read forward bars only"
+- symbol: ORCL
+  added: 2026-12-09
+  flag_week: 2026-12-04
+  stop: 96.66
+  checks: [w_defend, defending_bar, confirm_week]
+  confirm_by: 2026-12-11
+  note: "buyers defending since accumulation completed; needs confirmation by Dec 11"
+- symbol: DDOG
+  added: 2026-12-09
+  flag_week: 2026-12-04
+  stop: 149.84
+  checks: [w_defend, defending_bar, confirm_week]
+  confirm_by: 2026-12-11
+  note: "buyers defending since accumulation completed; needs confirmation by Dec 11"
