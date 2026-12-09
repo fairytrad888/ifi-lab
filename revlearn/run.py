@@ -31,7 +31,7 @@ from weekscan import notify
 from weekscan.run import CFG as WCFG
 from weekscan.universe import fetch
 
-from . import dataset, knowledge, learn
+from . import dataset, knowledge, learn, watchlist
 
 ROOT = Path(__file__).resolve().parent
 CFG = yaml.safe_load((ROOT / "config.yaml").read_text())
@@ -123,7 +123,8 @@ def run(out: Path, push: bool = True, now: datetime | None = None, universe: pd.
     etfs = sorted(set(WCFG["sector_etfs"].values()) | set(WCFG["industry_etfs"].values()))
     missing = []
     if daily is None:
-        tick = sorted(set(universe["symbol"])) + etfs + [WCFG["benchmark"]] + sorted(set(CFG["macro"].values()))
+        tick = (sorted(set(universe["symbol"])) + etfs + [WCFG["benchmark"]] + sorted(set(CFG["macro"].values()))
+                + [e["symbol"] for e in watchlist.load()])
         daily, missing = md.daily(sorted(set(tick)), CFG["history"])
     mm = [k for k, s in CFG["macro"].items() if s not in daily]
     if mm:
@@ -171,6 +172,13 @@ def run(out: Path, push: bool = True, now: datetime | None = None, universe: pd.
     else:
         notes.append(f"predictions for {wk} were already logged; the log was not changed")
     live = score_ledger(out, evs)
+    wl = watchlist.check(daily, now)
+    wl_hist = out / "watchlist_log.csv"
+    done_w = set(pd.read_csv(wl_hist)["week"].astype(str)) if wl_hist.exists() else set()
+    if wk not in done_w:
+        _append_csv(wl_hist, [{"week": wk, "symbol": r["symbol"], "close": r.get("close"), "w": r.get("w", ""),
+                               "detail": r.get("detail", ""), "bar_this_week": r.get("bar_this_week", ""),
+                               "last_month_met": r.get("last_month_met", "")} for r in wl])
     # 6. outputs
     wdir = out / "weeks" / wk
     wdir.mkdir(parents=True, exist_ok=True)
@@ -185,13 +193,14 @@ def run(out: Path, push: bool = True, now: datetime | None = None, universe: pd.
                                                      default=float))
     (out / "live_scorecard.json").write_text(json.dumps(live, indent=1, default=float))
     text = report(wk, now, cand, summ, base_rate, learnable, disc, reg, coef, live, info, notes, missing, version, evs,
-                  current)
+                  current, wl)
     (wdir / "CANDIDATES.md").write_text(text)
     (out / "LATEST.md").write_text(text)
     res = {"week": wk, "version": version, "events_total": int(len(evs)), "learnable": int(len(learnable)),
            "candidates": int(len(cand)), "champion": champ, "trusted": summ["trusted"],
            "brier_skill": summ["models"][champ]["brier_skill"], "auc": summ["models"][champ]["auc"],
-           "frozen_findings": len(reg), "logged_now": len(new_rows), "week_was_logged": wk in logged_weeks, "live": live, "missing": missing, "notes": notes,
+           "frozen_findings": len(reg), "watchlist": [{k: r.get(k) for k in ("symbol", "w", "detail", "bar_this_week",
+                                                                          "last_month_met")} for r in wl], "logged_now": len(new_rows), "week_was_logged": wk in logged_weeks, "live": live, "missing": missing, "notes": notes,
            "pushed": 0}
     if push and wk not in logged_weeks:
         top = cand.head(CFG["report"]["push_top"])
@@ -201,8 +210,12 @@ def run(out: Path, push: bool = True, now: datetime | None = None, universe: pd.
                  + (" · for: " + r["reasons_for"].split("; ")[0] if r["reasons_for"] else "")
                  for k, r in enumerate(top.to_dict("records"), 1)]
         lines.append(f"base rate {base_rate:.0%}")
+        if wl:
+            lines += ["", "Watchlist:"] + watchlist.push_lines(wl)
         repo = os.environ.get("GITHUB_REPOSITORY", "fairytrad888/ifi-lab")
-        res["push"] = notify.push(title, "\n".join(lines) if len(cand) else "No accumulation events this week.",
+        if not len(cand):
+            lines = ["No accumulation events this week."] + lines[-len(wl) - 2:] if wl else ["No accumulation events this week."]
+        res["push"] = notify.push(title, "\n".join(lines),
                                   f"https://github.com/{repo}/blob/revlearn-results/weeks/{wk}/CANDIDATES.md")
         res["pushed"] = len(top) if res["push"].startswith("push sent") else 0
     (out / "RUN.json").write_text(json.dumps(res, indent=1, default=str))
@@ -210,7 +223,7 @@ def run(out: Path, push: bool = True, now: datetime | None = None, universe: pd.
 
 
 def report(wk, now, cand, summ, base_rate, learnable, disc, reg, coef, live, info, notes, missing, version, evs,
-           current) -> str:
+           current, wl=()) -> str:
     champ = summ["champion"]
     cm = summ["models"][champ]
     pct = lambda v: fmt(v * 100 if v is not None and v == v else None, ".0f") + "%"  # noqa: E731
@@ -232,6 +245,7 @@ def report(wk, now, cand, summ, base_rate, learnable, disc, reg, coef, live, inf
           f"{pct(cm['top_quintile_rate'])} vs bottom-fifth {pct(cm['bottom_quintile_rate'])}.",
           "- Every model: " + " · ".join(f"{k} skill {fmt(v['brier_skill'], '+.3f')} AUC {fmt(v['auc'], '.3f')}"
                                           for k, v in summ["models"].items()), ""]
+    L += watchlist.report(list(wl))[1:] + ([""] if wl else [])
     L += [f"## This week's accumulation flags ({len(cand)})", ""]
     if len(cand):
         L += ["| # | stock | P(reversal) | group | close | stop (window low) | for | against | tags |",

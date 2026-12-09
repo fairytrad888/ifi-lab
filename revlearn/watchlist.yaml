@@ -1,0 +1,29 @@
+# Owner's watchlist (IFI_Watchlist_Deeper_Analysis.md). Checked every Saturday run, reported in LATEST.md and the push.
+# start: first week of the W reference window (default: the flag week's 4-week accumulation window).
+# data_from: ignore bars before this date (CTVA: the Oct 1, 2026 seed spin-off breaks the price history).
+- symbol: CTVA
+  added: 2026-12-09
+  flag_week: 2026-12-04
+  stop: 7.82
+  data_from: 2026-10-02
+  checks: [w_defend, defending_bar]
+  note: "buyers defending $7-8; is the sell-off justified"
+- symbol: QDEL
+  added: 2026-12-09
+  flag_week: 2026-12-04
+  stop: 7.98
+  checks: [w_defend, defending_bar]
+  note: "JPM Underweight, target cut 12 -> 9 (~Dec 7)"
+- symbol: STRA
+  added: 2026-12-09
+  flag_week: 2026-12-04
+  stop: 49.87
+  checks: [w_defend, monthly_green]
+  monthly_min_volume: 3900000
+  note: "de-rating after the Nov 5 reset"
+- symbol: FHB
+  added: 2026-12-09
+  flag_week: 2026-12-04
+  stop: 22.08
+  checks: [defending_bar]
+  note: "R007 holdout symbol: read forward bars only"

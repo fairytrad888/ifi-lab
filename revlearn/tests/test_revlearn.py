@@ -21,6 +21,7 @@ from revlearn import events as ev  # noqa: E402
 from revlearn import features as ft  # noqa: E402
 from revlearn import learn  # noqa: E402
 from revlearn import run as R  # noqa: E402
+from revlearn import watchlist as WL  # noqa: E402
 
 TMP = Path(tempfile.mkdtemp(prefix="revlearn_test_"))
 WC = R.WCFG
@@ -167,6 +168,31 @@ def t_end_to_end():
           f"{live['resolved']} resolved")
 
 
+def t_watchlist():
+    # weekly path (close; bar = close +/- 0.5): fall to a low, bounce, higher low, turn up, close above the peak
+    closes = [20, 19, 18, 17, 16, 15, 14, 13, 12, 10.5, 12, 13.5, 13, 12, 11.5, 12.6, 13.2, 14.2]
+    idx = pd.date_range("2026-08-07", periods=len(closes), freq="W-FRI")
+    c = np.array(closes, float)
+    w = pd.DataFrame({"open": c + 0.2, "high": c + 0.5, "low": c - 0.5, "close": c, "volume": 1e6}, index=idx)
+    w.loc[idx[10], "open"] = 11.0                                     # a green week after the low
+    start = idx[6]
+
+    def at(k):
+        return WL.w_status(w.iloc[:k + 1], start, stop=9.0)["w"]
+    expect = {9: "new low", 10: "bounce", 11: "bounce", 13: "higher low forming", 14: "higher low forming",
+              15: "higher low confirmed", 16: "higher low confirmed", 17: "W complete"}
+    got = {k: at(k) for k in expect}
+    assert got == expect, got
+    w2 = w.copy()
+    w2.loc[idx[-1], "close"] = 8.5
+    assert WL.w_status(w2, start, stop=9.0)["w"] == "invalidated"
+    cfg = WL.load()
+    assert {e["symbol"] for e in cfg} >= {"CTVA", "QDEL", "STRA"} and all("w_defend" in e["checks"] for e in cfg
+                                                                         if e["symbol"] in ("CTVA", "QDEL", "STRA"))
+    print("watchlist ok: W ladder new low → bounce → higher low forming → confirmed → complete; close below the "
+          "stop invalidates; CTVA, QDEL, STRA carry the W check")
+
+
 def t_ledger():
     out = TMP / "ledger"
     out.mkdir()
@@ -227,6 +253,7 @@ if __name__ == "__main__":
     t_truncation()
     t_outcome()
     t_ledger()
+    t_watchlist()
     t_walk_forward_no_peeking()
     t_end_to_end()
     print("all revlearn tests passed")
