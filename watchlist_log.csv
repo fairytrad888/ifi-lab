@@ -1,0 +1,5 @@
+week,symbol,close,w,detail,bar_this_week,last_month_met
+2026-12-04,CTVA,8.170000076293945,no bounce,"best bounce 8.44, needs 9.25 (L1 + 1 ATR)",False,
+2026-12-04,QDEL,8.920000076293945,no bounce,"best bounce 9.44, needs 9.99 (L1 + 1 ATR)",True,
+2026-12-04,STRA,51.70000076293945,new low,lowest low of the window this week (49.87),False,False
+2026-12-04,FHB,22.59000015258789,,,False,

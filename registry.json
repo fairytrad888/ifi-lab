@@ -178,5 +178,105 @@
   "forward_gap_pp": null,
   "forward_p": null,
   "status": "tracking (0/150 forward events)"
+ },
+ "curve_10y_3m>=1.37": {
+  "id": "curve_10y_3m>=1.37",
+  "feature": "curve_10y_3m",
+  "op": ">=",
+  "value": 1.370000034570694,
+  "text": "10y - 3m curve: high third (\u2265 1.37)",
+  "kind": "macro",
+  "direction": -1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": -8.19,
+  "discovery_ci90_pp": [
+   -13.52,
+   -2.61
+  ],
+  "discovery_n": 4516,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "credit_13w<=-0.0167": {
+  "id": "credit_13w<=-0.0167",
+  "feature": "credit_13w",
+  "op": "<=",
+  "value": -0.01670364490136933,
+  "text": "credit (HYG/IEF) 13-week change: low third (\u2264 -0.0167)",
+  "kind": "macro",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 8.11,
+  "discovery_ci90_pp": [
+   0.33,
+   16.03
+  ],
+  "discovery_n": 4516,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "spy_above_sma40==1": {
+  "id": "spy_above_sma40==1",
+  "feature": "spy_above_sma40",
+  "op": "==",
+  "value": 1.0,
+  "text": "SPY above its 40-week average",
+  "kind": "macro",
+  "direction": -1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": -8.0,
+  "discovery_ci90_pp": [
+   -15.86,
+   -0.22
+  ],
+  "discovery_n": 4516,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "breadth_acc>=0.25": {
+  "id": "breadth_acc>=0.25",
+  "feature": "breadth_acc",
+  "op": ">=",
+  "value": 0.25,
+  "text": "group accumulation breadth: high third (\u2265 0.25)",
+  "kind": "chart",
+  "direction": 1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": 7.41,
+  "discovery_ci90_pp": [
+   1.24,
+   13.81
+  ],
+  "discovery_n": 4516,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
+ },
+ "univ_above_sma40>=0.5849": {
+  "id": "univ_above_sma40>=0.5849",
+  "feature": "univ_above_sma40",
+  "op": ">=",
+  "value": 0.584931506849315,
+  "text": "share of stocks above 40w avg: high third (\u2265 0.585)",
+  "kind": "macro",
+  "direction": -1,
+  "frozen_week": "2026-12-04",
+  "discovery_gap_pp": -7.35,
+  "discovery_ci90_pp": [
+   -12.61,
+   -2.04
+  ],
+  "discovery_n": 4516,
+  "forward_n": 0,
+  "forward_gap_pp": null,
+  "forward_p": null,
+  "status": "tracking (0/150 forward events)"
  }
 }
