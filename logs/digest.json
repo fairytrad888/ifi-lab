@@ -1,12 +1,12 @@
 {
- "generated_utc": "2026-12-10 10:23",
+ "generated_utc": "2026-12-10 18:44",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-09",
   "stale": false,
   "still_stale": [],
   "check_failed": false,
-  "spy_last": "2026-12-09"
+  "spy_last": "2026-12-10"
  },
  "allocation": {
   "E4_anchor_reclaim": {
@@ -1683,17 +1683,7 @@
   "universe_rows": 930
  },
  "playbook_new": [],
- "alerts_this_run": [
-  "Paper fill: CSCO E4 @ 116.68 stop 98.4113 target 171.486",
-  "Paper fill: EWD E4 @ 51.81 stop 50.7642 target 54.9474",
-  "Paper fill: MSFT E1 @ 465.75 stop 438.3541 target 547.9378",
-  "XLB daily: Stage 0 -> 3 | stage 3 score 3 | stop 50.3478 size 130",
-  "XBI h4: Stage 0 -> 3 | stage 3 score 4 | stop 155.6395 size 41",
-  "XLF h4: Down 9 complete | stage 1 score 2 | stop 55.5257 size 236",
-  "XLI h4: Stage 0 -> 3 | stage 3 score 5 | stop 163.9272 size 40",
-  "XLY h4: Down 9 complete | stage 1 score 3 | stop 115.6792 size 152",
-  "VST h4: Stage 0 -> 2 | stage 2 score 4 | stop 121.4364 size 17"
- ],
+ "alerts_this_run": [],
  "alerts_last_7d": 46,
  "candidates": [
   {
