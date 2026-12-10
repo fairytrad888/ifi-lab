@@ -1,9 +1,9 @@
 {
  "E4_anchor_reclaim": {
-  "live_signals": 155,
+  "live_signals": 156,
   "cancel_live": 0.0,
   "cancel_pre": 0.0,
-  "skip_live": 0.38064516129032255,
+  "skip_live": 0.3782051282051282,
   "skip_pre": 0.48059701492537316,
   "stop_width_live": 0.06990880480036696,
   "stop_width_pre": 0.07095498409784175,
@@ -17,7 +17,7 @@
   "cancel_pre": 0.011111111111111112,
   "skip_live": 0.21428571428571427,
   "skip_pre": 0.06666666666666667,
-  "stop_width_live": 0.04418150411905403,
+  "stop_width_live": 0.051501272725120124,
   "stop_width_pre": 0.038293813028073075,
   "ks": null,
   "ks_p": null,
