@@ -586,10 +586,6 @@ TSLA,1,stock,core,2026-12-04,2026-12-07,closed,-1.125
 TSLA,3,stock,core,2026-10-13,2026-10-15,closed,-1.251
 TSLA,4,stock,core,2026-11-30,,open,-0.843
 TSLA,5,stock,core,2026-11-11,,open,-0.695
-TSM,1,stock,core,2026-10-21,2026-10-30,closed,-1.026
-TSM,2,stock,core,2026-10-30,2026-10-30,closed,-1.091
-TSM,2,stock,core,2026-11-23,,open,-0.809
-TSM,5,stock,core,2026-11-09,2026-11-20,closed,-1.132
 TXN,2,stock,extended,2026-10-21,2026-11-03,closed,2.949
 TXN,2,stock,extended,2026-11-19,2026-11-20,closed,-1.043
 TXN,3,stock,extended,2026-11-23,2026-11-25,closed,-1.176
