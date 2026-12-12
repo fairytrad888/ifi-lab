@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-12 11:51",
+ "generated_utc": "2026-12-12 18:45",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-11",
@@ -1573,16 +1573,7 @@
   "universe_rows": 931
  },
  "playbook_new": [],
- "alerts_this_run": [
-  "Paper exit: NEE E4 stop -1.04R",
-  "Paper exit: BMY E4 stop -1.04R",
-  "Paper exit: DE E4 stop -1.04R",
-  "Paper exit: MSFT E1 stop_gap -1.08R",
-  "XLI daily: Anchor reclaimed | stage -1 score 4 | stop 160.5795 size 63",
-  "XLU daily: Anchor lost | stage 0 score 1 | stop 41.4489 size 519",
-  "XLI h4: Anchor lost | stage 0 score 2 | stop 161.1957 size 79",
-  "DUK h4: Anchor lost | stage 0 score 1 | stop 126.0866 size 242"
- ],
+ "alerts_this_run": [],
  "alerts_last_7d": 48,
  "candidates": [
   {
