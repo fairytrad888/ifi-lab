@@ -248,3 +248,13 @@ week,symbol,group,group_state,reason,armed_week,acc_low,close,tag_ad_div,tag_tri
 2026-12-04,WSC,XLI,bullish,"group turned bullish, 6 weeks after the accumulation",2026-10-23,15.569999694824219,18.559999465942383,,,True,False
 2026-12-04,EFX,XLI,bullish,"group turned bullish, 8 weeks after the accumulation",2026-10-09,137.00999450683594,178.77000427246094,,,True,False
 2026-12-04,FFIV,XLK,basing,signal this week in a basing group,2026-12-04,299.239990234375,395.8999938964844,,,True,False
+2026-12-11,NFLX,XLC,bullish,"group turned bullish, 3 weeks after the accumulation",2026-11-20,56.560001373291016,61.88999938964844,,,True,False
+2026-12-11,CHTR,XLC,bullish,"group turned bullish, 7 weeks after the accumulation",2026-10-23,101.11000061035156,175.75999450683594,,,True,False
+2026-12-11,DDOG,IGV,bullish,"group turned bullish, 1 week after the accumulation",2026-12-04,149.83999633789062,165.35000610351562,,,True,False
+2026-12-11,CMCSA,XLC,bullish,"group turned bullish, 8 weeks after the accumulation",2026-10-16,20.479999542236328,26.3799991607666,,,True,False
+2026-12-11,APP,XLC,bullish,"group turned bullish, 5 weeks after the accumulation",2026-11-06,225.19000244140625,448.5299987792969,,,True,False
+2026-12-11,ORCL,IGV,bullish,"group turned bullish, 1 week after the accumulation",2026-12-04,92.2699966430664,97.18000030517578,,,True,False
+2026-12-11,CENTA,XLP,bullish,signal this week in a bullish group,2026-12-11,30.43000030517578,31.440000534057617,,,True,False
+2026-12-11,HXL,ITA,bullish,"group turned bullish, 2 weeks after the accumulation",2026-11-27,72.68000030517578,75.9800033569336,,,True,False
+2026-12-11,AXON,ITA,bullish,"group turned bullish, 2 weeks after the accumulation",2026-11-27,289.69000244140625,394.0799865722656,,,True,False
+2026-12-11,PINS,XLC,bullish,"group turned bullish, 2 weeks after the accumulation",2026-11-27,16.295000076293945,20.5,,,True,False

@@ -1,31 +1,25 @@
 {
- "week": "2026-12-04",
- "released": 29,
+ "week": "2026-12-11",
+ "released": 10,
  "pushed": 0,
- "armed_waiting": 25,
- "groups_ok": 21,
+ "armed_waiting": 16,
+ "groups_ok": 24,
  "groups": 36,
  "missing": [
   "ACA",
-  "AES",
-  "BLFS",
-  "CWEN-A",
   "DV",
   "HLX",
   "HZO",
   "INDV",
-  "LEG",
   "LXP",
+  "OGN",
   "PCRX",
   "QRVO",
   "RAMP",
-  "TCBI",
-  "TECH",
-  "VAL",
   "VYLR"
  ],
  "notes": [
-  "universe: 1502 stocks (sp400 400, sp500 503, sp600 599); 832 mapped to an industry ETF, 0 with no sector ETF"
+  "universe: 1501 stocks (sp400 400, sp500 503, sp600 598); 833 mapped to an industry ETF, 0 with no sector ETF"
  ],
  "push": "push skipped: NTFY_TOPIC not set"
 }

@@ -6,7 +6,6 @@ ABBV,AbbVie,Health Care,Biotechnology,sp500
 ACN,Accenture,Information Technology,IT Consulting & Other Services,sp500
 ADBE,Adobe Inc.,Information Technology,Application Software,sp500
 AMD,Advanced Micro Devices,Information Technology,Semiconductors,sp500
-AES,AES Corporation,Utilities,Independent Power Producers & Energy Traders,sp500
 AFL,Aflac,Financials,Life & Health Insurance,sp500
 A,Agilent Technologies,Health Care,Life Sciences Tools & Services,sp500
 APD,Air Products,Materials,Industrial Gases,sp500
@@ -61,7 +60,6 @@ BAX,Baxter International,Health Care,Health Care Equipment,sp500
 BDX,Becton Dickinson,Health Care,Health Care Equipment,sp500
 BRK-B,Berkshire Hathaway,Financials,Multi-Sector Holdings,sp500
 BBY,Best Buy,Consumer Discretionary,Computer & Electronics Retail,sp500
-TECH,Bio-Techne,Health Care,Life Sciences Tools & Services,sp500
 BIIB,Biogen,Health Care,Biotechnology,sp500
 BLK,BlackRock,Financials,Asset Management & Custody Banks,sp500
 BX,Blackstone Inc.,Financials,Asset Management & Custody Banks,sp500
@@ -393,6 +391,7 @@ RSG,Republic Services,Industrials,Environmental & Facilities Services,sp500
 RMD,ResMed,Health Care,Health Care Equipment,sp500
 RVTY,Revvity,Health Care,Health Care Equipment,sp500
 HOOD,Robinhood Markets,Financials,Investment Banking & Brokerage,sp500
+RKT,Rocket Companies,Financials,Commercial & Residential Mortgage Finance,sp500
 ROK,Rockwell Automation,Industrials,Electrical Components & Equipment,sp500
 ROL,"Rollins, Inc.",Industrials,Environmental & Facilities Services,sp500
 ROP,Roper Technologies,Information Technology,Electronic Equipment & Instruments,sp500
@@ -407,6 +406,7 @@ SLB,Schlumberger,Energy,Oil & Gas Equipment & Services,sp500
 STX,Seagate Technology,Information Technology,"Technology Hardware, Storage & Peripherals",sp500
 SRE,Sempra,Utilities,Multi-Utilities,sp500
 NOW,ServiceNow,Information Technology,Systems Software,sp500
+SN,SharkNinja,Consumer Discretionary,Household Appliances,sp500
 SHW,Sherwin-Williams,Materials,Specialty Chemicals,sp500
 SPG,Simon Property Group,Real Estate,Retail REITs,sp500
 SKYD,Skydance,Communication Services,Movies & Entertainment,sp500
@@ -532,7 +532,7 @@ ARMK,Aramark,Consumer Discretionary,Distributors,sp400
 ARW,Arrow Electronics,Information Technology,Technology Distributors,sp400
 ARWR,Arrowhead Pharmaceuticals,Health Care,Biotechnology,sp400
 ASB,Associated Bank,Financials,Regional Banks,sp400
-ASH,Ashland Global,Materials,Diversified Chemicals,sp400
+ASH,Ashland Inc.[2],Materials,Diversified Chemicals,sp400
 ATI,ATI Inc.,Industrials,Aerospace & Defense,sp400
 ATR,AptarGroup,Materials,"Metal, Glass & Plastic Containers",sp400
 AVAV,AeroVironment,Industrials,Aerospace & Defense,sp400
@@ -540,7 +540,7 @@ AVNT,Avient,Materials,Specialty Chemicals,sp400
 AVT,Avnet,Information Technology,Technology Distributors,sp400
 AVTR,Avantor,Health Care,Life Sciences Tools & Services,sp400
 AXTA,Axalta,Materials,Specialty Chemicals,sp400
-AYI,Acuity Brands,Industrials,Electrical Components & Equipment,sp400
+AYI,Acuity Inc.[3],Industrials,Electrical Components & Equipment,sp400
 BAH,Booz Allen Hamilton,Industrials,Research & Consulting Services,sp400
 BBWI,"Bath & Body Works, Inc.",Consumer Discretionary,Other Specialty Retail,sp400
 BC,Brunswick,Consumer Discretionary,Leisure Products,sp400
@@ -595,7 +595,7 @@ CRBG,Corebridge Financial,Financials,Asset Management & Custody Banks,sp400
 CROX,Crocs,Consumer Discretionary,Footwear,sp400
 CRS,Carpenter Technology,Industrials,Industrial Machinery & Supplies & Components,sp400
 CRUS,Cirrus Logic,Information Technology,Semiconductors,sp400
-CSL,Carlisle Companies,Industrials,Industrial Conglomerates,sp400
+CSL,Carlisle Companies,Industrials,Building Products[5],sp400
 CTRE,CareTrust REIT,Real Estate,Health Care REITs,sp400
 CTVA,Corteva,Materials,Fertilizers & Agricultural Chemicals,sp400
 CUBE,CubeSmart,Real Estate,Industrial REITs,sp400
@@ -727,7 +727,7 @@ MANH,Manhattan Associates,Information Technology,Application Software,sp400
 MAT,Mattel,Consumer Discretionary,Leisure Products,sp400
 MEDP,Medpace,Health Care,Life Sciences Tools & Services,sp400
 MIDD,Middleby,Industrials,Industrial Machinery & Supplies & Components,sp400
-MKSI,MKS Instruments,Information Technology,Semiconductor Materials & Equipment,sp400
+MKSI,MKS Inc.[18],Information Technology,Semiconductor Materials & Equipment,sp400
 MLI,Mueller Industries,Industrials,Industrial Machinery & Supplies & Components,sp400
 MMS,Maximus Inc.,Industrials,Data Processing & Outsourced Services,sp400
 MOG-A,Moog Inc.,Industrials,Aerospace & Defense,sp400
@@ -774,6 +774,7 @@ OVV,Ovintiv,Energy,Oil & Gas Exploration & Production,sp400
 OZK,Bank OZK,Financials,Regional Banks,sp400
 PAG,Penske Automotive Group,Consumer Discretionary,Automotive Retail,sp400
 PATH,UiPath,Information Technology,Systems Software,sp400
+PAYC,Paycom,Industrials,Human Resource & Employment Services[25],sp400
 PB,Prosperity Bancshares,Financials,Regional Banks,sp400
 PBF,PBF Energy,Energy,Oil & Gas Refining & Marketing,sp400
 PCTY,Paylocity,Industrials,Human Resource & Employment Services,sp400
@@ -781,7 +782,7 @@ PEGA,Pegasystems,Information Technology,Application Software,sp400
 PEN,"Penumbra, Inc.",Health Care,Health Care Equipment,sp400
 PFGC,Performance Food Group,Consumer Staples,Food Distributors,sp400
 PII,Polaris,Consumer Discretionary,Leisure Products,sp400
-PINS,Pinterest,Communication Services,Interactive Home Entertainment,sp400
+PINS,Pinterest,Communication Services,Interactive Media & Services[26],sp400
 PK,Park Hotels & Resorts,Real Estate,Hotel & Resort REITs,sp400
 PLNT,Planet Fitness,Consumer Discretionary,Leisure Facilities,sp400
 PNFP,Pinnacle Financial Partners,Financials,Regional Banks,sp400
@@ -801,6 +802,7 @@ RGA,Reinsurance Group of America,Financials,Reinsurance,sp400
 RGEN,Repligen,Health Care,Biotechnology,sp400
 RGLD,Royal Gold,Materials,Gold,sp400
 RH,RH,Consumer Discretionary,Homefurnishing Retail,sp400
+RIG,Transocean,Energy,Oil & Gas Drilling[29],sp400
 RLI,RLI Corp.,Financials,Property & Casualty Insurance,sp400
 RMBS,Rambus,Information Technology,Semiconductors,sp400
 RNR,RenaissanceRe,Financials,Reinsurance,sp400
@@ -830,7 +832,6 @@ SLGN,Silgan Holdings,Materials,"Metal, Glass & Plastic Containers",sp400
 SLM,SLM Corp,Financials,Consumer Finance,sp400
 SMG,Scotts Miracle-Gro Company,Materials,Fertilizers & Agricultural Chemicals,sp400
 SMTC,Semtech,Information Technology,Semiconductors,sp400
-SN,SharkNinja,Consumer Discretionary,Household Appliances,sp400
 SNX,TD Synnex,Information Technology,Technology Distributors,sp400
 SOLS,Solstice Advanced Materials,Materials,Specialty Chemicals,sp400
 SON,Sonoco,Materials,Paper & Plastic Packaging Products & Materials,sp400
@@ -845,7 +846,6 @@ STWD,Starwood Property Trust,Financials,Mortgage REITs,sp400
 SUI,Sun Communities,Real Estate,Single-Family Residential REITs,sp400
 SWX,Southwest Gas Corp,Utilities,Gas Utilities,sp400
 SYNA,Synaptics,Information Technology,Semiconductors,sp400
-TCBI,Texas Capital Bancshares,Financials,Regional Banks,sp400
 TEX,Terex,Industrials,Construction Machinery & Heavy Transportation Equipment,sp400
 THC,Tenet Health,Health Care,Health Care Facilities,sp400
 THG,Hanover Insurance,Financials,Property & Casualty Insurance,sp400
@@ -860,6 +860,7 @@ TRU,TransUnion,Industrials,Research & Consulting Services,sp400
 TTC,Toro,Industrials,Agricultural & Farm Machinery,sp400
 TTEK,Tetra Tech,Industrials,Construction & Engineering,sp400
 TTMI,TTM Technologies,Information Technology,Electronic Manufacturing Services,sp400
+TXCP,Texas Capital Bancshares[35],Financials,Regional Banks,sp400
 TXNM,TXNM Energy,Utilities,Electric Utilities,sp400
 TXRH,Texas Roadhouse,Consumer Discretionary,Restaurants,sp400
 UBSI,United Bankshares,Financials,Regional Banks,sp400
@@ -870,7 +871,6 @@ UMBF,UMB Financial Corp.,Financials,Regional Banks,sp400
 UNM,Unum,Financials,Life & Health Insurance,sp400
 USFD,US Foods,Consumer Staples,Food Distributors,sp400
 UTHR,United Therapeutics,Health Care,Biotechnology,sp400
-VAL,Valaris,Energy,Oil & Gas Drilling,sp400
 VC,Visteon,Consumer Discretionary,Automotive Parts & Equipment,sp400
 VFC,VF Corporation,Consumer Discretionary,"Apparel, Accessories & Luxury Goods",sp400
 VIAV,Viavi Solutions,Information Technology,Communications Equipment,sp400
@@ -982,7 +982,6 @@ BJRI,"BJ's Restaurants, Inc.",Consumer Discretionary,Restaurants,sp600
 BKE,"The Buckle, Inc.",Consumer Discretionary,Apparel Retail,sp600
 BKU,"BankUnited, Inc.",Financials,Regional Banks,sp600
 BL,"BlackLine Systems, Inc.",Information Technology,Application Software,sp600
-BLFS,"BioLife Solutions, Inc.",Health Care,Health Care Supplies,sp600
 BLKB,Blackbaud,Information Technology,Application Software,sp600
 BMI,"Badger Meter, Inc.",Information Technology,Electronic Equipment & Instruments,sp600
 BNL,"Broadstone Net Lease, Inc.",Real Estate,Industrial REITs,sp600
@@ -1044,8 +1043,7 @@ CVBF,CVB Financial Corp.,Financials,Regional Banks,sp600
 CVCO,"Cavco Industries, Inc.",Consumer Discretionary,Homebuilding,sp600
 CVI,"CVR Energy, Inc.",Energy,Oil & Gas Refining & Marketing,sp600
 CVSA,Covista Inc.,Consumer Discretionary,Education Services,sp600
-CWEN,"Clearway Energy, Inc. (Class C)",Utilities,Renewable Electricity,sp600
-CWEN-A,"Clearway Energy, Inc. (Class A)",Utilities,Renewable Electricity,sp600
+CWEN,"Clearway Energy, Inc.",Utilities,Renewable Electricity,sp600
 CWK,Cushman & Wakefield plc,Real Estate,Real Estate Services,sp600
 CWST,"Casella Waste Systems, Inc.",Industrials,Environmental & Facilities Services,sp600
 CWT,California Water Service Group,Utilities,Water Utilities,sp600
@@ -1111,6 +1109,7 @@ FIZZ,National Beverage Corp.,Consumer Staples,Soft Drinks & Non-alcoholic Bevera
 FLO,Flowers Foods,Consumer Staples,Packaged Foods & Meats,sp600
 FMC,FMC Corporation,Materials,Fertilizers & Agricultural Chemicals,sp600
 FOXF,Fox Factory,Consumer Discretionary,Automotive Parts & Equipment,sp600
+FRSH,Freshworks,Information Technology,Application Software,sp600
 FRPT,Freshpet,Consumer Staples,Packaged Foods & Meats,sp600
 FSS,Federal Signal Corporation,Industrials,Construction Machinery & Heavy Transportation Equipment,sp600
 FTDR,"Frontdoor, Inc.",Consumer Discretionary,Specialized Consumer Services,sp600
@@ -1201,7 +1200,6 @@ LAUR,"Laureate Education, Inc.",Consumer Discretionary,Education Services,sp600
 LAZ,Lazard,Financials,Diversified Capital Markets,sp600
 LBRT,"Liberty Energy, Inc.",Energy,Oil & Gas Equipment & Services,sp600
 LCII,LCI Industries,Consumer Discretionary,Automotive Parts & Equipment,sp600
-LEG,Leggett & Platt,Consumer Discretionary,Home Furnishings,sp600
 LEU,Centrus Energy Corp.,Energy,Coal & Consumable Fuels,sp600
 LFST,Lifestance Health,Health Care,Health Care Services,sp600
 LGIH,LGI Homes,Consumer Discretionary,Homebuilding,sp600
@@ -1299,7 +1297,6 @@ OTTR,Otter Tail Corporation,Utilities,Electric Utilities,sp600
 OUT,Outfront Media,Real Estate,Other Specialized REITs,sp600
 PAHC,Phibro Animal Health,Health Care,Pharmaceuticals,sp600
 PARR,"Par Pacific Holdings, Inc.",Energy,Oil & Gas Refining & Marketing,sp600
-PAYC,Paycom,Industrials,Human Resource & Employment Services,sp600
 PAYO,Payoneer Global Inc.,Financials,Transaction & Payment Processing Services,sp600
 PATK,"Patrick Industries, Inc.",Consumer Discretionary,Automotive Parts & Equipment,sp600
 PBH,Prestige Consumer Healthcare,Health Care,Pharmaceuticals,sp600
@@ -1367,7 +1364,8 @@ ROG,Rogers Corporation,Information Technology,Electronic Components,sp600
 RRR,"Red Rock Resorts, Inc.",Consumer Discretionary,Casinos & Gaming,sp600
 RSI,"Rush Street Interactive, Inc.",Consumer Discretionary,Casinos & Gaming,sp600
 RUN,Sunrun,Industrials,Building Products,sp600
-RUSHA,Rush Enterprises,Industrials,Construction Machinery & Heavy Transportation Equipment,sp600
+RUSHA,Rush Enterprises (Class A),Industrials,Construction Machinery & Heavy Transportation Equipment,sp600
+RUSHB,Rush Enterprises (Class B),Industrials,Construction Machinery & Heavy Transportation Equipment,sp600
 RXO,"RXO, Inc.",Industrials,Cargo Ground Transportation,sp600
 SAFE,"Safehold, Inc.",Real Estate,Other Specialized REITs,sp600
 SABR,Sabre,Consumer Discretionary,"Hotels, Resorts & Cruise Lines",sp600
@@ -1418,6 +1416,7 @@ TBBK,"The Bancorp, Inc.",Financials,Regional Banks,sp600
 TDC,Teradata,Information Technology,IT Consulting & Other Services,sp600
 TDS,"Telephone and Data Systems, Inc.",Communication Services,Integrated Telecommunication Services,sp600
 TDW,"Tidewater, Inc.",Energy,Oil & Gas Equipment & Services,sp600
+TENB,"Tenable, Inc.",Information Technology,Application Software,sp600
 TFIN,"Triumph Bancorp, Inc.",Financials,Regional Banks,sp600
 TFX,Teleflex,Health Care,Health Care Equipment,sp600
 TGTX,"TG Therapeutics, Inc.",Health Care,Biotechnology,sp600
