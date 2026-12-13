@@ -1,66 +1,88 @@
 {
- "week": "2026-12-04",
+ "week": "2026-12-11",
  "version": "d62a0740a52d",
- "events_total": 4819,
- "learnable": 4516,
- "candidates": 9,
+ "events_total": 4824,
+ "learnable": 4528,
+ "candidates": 4,
  "champion": "boosted_trees",
  "trusted": false,
- "brier_skill": -0.023571627664612738,
- "auc": 0.5698434559059817,
+ "brier_skill": -0.02235164434429815,
+ "auc": 0.5705420159030647,
  "frozen_findings": 14,
  "watchlist": [
   {
    "symbol": "CTVA",
-   "w": "no bounce",
-   "detail": "best bounce 8.44, needs 9.25 (L1 + 1 ATR)",
+   "w": "invalidated",
+   "detail": "weekly close 7.75 below the stop 7.82",
    "bar_this_week": false,
    "last_month_met": null
   },
   {
    "symbol": "QDEL",
-   "w": "no bounce",
-   "detail": "best bounce 9.44, needs 9.99 (L1 + 1 ATR)",
-   "bar_this_week": true,
+   "w": "new low",
+   "detail": "lowest low of the window this week (7.31)",
+   "bar_this_week": false,
    "last_month_met": null
   },
   {
    "symbol": "STRA",
-   "w": "new low",
-   "detail": "lowest low of the window this week (49.87)",
+   "w": "invalidated",
+   "detail": "weekly close 49.12 below the stop 49.87",
    "bar_this_week": false,
    "last_month_met": false
   },
   {
    "symbol": "FHB",
-   "w": null,
-   "detail": null,
+   "w": "invalidated",
+   "detail": "weekly close 21.51 below the stop 22.08",
+   "bar_this_week": false,
+   "last_month_met": null
+  },
+  {
+   "symbol": "ORCL",
+   "w": "new low",
+   "detail": "lowest low of the window this week (92.27)",
+   "bar_this_week": false,
+   "last_month_met": null
+  },
+  {
+   "symbol": "DDOG",
+   "w": "higher low forming",
+   "detail": "L1 149.84 \u2192 peak 198.80 \u2192 L2 163.21 (+8.9%); turn-up needs a close above 195.22",
    "bar_this_week": false,
    "last_month_met": null
   }
  ],
- "logged_now": 0,
- "week_was_logged": true,
+ "logged_now": 4,
+ "week_was_logged": false,
  "live": {
-  "logged": 9,
-  "weeks": 1,
-  "resolved": 0
+  "logged": 13,
+  "weeks": 2,
+  "resolved": 5,
+  "success_rate": 0.0,
+  "mean_prob": 0.30435999999999996,
+  "mean_r": -1.4873955347816106,
+  "brier": 0.09264135999999999,
+  "brier_base": 0.11068929000000001,
+  "brier_skill": 0.1630503728048126
  },
  "missing": [
   "ACA",
+  "ALG",
   "DV",
   "HLX",
   "HZO",
   "INDV",
   "LXP",
+  "OGN",
   "PCRX",
   "QRVO",
   "RAMP",
   "VYLR"
  ],
  "notes": [
-  "embargo: 272 symbols of R007 sets S3+E kept out of learning",
-  "predictions for 2026-12-04 were already logged; the log was not changed"
+  "embargo: 272 symbols of R007 sets S3+E kept out of learning"
  ],
- "pushed": 0
+ "pushed": 0,
+ "push": "push skipped: NTFY_TOPIC not set"
 }

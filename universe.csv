@@ -774,7 +774,7 @@ OVV,Ovintiv,Energy,Oil & Gas Exploration & Production,sp400
 OZK,Bank OZK,Financials,Regional Banks,sp400
 PAG,Penske Automotive Group,Consumer Discretionary,Automotive Retail,sp400
 PATH,UiPath,Information Technology,Systems Software,sp400
-PAYC,"Paycom Software, Inc.",Industrials,Human Resource & Employment Services[25],sp400
+PAYC,Paycom,Industrials,Human Resource & Employment Services[25],sp400
 PB,Prosperity Bancshares,Financials,Regional Banks,sp400
 PBF,PBF Energy,Energy,Oil & Gas Refining & Marketing,sp400
 PCTY,Paylocity,Industrials,Human Resource & Employment Services,sp400
@@ -802,7 +802,7 @@ RGA,Reinsurance Group of America,Financials,Reinsurance,sp400
 RGEN,Repligen,Health Care,Biotechnology,sp400
 RGLD,Royal Gold,Materials,Gold,sp400
 RH,RH,Consumer Discretionary,Homefurnishing Retail,sp400
-RIG,Transocean Ltd.,Energy,Oil & Gas Drilling[29],sp400
+RIG,Transocean,Energy,Oil & Gas Drilling[29],sp400
 RLI,RLI Corp.,Financials,Property & Casualty Insurance,sp400
 RMBS,Rambus,Information Technology,Semiconductors,sp400
 RNR,RenaissanceRe,Financials,Reinsurance,sp400
@@ -860,6 +860,7 @@ TRU,TransUnion,Industrials,Research & Consulting Services,sp400
 TTC,Toro,Industrials,Agricultural & Farm Machinery,sp400
 TTEK,Tetra Tech,Industrials,Construction & Engineering,sp400
 TTMI,TTM Technologies,Information Technology,Electronic Manufacturing Services,sp400
+TXCP,Texas Capital Bancshares[35],Financials,Regional Banks,sp400
 TXNM,TXNM Energy,Utilities,Electric Utilities,sp400
 TXRH,Texas Roadhouse,Consumer Discretionary,Restaurants,sp400
 UBSI,United Bankshares,Financials,Regional Banks,sp400

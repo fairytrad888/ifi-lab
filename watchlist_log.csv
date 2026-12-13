@@ -3,3 +3,9 @@ week,symbol,close,w,detail,bar_this_week,last_month_met
 2026-12-04,QDEL,8.920000076293945,no bounce,"best bounce 9.44, needs 9.99 (L1 + 1 ATR)",True,
 2026-12-04,STRA,51.70000076293945,new low,lowest low of the window this week (49.87),False,False
 2026-12-04,FHB,22.59000015258789,,,False,
+2026-12-11,CTVA,7.75,invalidated,weekly close 7.75 below the stop 7.82,False,
+2026-12-11,QDEL,8.029999732971191,new low,lowest low of the window this week (7.31),False,
+2026-12-11,STRA,49.119998931884766,invalidated,weekly close 49.12 below the stop 49.87,False,False
+2026-12-11,FHB,21.510000228881836,invalidated,weekly close 21.51 below the stop 22.08,False,
+2026-12-11,ORCL,97.18000030517578,new low,lowest low of the window this week (92.27),False,
+2026-12-11,DDOG,165.35000610351562,higher low forming,L1 149.84 → peak 198.80 → L2 163.21 (+8.9%); turn-up needs a close above 195.22,False,

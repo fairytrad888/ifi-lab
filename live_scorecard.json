@@ -1,5 +1,11 @@
 {
- "logged": 9,
- "weeks": 1,
- "resolved": 0
+ "logged": 13,
+ "weeks": 2,
+ "resolved": 5,
+ "success_rate": 0.0,
+ "mean_prob": 0.30435999999999996,
+ "mean_r": -1.4873955347816106,
+ "brier": 0.09264135999999999,
+ "brier_base": 0.11068929000000001,
+ "brier_skill": 0.1630503728048126
 }
