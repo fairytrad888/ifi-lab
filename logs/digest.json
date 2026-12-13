@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-12 18:45",
+ "generated_utc": "2026-12-13 04:04",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-11",
@@ -11,8 +11,8 @@
  "allocation": {
   "E4_anchor_reclaim": {
    "risk": 0.0,
-   "p_edge": 0.0506,
-   "posterior_mean": -0.2074,
+   "p_edge": 0.0497,
+   "posterior_mean": -0.2085,
    "live_n": 40,
    "live_expectancy": -1.0474,
    "live_total_r": -41.896,
@@ -21,12 +21,12 @@
    "streak_p": 0.0,
    "streak_flag": true,
    "streak_method": "block",
-   "prior_mean": 0.2859
+   "prior_mean": 0.2823
   },
   "E1_trigger_with_trend": {
    "risk": 0.0,
-   "p_edge": 0.5974,
-   "posterior_mean": 0.0419,
+   "p_edge": 0.5954,
+   "posterior_mean": 0.041,
    "live_n": 10,
    "live_expectancy": -1.0648,
    "live_total_r": -10.648,
@@ -35,7 +35,7 @@
    "streak_p": 0.0192,
    "streak_flag": false,
    "streak_method": "block",
-   "prior_mean": 0.3389
+   "prior_mean": 0.3368
   }
  },
  "portfolio": {
@@ -1574,7 +1574,7 @@
  },
  "playbook_new": [],
  "alerts_this_run": [],
- "alerts_last_7d": 48,
+ "alerts_last_7d": 45,
  "candidates": [
   {
    "id": "L1",
