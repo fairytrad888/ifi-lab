@@ -1,11 +1,11 @@
 {
- "checked_utc": "2026-12-13 04:02",
- "expected": "2026-12-11",
+ "checked_utc": "2026-12-15 16:00",
+ "expected": "2026-12-14",
  "error": "",
  "stale_before": [],
  "repaired": [],
  "still_stale": [],
  "check_failed": false,
- "spy_last": "2026-12-11",
+ "spy_last": "2026-12-15",
  "stale": false
 }
