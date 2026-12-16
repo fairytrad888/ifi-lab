@@ -5,6 +5,8 @@ name: Mid-week accumulation scan (manual)
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "20 4 16 12 *"     # one-off: Wed Dec 16, 2026 04:20 UTC (owner's Dec 15 request, after the guard window)
 
 permissions:
   contents: write
@@ -46,7 +48,9 @@ jobs:
           git -C "$REVLEARN_OUT" checkout -B revlearn-results
 
       - name: Mid-week scan (forming bar)
-        run: python -m revlearn.adhoc
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%Y)" != "2026" ]; then echo "one-off schedule expired"; exit 0; fi
+          python -m revlearn.adhoc
 
       - name: Isolation check (the checkout must be untouched)
         run: |
