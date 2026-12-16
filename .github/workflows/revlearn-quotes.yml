@@ -1,0 +1,41 @@
+name: Daily close quotes (manual)
+
+# On demand: last 5 daily bars for the given symbols -> quotes/<date>.md on `revlearn-results`.
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: "Space-separated symbols"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  quotes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: echo "REVLEARN_OUT=$RUNNER_TEMP/revlearn-results" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r revlearn/requirements.txt
+      - name: Results branch
+        run: |
+          git config user.name "revlearn-bot"
+          git config user.email "revlearn-bot@users.noreply.github.com"
+          git fetch --depth 1 origin revlearn-results
+          git worktree add "$REVLEARN_OUT" FETCH_HEAD
+          git -C "$REVLEARN_OUT" checkout -B revlearn-results
+      - name: Quotes
+        env:
+          SYMS: ${{ inputs.symbols }}
+        run: python -m revlearn.quotes $SYMS
+      - name: Push
+        run: |
+          cd "$REVLEARN_OUT"
+          git add -A quotes
+          git commit -qm "Quotes $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push origin revlearn-results
