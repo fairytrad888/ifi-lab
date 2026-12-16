@@ -8,7 +8,9 @@ Stock signal  (v1.1) a red A&D accumulation bar (washout: flow <= 2.3) within th
               v1.0 waited for the green bar alone, which usually comes after the low.
 Arm/release   the signal arms the stock for `arm_weeks` while weekly closes hold above the window's lowest low.
               It is released (one alert) when its group ETF is bullish or basing: in the same week, or later
-              when the group turns. Repeat alerts for a stock are blocked for `repeat_block_weeks`.
+              when the group turns, but only within `release_weeks` of the accumulation (Dec 15: a later group turn
+              no longer releases a stale, extended setup; it is logged as "release window closed").
+              Repeat alerts for a stock are blocked for `repeat_block_weeks`.
 """
 from __future__ import annotations
 
@@ -111,6 +113,7 @@ def step(state: dict, week: pd.Timestamp, recs: dict[str, dict], group_of: dict[
          gstate: dict[str, str], eligible: set[str], cfg: dict) -> tuple[dict, list[dict], list[dict]]:
     """Advance the arm/release state by one completed week. Returns (state, releases, log events)."""
     arm_w, block_w = cfg["arm_weeks"], cfg["repeat_block_weeks"]
+    rel_w = cfg.get("release_weeks", arm_w)
     ok_states = set(cfg["qualifying_states"])
     armed, alerted = dict(state.get("armed", {})), dict(state.get("alerted", {}))
     wk = str(week.date())
@@ -127,6 +130,9 @@ def step(state: dict, week: pd.Timestamp, recs: dict[str, dict], group_of: dict[
         elif age > arm_w:
             events.append({"week": wk, "symbol": s, "event": f"expired after {arm_w} weeks"})
             armed.pop(s)
+        elif age > rel_w and a["released"] is False:
+            a["released"] = "late"
+            events.append({"week": wk, "symbol": s, "event": f"release window closed ({rel_w} weeks): not released"})
     # 2. arm: red accumulation + another bullish signal in the window, with something new this week.
     #    While armed and not yet released, the stop follows the window's lowest low and the signals accumulate.
     for s, r in recs.items():

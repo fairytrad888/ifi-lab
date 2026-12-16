@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import copy
 import json
 import shutil
 import sys
@@ -112,6 +113,16 @@ def t_step():
     assert "BBB" not in st2["armed"] and any("expired" in e["event"] for e in ev)
     st3, rel, _ = scan.step({}, W[0], {"AAA": rec(True, True)}, g, {"XLK": "bullish"}, set(), cfg)
     assert not rel and not st3["armed"]
+    # release window: a group turning bullish 5+ weeks after the accumulation does not release (CHTR, Dec 15)
+    cfg4 = dict(cfg, release_weeks=4)
+    stw, _, _ = scan.step({}, W[0], {"LATE": rec(True, True)}, {"LATE": "XLK"}, {"XLK": "bearish"}, {"LATE"}, cfg4)
+    for k in range(1, 5):
+        stw, rel, _ = scan.step(stw, W[k], {"LATE": rec(False, False)}, {"LATE": "XLK"}, {"XLK": "bearish"}, {"LATE"}, cfg4)
+    stw2, rel4, _ = scan.step(copy.deepcopy(stw), W[4], {"LATE": rec(False, False)}, {"LATE": "XLK"}, {"XLK": "bullish"}, {"LATE"}, cfg4)
+    assert rel4, "a turn at 4 weeks still releases"
+    stw, rel, ev = scan.step(stw, W[5], {"LATE": rec(False, False)}, {"LATE": "XLK"}, {"XLK": "bullish"}, {"LATE"}, cfg4)
+    assert not rel and any("release window closed" in e["event"] for e in ev), ev
+    assert stw["armed"]["LATE"]["released"] == "late"
     print("arm and release ok: red bar + a second bullish signal arms; a red bar alone does not; stop follows the window low; "
           "same-week and later release; disarm, expiry, repeat block, liquidity gate")
 

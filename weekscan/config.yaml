@@ -13,6 +13,7 @@ signal:                                   # v1.1 (Oct 19): earlier than the gree
   window_weeks: 4                         # ... paired with at least one of these in the same 4 weeks:
   pair_signals: [signals_trigger, ad_divergence, matrix_divergence, down9, accumulation_exit]
 arm_weeks: 8                              # the signal stays armed 8 weeks while weekly closes hold the window's lowest low
+release_weeks: 4                          # Dec 15 (owner): release only within 4 weeks of the accumulation (CHTR case)
 repeat_block_weeks: 8                     # no second alert for the same stock within 8 weeks
 qualifying_states: [bullish, basing]      # sector/industry ETF ratio vs SPY, weekly IFI stage: 2-3 bullish, 1 basing
 breadth_weeks: 8                          # sector breadth: share of members with an accumulation bar in 8 weeks
