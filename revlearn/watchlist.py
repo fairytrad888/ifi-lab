@@ -100,7 +100,7 @@ def defending_bar(w: pd.DataFrame, start: pd.Timestamp) -> dict:
 
 
 def confirm_week(w: pd.DataFrame, by: pd.Timestamp, stop: float, min_vol_ratio: float | None = None,
-                 min_volume: float | None = None, above: float | None = None) -> dict:
+                 min_volume: float | None = None, above: float | None = None, vs_prior: bool = True) -> dict:
     by = pd.Timestamp(by)
     if w.index[-1] < by:
         return {"confirm": "pending", "confirm_detail": f"graded on the week ending {by.date()}"}
@@ -115,7 +115,7 @@ def confirm_week(w: pd.DataFrame, by: pd.Timestamp, stop: float, min_vol_ratio: 
     vabs = float(w["volume"].iloc[k])
     vol_ok = vol_ok and (min_volume is None or vabs >= min_volume)
     lvl_ok = above is None or c > above
-    ok = c > o and c > pc and c >= stop and vol_ok and lvl_ok
+    ok = c > o and (c > pc or not vs_prior) and c >= stop and vol_ok and lvl_ok
     strong = ok and c > h
     return {"confirm": "confirmed (strong)" if strong else "confirmed" if ok else "not confirmed",
             "confirm_detail": f"week {by.date()}: {o:.2f} → {c:.2f} ({'green' if c > o else 'red'}), prior close {pc:.2f}, "
@@ -171,7 +171,8 @@ def check(daily: dict, now) -> list[dict]:
             r.update(defending_bar(w, start))
         if "confirm_week" in e["checks"]:
             r.update(confirm_week(w, e["confirm_by"], e["stop"], e.get("confirm_min_vol_ratio"),
-                                  e.get("confirm_min_volume"), e.get("confirm_above")))
+                                  e.get("confirm_min_volume"), e.get("confirm_above"),
+                                  e.get("confirm_vs_prior", True)))
         if "monthly_green" in e["checks"]:
             r.update(monthly_green(d, e.get("monthly_min_volume", 0), now))
         rows.append(r)

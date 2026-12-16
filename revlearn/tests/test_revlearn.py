@@ -199,6 +199,9 @@ def t_watchlist():
     assert WL.confirm_week(w, idx[17], 9.0, None, 2e6)["confirm"] == "not confirmed"       # 1M < 2M shares
     assert WL.confirm_week(w, idx[17], 9.0, None, 1e6, 14.5)["confirm"] == "not confirmed"  # 14.2 not above 14.5
     assert WL.confirm_week(w, idx[17], 9.0, None, 1e6, 14.0)["confirm"].startswith("confirmed")
+    w.loc[idx[12], "open"] = 12.5                                       # green, but below the prior close
+    assert WL.confirm_week(w, idx[12], 9.0)["confirm"] == "not confirmed"
+    assert WL.confirm_week(w, idx[12], 9.0, vs_prior=False)["confirm"].startswith("confirmed")
     cfg = WL.load()
     assert {e["symbol"] for e in cfg} >= {"CTVA", "QDEL", "STRA"} and all("w_defend" in e["checks"] for e in cfg
                                                                          if e["symbol"] in ("CTVA", "QDEL", "STRA"))

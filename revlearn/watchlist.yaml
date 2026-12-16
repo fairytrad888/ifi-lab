@@ -51,3 +51,12 @@
   confirm_above: 56.30
   confirm_min_volume: 2300000
   note: "EOW watch: green weekly close above 56.30 on volume > 2.3M"
+- symbol: IREN
+  added: 2026-12-16
+  flag_week: 2026-12-11
+  stop: 0
+  checks: [defending_bar, confirm_week]
+  confirm_by: 2026-12-18
+  confirm_min_volume: 280000000
+  confirm_vs_prior: false
+  note: "EOW watch: green weekly candle on >= 280M shares (owner, Dec 16)"
