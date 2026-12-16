@@ -42,3 +42,12 @@
   confirm_by: 2026-12-18
   confirm_min_vol_ratio: 1.0
   note: "Dec 11 sell pressure contained (higher low 163.21); Dec 18 close + volume decide the extension"
+- symbol: PIPR
+  added: 2026-12-15
+  flag_week: 2026-12-11
+  stop: 56.27
+  checks: [w_defend, defending_bar, confirm_week]
+  confirm_by: 2026-12-18
+  confirm_above: 56.30
+  confirm_min_volume: 2300000
+  note: "EOW watch: green weekly close above 56.30 on volume > 2.3M"

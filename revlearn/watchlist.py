@@ -99,7 +99,8 @@ def defending_bar(w: pd.DataFrame, start: pd.Timestamp) -> dict:
             "green": bool(c.iloc[-1] > o.iloc[-1]), "week": str(last.date())}
 
 
-def confirm_week(w: pd.DataFrame, by: pd.Timestamp, stop: float, min_vol_ratio: float | None = None) -> dict:
+def confirm_week(w: pd.DataFrame, by: pd.Timestamp, stop: float, min_vol_ratio: float | None = None,
+                 min_volume: float | None = None, above: float | None = None) -> dict:
     by = pd.Timestamp(by)
     if w.index[-1] < by:
         return {"confirm": "pending", "confirm_detail": f"graded on the week ending {by.date()}"}
@@ -111,12 +112,17 @@ def confirm_week(w: pd.DataFrame, by: pd.Timestamp, stop: float, min_vol_ratio: 
     avg = w["volume"].shift(1).rolling(20, min_periods=4).mean().iloc[k]
     vr = float(w["volume"].iloc[k] / avg) if avg == avg and avg > 0 else float("nan")
     vol_ok = min_vol_ratio is None or (vr == vr and vr >= min_vol_ratio)
-    ok = c > o and c > pc and c >= stop and vol_ok
+    vabs = float(w["volume"].iloc[k])
+    vol_ok = vol_ok and (min_volume is None or vabs >= min_volume)
+    lvl_ok = above is None or c > above
+    ok = c > o and c > pc and c >= stop and vol_ok and lvl_ok
     strong = ok and c > h
     return {"confirm": "confirmed (strong)" if strong else "confirmed" if ok else "not confirmed",
             "confirm_detail": f"week {by.date()}: {o:.2f} → {c:.2f} ({'green' if c > o else 'red'}), prior close {pc:.2f}, "
                               f"prior high {h:.2f}, volume {vr:.1f}× avg"
-                              + (f" (needs ≥ {min_vol_ratio:g}×)" if min_vol_ratio is not None else "")}
+                              + (f" (needs ≥ {min_vol_ratio:g}×)" if min_vol_ratio is not None else "")
+                              + (f", {vabs / 1e6:.2f}M shares (needs ≥ {min_volume / 1e6:g}M)" if min_volume else "")
+                              + (f", level {above:g} {'cleared' if lvl_ok else 'not cleared'}" if above else "")}
 
 
 def monthly_green(daily: pd.DataFrame, min_vol: float, now) -> dict:
@@ -164,7 +170,8 @@ def check(daily: dict, now) -> list[dict]:
         if "defending_bar" in e["checks"] or "w_defend" in e["checks"]:
             r.update(defending_bar(w, start))
         if "confirm_week" in e["checks"]:
-            r.update(confirm_week(w, e["confirm_by"], e["stop"], e.get("confirm_min_vol_ratio")))
+            r.update(confirm_week(w, e["confirm_by"], e["stop"], e.get("confirm_min_vol_ratio"),
+                                  e.get("confirm_min_volume"), e.get("confirm_above")))
         if "monthly_green" in e["checks"]:
             r.update(monthly_green(d, e.get("monthly_min_volume", 0), now))
         rows.append(r)
