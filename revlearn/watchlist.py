@@ -99,7 +99,7 @@ def defending_bar(w: pd.DataFrame, start: pd.Timestamp) -> dict:
             "green": bool(c.iloc[-1] > o.iloc[-1]), "week": str(last.date())}
 
 
-def confirm_week(w: pd.DataFrame, by: pd.Timestamp, stop: float) -> dict:
+def confirm_week(w: pd.DataFrame, by: pd.Timestamp, stop: float, min_vol_ratio: float | None = None) -> dict:
     by = pd.Timestamp(by)
     if w.index[-1] < by:
         return {"confirm": "pending", "confirm_detail": f"graded on the week ending {by.date()}"}
@@ -108,11 +108,15 @@ def confirm_week(w: pd.DataFrame, by: pd.Timestamp, stop: float) -> dict:
     k = w.index.get_loc(by)
     o, h, c = w["open"].iloc[k], w["high"].iloc[k - 1], w["close"].iloc[k]
     pc = w["close"].iloc[k - 1]
-    ok = c > o and c > pc and c >= stop
+    avg = w["volume"].shift(1).rolling(20, min_periods=4).mean().iloc[k]
+    vr = float(w["volume"].iloc[k] / avg) if avg == avg and avg > 0 else float("nan")
+    vol_ok = min_vol_ratio is None or (vr == vr and vr >= min_vol_ratio)
+    ok = c > o and c > pc and c >= stop and vol_ok
     strong = ok and c > h
     return {"confirm": "confirmed (strong)" if strong else "confirmed" if ok else "not confirmed",
             "confirm_detail": f"week {by.date()}: {o:.2f} → {c:.2f} ({'green' if c > o else 'red'}), prior close {pc:.2f}, "
-                              f"prior high {h:.2f}"}
+                              f"prior high {h:.2f}, volume {vr:.1f}× avg"
+                              + (f" (needs ≥ {min_vol_ratio:g}×)" if min_vol_ratio is not None else "")}
 
 
 def monthly_green(daily: pd.DataFrame, min_vol: float, now) -> dict:
@@ -160,7 +164,7 @@ def check(daily: dict, now) -> list[dict]:
         if "defending_bar" in e["checks"] or "w_defend" in e["checks"]:
             r.update(defending_bar(w, start))
         if "confirm_week" in e["checks"]:
-            r.update(confirm_week(w, e["confirm_by"], e["stop"]))
+            r.update(confirm_week(w, e["confirm_by"], e["stop"], e.get("confirm_min_vol_ratio")))
         if "monthly_green" in e["checks"]:
             r.update(monthly_green(d, e.get("monthly_min_volume", 0), now))
         rows.append(r)

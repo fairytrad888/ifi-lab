@@ -39,5 +39,6 @@
   flag_week: 2026-12-04
   stop: 149.84
   checks: [w_defend, defending_bar, confirm_week]
-  confirm_by: 2026-12-11
-  note: "buyers defending since accumulation completed; needs confirmation by Dec 11"
+  confirm_by: 2026-12-18
+  confirm_min_vol_ratio: 1.0
+  note: "Dec 11 sell pressure contained (higher low 163.21); Dec 18 close + volume decide the extension"

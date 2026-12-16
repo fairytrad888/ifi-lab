@@ -193,6 +193,9 @@ def t_watchlist():
     c0 = WL.confirm_week(w.iloc[:15], idx[16], 9.0)
     assert (c0["confirm"], c3["confirm"]) == ("pending", "not confirmed"), (c0, c3)
     assert c1["confirm"].startswith("confirmed") and c2["confirm"] == "confirmed (strong)", (c1, c2)
+    w.loc[idx[16], "volume"] = 0.5e6
+    assert WL.confirm_week(w, idx[16], 9.0, 1.0)["confirm"] == "not confirmed"            # green but light volume
+    assert WL.confirm_week(w, idx[17], 9.0, 1.0)["confirm"].startswith("confirmed")
     cfg = WL.load()
     assert {e["symbol"] for e in cfg} >= {"CTVA", "QDEL", "STRA"} and all("w_defend" in e["checks"] for e in cfg
                                                                          if e["symbol"] in ("CTVA", "QDEL", "STRA"))
