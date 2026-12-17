@@ -1,2 +1,4 @@
 date,symbol,close,status,detail,today,green_vol,expanding_green_vol,green_days
 2026-12-17,HUBG,20.149999618530273,reclaimed,"close 20.15 ≥ 20; best high 20.19, needs 20.8","green 19.55→20.15, H 20.19 L 19.53, vol 0.07× avg",12-17 0.07×,False,1
+2026-12-17,HUBG,20.6299991607666,resistance tested,high 20.88 on 2026-12-17; waiting for a pullback that holds 20,"green 19.55→20.63, H 20.88 L 19.53, vol 0.55× avg",12-17 0.55×,False,1,40.2
+2026-12-17,LRCX,199.64999389648438,above zone,lowest low 194.24; zone 190–192.85 (5.1% above support),"green 194.90→199.65, H 200.23 L 194.24, vol 1.04× avg",12-17 1.04×,False,1,49.3
