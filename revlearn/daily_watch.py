@@ -7,6 +7,12 @@ Ladder for a support/resistance watch, on daily bars since `since`:
   pullback held      after the test, a down day (close < prior close) whose low stayed >= support - 0.5% and closed
                      >= support, with no close below support since the test  -> the setup the owner asked for
   failed             a close below support after the resistance test
+Pullback watch (mode: pullback; support S, zone z%), on daily bars since `since`:
+  above zone         no low has come within z% of S yet (waiting for the pullback)
+  in zone, holding   a low reached S*(1+z%) or lower and every close stayed >= S
+  supported, turned up  after the first zone touch, a green day closing above the prior day's high, closes still >= S
+  support broken     a daily close below S
+Daily RSI(14) (Wilder) is reported with every watch.
 Green-volume check: green days since `since` with volume vs the 20-day average; "expanding" when the latest two green
 days rise in volume and the latest is >= 1.0x average.
 
@@ -27,16 +33,45 @@ from .run import out_dir
 FILE = Path(__file__).resolve().parent / "daily_watch.yaml"
 
 
+def rsi(c: pd.Series, n: int = 14) -> pd.Series:
+    dlt = c.diff()
+    up = dlt.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    dn = (-dlt.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / dn)
+
+
+def grade_pullback(d: pd.DataFrame, s: pd.DataFrame, e: dict) -> tuple[str, str]:
+    sup = float(e["support"])
+    zone = sup * (1 + float(e.get("zone_pct", 1.5)) / 100)
+    broke = s[s["close"] < sup]
+    if len(broke):
+        return "support broken", f"closed {broke['close'].iloc[0]:.2f} < {sup:g} on {broke.index[0].date()}"
+    touch = s[s["low"] <= zone]
+    if not len(touch):
+        return "above zone", (f"lowest low {s['low'].min():.2f}; zone {sup:g}–{zone:.2f} "
+                              f"({(s['close'].iloc[-1] / sup - 1):.1%} above support)")
+    t = touch.index[0]
+    after = s[s.index > t]
+    prev_hi = d["high"].shift(1).reindex(after.index)
+    turn = after[(after["close"] > after["open"]) & (after["close"] > prev_hi)]
+    if len(turn):
+        return "supported, turned up", (f"zone touched {t.date()} (low {s.loc[t, 'low']:.2f}); turned up "
+                                        f"{turn.index[0].date()} closing {turn['close'].iloc[0]:.2f}")
+    return "in zone, holding", f"zone touched {t.date()} (low {s.loc[t, 'low']:.2f}); closes holding ≥ {sup:g}"
+
+
 def grade(d: pd.DataFrame, e: dict) -> dict:
     avg = d["volume"].shift(1).rolling(20, min_periods=10).mean()
     s = d[d.index >= pd.Timestamp(e["since"])]
-    sup, res = float(e["support"]), float(e["resistance"])
+    sup, res = float(e["support"]), float(e.get("resistance", "nan"))
     out = {"symbol": e["symbol"], "date": str(d.index[-1].date()), "close": float(d["close"].iloc[-1])}
     if s.empty:
         return {**out, "status": "no bars since start", "detail": ""}
     c, lo, hi = s["close"], s["low"], s["high"]
-    tests = s.index[hi >= res]
-    if len(tests):
+    tests = s.index[hi >= res] if e.get("mode", "sr") == "sr" else []
+    if e.get("mode") == "pullback":
+        status, det = grade_pullback(d, s, e)
+    elif len(tests):
         t = tests[0]
         after = s[s.index > t]
         broke = after[after["close"] < sup]
@@ -58,7 +93,7 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
     expanding = len(g) >= 2 and g["volume"].iloc[-1] > g["volume"].iloc[-2] and vr.iloc[-1] >= 1.0
     out.update(status=status, detail=det, green_days=len(g),
                green_vol=", ".join(f"{t.date():%m-%d} {v:.2f}×" for t, v in vr.items()),
-               expanding_green_vol=bool(expanding),
+               expanding_green_vol=bool(expanding), rsi=round(float(rsi(d["close"]).iloc[-1]), 1),
                today=("green" if d["close"].iloc[-1] > d["open"].iloc[-1] else "red")
                + f" {d['open'].iloc[-1]:.2f}→{d['close'].iloc[-1]:.2f}, H {d['high'].iloc[-1]:.2f} L {d['low'].iloc[-1]:.2f}, "
                + f"vol {d['volume'].iloc[-1] / avg.iloc[-1]:.2f}× avg")
@@ -73,17 +108,18 @@ def main() -> int:
     out = out_dir(None)
     day = max((r.get("date", "") for r in rows), default="none")
     (out / "daily").mkdir(parents=True, exist_ok=True)
-    L = [f"# Daily watch · {day}", "", "| stock | close | status | detail | today | green-day volume (vs 20-day avg) | expanding |",
-         "|---|---|---|---|---|---|---|"]
+    L = [f"# Daily watch · {day}", "",
+         "| stock | close | status | detail | today | RSI(14) | green-day volume (vs 20-day avg) | expanding |",
+         "|---|---|---|---|---|---|---|---|"]
     for r in rows:
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | **{r['status']}** | {r.get('detail', '')} | "
-                 f"{r.get('today', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
+                 f"{r.get('today', '')} | {r.get('rsi', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
     (out / "daily" / f"{day}.md").write_text("\n".join(L) + "\n")
     f = out / "daily_log.csv"
     new = not f.exists()
     with f.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["date", "symbol", "close", "status", "detail", "today", "green_vol",
-                                           "expanding_green_vol", "green_days"], extrasaction="ignore")
+                                           "expanding_green_vol", "green_days", "rsi"], extrasaction="ignore")
         if new:
             w.writeheader()
         w.writerows(rows)

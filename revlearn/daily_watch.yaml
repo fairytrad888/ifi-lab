@@ -5,3 +5,10 @@
   support: 20.00
   resistance: 20.80
   note: "monthly downtrend; needs daily strength: test of 20.8 resistance, pullback supported at 20, clear expanding green volume"
+- symbol: LRCX
+  added: 2026-12-17
+  since: 2026-12-17
+  mode: pullback
+  support: 190.00
+  zone_pct: 1.5             # a low at or below 192.85 counts as reaching the ~190 zone
+  note: "testing the high end of RSI where past bounces peaked; watch for a pullback to ~190 that holds"
