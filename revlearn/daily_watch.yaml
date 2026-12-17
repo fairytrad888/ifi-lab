@@ -1,0 +1,7 @@
+# Owner's daily-bar watches. Checked after every weekday close by .github/workflows/revlearn-daily.yml.
+- symbol: HUBG
+  added: 2026-12-17
+  since: 2026-12-17          # daily bars from this date are graded
+  support: 20.00
+  resistance: 20.80
+  note: "monthly downtrend; needs daily strength: test of 20.8 resistance, pullback supported at 20, clear expanding green volume"

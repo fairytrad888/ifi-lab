@@ -1,0 +1,51 @@
+name: Daily watch
+
+# After each weekday close (23:20 UTC = 18:20 ET, after the 21:45-23:15 guard window): grades revlearn/daily_watch.yaml
+# on daily bars and writes daily/<date>.md + daily_log.csv to `revlearn-results`. Never commits to the default branch.
+on:
+  schedule:
+    - cron: "20 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: revlearn
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: echo "REVLEARN_OUT=$RUNNER_TEMP/revlearn-results" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r revlearn/requirements.txt
+      - name: Guard window
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import sys
+          n = datetime.now(timezone.utc); hm = n.hour * 60 + n.minute; d = n.weekday()
+          wins = [((0,1,2,3,4), 21*60+45, 23*60+15), ((1,2,3,4,5), 3*60, 4*60+15), ((5,), 11*60+45, 13*60+45)]
+          hit = [w for w in wins if d in w[0] and w[1] <= hm < w[2]]
+          print("window:", "inside a prior-system window" if hit else "clear"); sys.exit(1 if hit else 0)
+          PY
+      - name: Results branch
+        run: |
+          git config user.name "revlearn-bot"
+          git config user.email "revlearn-bot@users.noreply.github.com"
+          git fetch --depth 1 origin revlearn-results
+          git worktree add "$REVLEARN_OUT" FETCH_HEAD
+          git -C "$REVLEARN_OUT" checkout -B revlearn-results
+      - run: python -m revlearn.daily_watch
+      - name: Push
+        run: |
+          cd "$REVLEARN_OUT"
+          git add -A daily daily_log.csv
+          git commit -qm "Daily watch $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push origin revlearn-results

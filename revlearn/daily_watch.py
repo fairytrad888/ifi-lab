@@ -1,0 +1,95 @@
+"""Owner's daily watches (daily bars, after each close).
+
+Ladder for a support/resistance watch, on daily bars since `since`:
+  below support      latest close < support (reclaim needed)
+  reclaimed          latest close >= support, resistance not tested yet
+  resistance tested  a daily high >= resistance; waiting for the pullback
+  pullback held      after the test, a down day (close < prior close) whose low stayed >= support - 0.5% and closed
+                     >= support, with no close below support since the test  -> the setup the owner asked for
+  failed             a close below support after the resistance test
+Green-volume check: green days since `since` with volume vs the 20-day average; "expanding" when the latest two green
+days rise in volume and the latest is >= 1.0x average.
+
+  python -m revlearn.daily_watch     (writes daily/<date>.md and appends daily_log.csv in the results folder)
+"""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+import pandas as pd
+import yaml
+
+from weekscan import marketdata as md
+
+from .run import out_dir
+
+FILE = Path(__file__).resolve().parent / "daily_watch.yaml"
+
+
+def grade(d: pd.DataFrame, e: dict) -> dict:
+    avg = d["volume"].shift(1).rolling(20, min_periods=10).mean()
+    s = d[d.index >= pd.Timestamp(e["since"])]
+    sup, res = float(e["support"]), float(e["resistance"])
+    out = {"symbol": e["symbol"], "date": str(d.index[-1].date()), "close": float(d["close"].iloc[-1])}
+    if s.empty:
+        return {**out, "status": "no bars since start", "detail": ""}
+    c, lo, hi = s["close"], s["low"], s["high"]
+    tests = s.index[hi >= res]
+    if len(tests):
+        t = tests[0]
+        after = s[s.index > t]
+        broke = after[after["close"] < sup]
+        prev = s["close"].shift(1)
+        pulls = after[(after["close"] < prev.reindex(after.index)) & (after["low"] >= sup * 0.995) & (after["close"] >= sup)]
+        if len(broke):
+            status, det = "failed", f"tested {res:g} on {t.date()}, then closed {broke['close'].iloc[0]:.2f} < {sup:g} on {broke.index[0].date()}"
+        elif len(pulls):
+            p = pulls.index[0]
+            status, det = "pullback held", f"tested {res:g} on {t.date()} (high {hi[t]:.2f}); pullback {p.date()} low {lo[p]:.2f} held {sup:g}, close {c[p]:.2f}"
+        else:
+            status, det = "resistance tested", f"high {hi[t]:.2f} on {t.date()}; waiting for a pullback that holds {sup:g}"
+    elif c.iloc[-1] >= sup:
+        status, det = "reclaimed", f"close {c.iloc[-1]:.2f} ≥ {sup:g}; best high {hi.max():.2f}, needs {res:g}"
+    else:
+        status, det = "below support", f"close {c.iloc[-1]:.2f} < {sup:g}; best high {hi.max():.2f}"
+    g = s[s["close"] > s["open"]]
+    vr = (g["volume"] / avg.reindex(g.index)).round(2)
+    expanding = len(g) >= 2 and g["volume"].iloc[-1] > g["volume"].iloc[-2] and vr.iloc[-1] >= 1.0
+    out.update(status=status, detail=det, green_days=len(g),
+               green_vol=", ".join(f"{t.date():%m-%d} {v:.2f}×" for t, v in vr.items()),
+               expanding_green_vol=bool(expanding),
+               today=("green" if d["close"].iloc[-1] > d["open"].iloc[-1] else "red")
+               + f" {d['open'].iloc[-1]:.2f}→{d['close'].iloc[-1]:.2f}, H {d['high'].iloc[-1]:.2f} L {d['low'].iloc[-1]:.2f}, "
+               + f"vol {d['volume'].iloc[-1] / avg.iloc[-1]:.2f}× avg")
+    return out
+
+
+def main() -> int:
+    watches = yaml.safe_load(FILE.read_text()) or []
+    daily, _ = md.daily([e["symbol"] for e in watches], "6mo")
+    rows = [grade(daily[e["symbol"]], e) if e["symbol"] in daily else {"symbol": e["symbol"], "status": "no data"}
+            for e in watches]
+    out = out_dir(None)
+    day = max((r.get("date", "") for r in rows), default="none")
+    (out / "daily").mkdir(parents=True, exist_ok=True)
+    L = [f"# Daily watch · {day}", "", "| stock | close | status | detail | today | green-day volume (vs 20-day avg) | expanding |",
+         "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | **{r['status']}** | {r.get('detail', '')} | "
+                 f"{r.get('today', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
+    (out / "daily" / f"{day}.md").write_text("\n".join(L) + "\n")
+    f = out / "daily_log.csv"
+    new = not f.exists()
+    with f.open("a", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["date", "symbol", "close", "status", "detail", "today", "green_vol",
+                                           "expanding_green_vol", "green_days"], extrasaction="ignore")
+        if new:
+            w.writeheader()
+        w.writerows(rows)
+    print("\n".join(L))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
