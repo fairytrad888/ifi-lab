@@ -4,3 +4,5 @@ date,symbol,close,status,detail,today,green_vol,expanding_green_vol,green_days
 2026-12-17,LRCX,199.64999389648438,above zone,lowest low 194.24; zone 190–192.85 (5.1% above support),"green 194.90→199.65, H 200.23 L 194.24, vol 1.04× avg",12-17 1.04×,False,1,49.3
 2026-12-17,HUBG,20.6299991607666,resistance tested,high 20.88 on 2026-12-17; waiting for a pullback that holds 20,"green 19.55→20.63, H 20.88 L 19.53, vol 0.57× avg",12-17 0.57×,False,1,40.2
 2026-12-17,LRCX,199.64999389648438,above zone,lowest low 194.24; zone 190–192.85 (5.1% above support),"green 195.48→199.65, H 200.23 L 194.24, vol 1.05× avg",12-17 1.05×,False,1,49.3
+2026-12-18,HUBG,20.139999389648438,pullback held,"tested 20.8 on 2026-12-17 (high 20.88); pullback 2026-12-18 low 20.04 held 20, close 20.14","red 20.39→20.14, H 20.73 L 20.04, vol 1.11× avg",12-17 0.57×,False,1,38.1
+2026-12-18,LRCX,197.17999267578125,"in zone, holding",zone touched 2026-12-18 (low 189.27); closes holding ≥ 190,"green 195.29→197.18, H 197.71 L 189.27, vol 1.93× avg","12-17 1.05×, 12-18 1.93×",True,2,48.3
