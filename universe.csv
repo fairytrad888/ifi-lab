@@ -909,7 +909,6 @@ ABCB,Ameris Bancorp,Financials,Regional Banks,sp600
 ABG,Asbury Automotive Group,Consumer Discretionary,Automotive Retail,sp600
 ABM,"ABM Industries, Inc.",Industrials,Environmental & Facilities Services,sp600
 ABR,Arbor Realty Trust,Financials,Mortgage REITs,sp600
-ACA,"Arcosa, Inc.",Industrials,Construction & Engineering,sp600
 ACAD,Acadia Pharmaceuticals,Health Care,Pharmaceuticals,sp600
 ACHC,Acadia Healthcare,Health Care,Health Care Facilities,sp600
 ACIW,ACI Worldwide,Information Technology,Application Software,sp600
@@ -1142,6 +1141,7 @@ HCI,"HCI Group, Inc.",Financials,Property & Casualty Insurance,sp600
 HCSG,"Healthcare Services Group, Inc.",Industrials,Environmental & Facilities Services,sp600
 HE,"Hawaiian Electric Industries, Inc.",Utilities,Electric Utilities,sp600
 HFWA,Heritage Financial Corporation,Financials,Regional Banks,sp600
+HHH,Howard Hughes Holdings,Real Estate,Real Estate Development,sp600
 HIW,Highwoods Properties,Real Estate,Office REITs,sp600
 HLIT,Harmonic Inc.,Information Technology,Communications Equipment,sp600
 HLX,"Helix Energy Solutions Group, Inc.",Energy,Oil & Gas Equipment & Services,sp600
@@ -1289,6 +1289,7 @@ OFG,OFG Bancorp,Financials,Regional Banks,sp600
 OGN,Organon & Co.,Health Care,Pharmaceuticals,sp600
 OI,"O-I Glass, Inc.",Materials,"Metal, Glass & Plastic Containers",sp600
 OII,"Oceaneering International, Inc.",Energy,Oil & Gas Equipment & Services,sp600
+OLN,Olin Corporation,Materials,Diversified Chemicals,sp600
 OMCL,Omnicell,Health Care,Health Care Technology,sp600
 OPLN,"OPENLANE, Inc.",Industrials,Diversified Support Services,sp600
 OSIS,"OSI Systems, Inc.",Information Technology,Electronic Equipment & Instruments,sp600
@@ -1341,7 +1342,6 @@ PTON,"Peloton Interactive, Inc.",Consumer Discretionary,Leisure Products,sp600
 PZZA,Papa John's Pizza,Consumer Discretionary,Restaurants,sp600
 QDEL,QuidelOrtho,Health Care,Health Care Supplies,sp600
 QNST,"QuinStreet, Inc.",Communication Services,Interactive Media & Services,sp600
-QRVO,Qorvo,Information Technology,Semiconductors,sp600
 QTWO,"Q2 Holdings, Inc.",Information Technology,Application Software,sp600
 RAMP,"LiveRamp Holdings, Inc.",Information Technology,Application Software,sp600
 RAL,Ralliant Corp,Information Technology,Electronic Equipment & Instruments,sp600
@@ -1481,6 +1481,7 @@ WERN,Werner Enterprises,Industrials,Cargo Ground Transportation,sp600
 WGO,"Winnebago Industries, Inc.",Consumer Discretionary,Automobile Manufacturers,sp600
 WHD,"Cactus, Inc.",Energy,Oil & Gas Equipment & Services,sp600
 WINA,Winmark,Consumer Discretionary,Other Specialty Retail,sp600
+WK,Workiva,Information Technology,Application Software,sp600
 WKC,World Kinect Corporation,Energy,Oil & Gas Refining & Marketing,sp600
 WLY,John Wiley & Sons,Communication Services,Publishing,sp600
 WOR,Worthington Enterprises,Industrials,Building Products,sp600

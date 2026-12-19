@@ -1,63 +1,63 @@
 feature,label,coef_per_sd,kind
-close_loc,close location in the week's range,0.41066697048879874,chart
-spy_ret_13w,SPY 13-week return,-0.3321143134881044,macro
-stop_atr,stop distance (ATR),-0.2715816327839643,chart
-yield10_chg_13w,10-year yield 13-week change,-0.2533747582689306,macro
-spy_above_sma40,SPY above its 40-week average,0.2456300595036007,macro
-copper_gold_13w,copper/gold 13-week change,0.22807531331772088,macro
-dist_line_atr,distance to the Trend line (ATR),-0.21948507489036032,chart
-univ_above_sma40,share of stocks above 40w avg,-0.20074597763291338,macro
-body_atr,candle body (weekly ATR),-0.1990697366448052,chart
-rsi,weekly RSI,0.19181715409867453,chart
-univ_red_share,share of stocks printing a red accumulation bar,0.1905670902771858,macro
-equal_weight_13w,equal weight vs SPY (13w),-0.1642599214649458,macro
-vix_term,VIX / VIX3M (backwardation > 1),0.1564078177128884,macro
-small_caps_13w,small caps vs SPY (13w),0.15195569283478177,macro
-upper_wick_rng,upper wick share,0.14452536873614746,chart
-spy_ret_4w,SPY 4-week return,0.12994769938121425,macro
-ret_13w,13-week return before,0.1186628113725937,chart
-stop_pct,stop distance %,-0.1141713209942869,chart
-range_atr,week range (weekly ATR),0.09984540577369896,chart
-spy_dd_52w,SPY drawdown from its 52-week high,-0.09502587973479186,macro
-curve_10y_3m,10y - 3m curve,-0.09412642177457932,macro
-above_sma40,above the 40-week average,-0.09169012306728924,chart
-f_accumulation_exit,green accumulation bar paired,0.08966923864248695,chart
-sma40_slope_13w,40-week average slope,0.08828352993557961,chart
-breadth_acc,group accumulation breadth,0.06644234614560375,chart
-vol_surge,volume vs 20-week median,-0.06285468248046647,chart
-spy_sma40_slope,SPY 40-week average slope,-0.059423500243290635,macro
-c1_decisive,decisive accumulation candle,0.05736923202350398,chart
-vix_chg_4w,VIX 4-week change,-0.05287224463302392,macro
-f_signals_trigger,Signals trigger paired,-0.05144016509928752,chart
-n_types,number of pairing signal types,0.050719402981528466,chart
-ret_52w,52-week return before,0.044165594694809025,chart
-leader,leader within its group,-0.03975539504938802,chart
-group_state_code,group state (ratio to SPY),-0.03900901049728203,chart
-f_matrix_divergence,Matrix divergence paired,-0.036714143361381374,chart
-stage,IFI stage,0.03601357988196602,chart
-c4_new_2y_low,"new 2-year low (""foreign"" level)",0.0317318587947699,chart
-c7_exhaustion,down count 7-9 (exhaustion),0.024682042745063706,chart
-usd_13w,dollar 13-week change,0.02392399353607154,macro
-dist_sma40_atr,distance to the 40-week average (ATR),-0.02365012881209973,chart
-group_dist_line,group ratio vs its Trend line,0.023150180427754723,chart
-red_age,weeks since the red bar,-0.02225464921335846,chart
-group_ret_13w,group ratio 13-week change,0.020941753082847576,chart
-depth_2y,depth below the 2-year high,0.01948718980759175,chart
-f_down9,down-9 paired,-0.019432512368828692,chart
-flow_min,A&D flow low,0.01557539634876686,chart
-c5_unrepaired_gap,unrepaired gap-down into the low,0.015327969903125816,chart
-f_ad_divergence,A&D divergence paired,0.015166847009435554,chart
-c2_rejection_wick,upper-wick rejection on a green week,0.014958611387740989,chart
-down_count,down count,0.013425914826120936,chart
-breadth_stage2,group stage-2 breadth,-0.012975411017090979,chart
-gap_down_20d,daily gap-down in the last 20 sessions,-0.010027389178566612,chart
-vix,VIX,-0.00914305481084265,macro
-sector_state_code,sector state,-0.007966294099135804,chart
-dist_anchor_atr,distance to the anchor (ATR),-0.007938594141667877,chart
-credit_13w,credit (HYG/IEF) 13-week change,-0.007279956216962329,macro
-vix_pct_52w,VIX 52-week percentile,0.005517910341903431,macro
-c3_prior_held,an earlier accumulation held (buyers defended before),-0.004288826220590841,chart
-first_accumulation,first accumulation in 2 years,-0.004036998869824155,chart
-atr_pct,volatility (weekly ATR %),0.0035733314421656807,chart
-group_gate_open,group bullish or basing,-0.003339963119504222,chart
-c6_group_at_ma,group ratio at its Trend line from below,-0.0013928524681981183,chart
+close_loc,close location in the week's range,0.40740676067397436,chart
+spy_ret_13w,SPY 13-week return,-0.333870507715597,macro
+stop_atr,stop distance (ATR),-0.25799787216955794,chart
+yield10_chg_13w,10-year yield 13-week change,-0.25583381132792243,macro
+spy_above_sma40,SPY above its 40-week average,0.24437340130886298,macro
+copper_gold_13w,copper/gold 13-week change,0.22440190350497485,macro
+dist_line_atr,distance to the Trend line (ATR),-0.21845437712998422,chart
+univ_above_sma40,share of stocks above 40w avg,-0.21298007380211637,macro
+body_atr,candle body (weekly ATR),-0.2015232409817174,chart
+univ_red_share,share of stocks printing a red accumulation bar,0.19438864064126185,macro
+rsi,weekly RSI,0.19362928983655575,chart
+equal_weight_13w,equal weight vs SPY (13w),-0.1699105569974609,macro
+small_caps_13w,small caps vs SPY (13w),0.15964403561317583,macro
+vix_term,VIX / VIX3M (backwardation > 1),0.15291944892536988,macro
+upper_wick_rng,upper wick share,0.1481511981737982,chart
+spy_ret_4w,SPY 4-week return,0.12909136827426188,macro
+ret_13w,13-week return before,0.12505393375514323,chart
+stop_pct,stop distance %,-0.11955998351919087,chart
+spy_dd_52w,SPY drawdown from its 52-week high,-0.09811670681630118,macro
+range_atr,week range (weekly ATR),0.09596361542799625,chart
+above_sma40,above the 40-week average,-0.09292479924756854,chart
+f_accumulation_exit,green accumulation bar paired,0.09137082014005131,chart
+curve_10y_3m,10y - 3m curve,-0.08938641628770955,macro
+sma40_slope_13w,40-week average slope,0.08552015827709004,chart
+vol_surge,volume vs 20-week median,-0.06514894561820801,chart
+breadth_acc,group accumulation breadth,0.06470232483012407,chart
+spy_sma40_slope,SPY 40-week average slope,-0.0572525792392931,macro
+c1_decisive,decisive accumulation candle,0.055727189136861935,chart
+vix_chg_4w,VIX 4-week change,-0.05119711684937091,macro
+f_signals_trigger,Signals trigger paired,-0.04968152681035829,chart
+n_types,number of pairing signal types,0.04908971645625728,chart
+ret_52w,52-week return before,0.04698163466941,chart
+group_state_code,group state (ratio to SPY),-0.0413032645455709,chart
+leader,leader within its group,-0.04012870190786008,chart
+f_matrix_divergence,Matrix divergence paired,-0.03922616302108302,chart
+stage,IFI stage,0.037176774293863596,chart
+c4_new_2y_low,"new 2-year low (""foreign"" level)",0.03216483339132325,chart
+c7_exhaustion,down count 7-9 (exhaustion),0.027720499911943027,chart
+dist_sma40_atr,distance to the 40-week average (ATR),-0.02469200267010853,chart
+depth_2y,depth below the 2-year high,0.024327128994232478,chart
+red_age,weeks since the red bar,-0.023631326050237413,chart
+group_dist_line,group ratio vs its Trend line,0.021741046749711418,chart
+group_ret_13w,group ratio 13-week change,0.020866740334440526,chart
+f_down9,down-9 paired,-0.020680183880489547,chart
+usd_13w,dollar 13-week change,0.01977587617231147,macro
+flow_min,A&D flow low,0.01656354458910909,chart
+vix,VIX,-0.013749907103612029,macro
+c2_rejection_wick,upper-wick rejection on a green week,0.012422842729768424,chart
+breadth_stage2,group stage-2 breadth,-0.011866730071790085,chart
+f_ad_divergence,A&D divergence paired,0.011293272666303082,chart
+atr_pct,volatility (weekly ATR %),0.011133501113632602,chart
+dist_anchor_atr,distance to the anchor (ATR),-0.010440876377640764,chart
+c5_unrepaired_gap,unrepaired gap-down into the low,0.010436178283025975,chart
+down_count,down count,0.010131249396240528,chart
+sector_state_code,sector state,-0.009525017044156986,chart
+gap_down_20d,daily gap-down in the last 20 sessions,-0.003936994664358053,chart
+c3_prior_held,an earlier accumulation held (buyers defended before),0.001844403274907757,chart
+credit_13w,credit (HYG/IEF) 13-week change,-0.0018096444702741063,macro
+c6_group_at_ma,group ratio at its Trend line from below,-0.0013571890946945766,chart
+first_accumulation,first accumulation in 2 years,-0.0012713259869616498,chart
+group_gate_open,group bullish or basing,-0.0011826941417320586,chart
+vix_pct_52w,VIX 52-week percentile,0.0009117670857611344,macro

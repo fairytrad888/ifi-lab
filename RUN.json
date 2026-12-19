@@ -1,82 +1,95 @@
 {
- "week": "2026-12-11",
+ "week": "2026-12-18",
  "version": "d62a0740a52d",
- "events_total": 4824,
- "learnable": 4528,
- "candidates": 4,
+ "events_total": 4881,
+ "learnable": 4555,
+ "candidates": 34,
  "champion": "boosted_trees",
  "trusted": false,
- "brier_skill": -0.02235164434429815,
- "auc": 0.5705420159030647,
+ "brier_skill": -0.01472839305922169,
+ "auc": 0.5745737574528905,
  "frozen_findings": 14,
  "watchlist": [
   {
    "symbol": "CTVA",
    "w": "invalidated",
-   "detail": "weekly close 7.75 below the stop 7.82",
+   "detail": "weekly close 7.73 below the stop 7.82",
    "bar_this_week": false,
    "last_month_met": null
   },
   {
    "symbol": "QDEL",
    "w": "new low",
-   "detail": "lowest low of the window this week (7.31)",
+   "detail": "lowest low of the window this week (6.71)",
    "bar_this_week": false,
    "last_month_met": null
   },
   {
    "symbol": "STRA",
-   "w": "invalidated",
-   "detail": "weekly close 49.12 below the stop 49.87",
-   "bar_this_week": false,
+   "w": "new low",
+   "detail": "lowest low of the window this week (48.65)",
+   "bar_this_week": true,
    "last_month_met": false
   },
   {
    "symbol": "FHB",
    "w": "invalidated",
-   "detail": "weekly close 21.51 below the stop 22.08",
+   "detail": "weekly close 20.89 below the stop 22.08",
    "bar_this_week": false,
    "last_month_met": null
   },
   {
    "symbol": "ORCL",
-   "w": "new low",
-   "detail": "lowest low of the window this week (92.27)",
-   "bar_this_week": false,
+   "w": "bounce",
+   "detail": "peak 121.47; no pullback of 0.5 ATR yet (a dip to 112.71 starts the second leg)",
+   "bar_this_week": true,
    "last_month_met": null
   },
   {
    "symbol": "DDOG",
-   "w": "higher low forming",
-   "detail": "L1 149.84 \u2192 peak 198.80 \u2192 L2 163.21 (+8.9%); turn-up needs a close above 195.22",
+   "w": "W complete",
+   "detail": "closed 203.12 above the middle peak 198.80 in week 2026-12-18; higher low 163.21 vs 149.84",
+   "bar_this_week": true,
+   "last_month_met": null
+  },
+  {
+   "symbol": "PIPR",
+   "w": "invalidated",
+   "detail": "weekly close 55.01 below the stop 56.27",
    "bar_this_week": false,
+   "last_month_met": null
+  },
+  {
+   "symbol": "IREN",
+   "w": null,
+   "detail": null,
+   "bar_this_week": true,
    "last_month_met": null
   }
  ],
- "logged_now": 4,
+ "logged_now": 34,
  "week_was_logged": false,
  "live": {
-  "logged": 13,
-  "weeks": 2,
-  "resolved": 5,
+  "logged": 47,
+  "weeks": 3,
+  "resolved": 6,
   "success_rate": 0.0,
-  "mean_prob": 0.30435999999999996,
-  "mean_r": -1.4873955347816106,
-  "brier": 0.09264135999999999,
-  "brier_base": 0.11068929000000001,
-  "brier_skill": 0.1630503728048126
+  "mean_prob": 0.3054666666666666,
+  "mean_r": -1.642327964528171,
+  "brier": 0.0933213,
+  "brier_base": 0.11063388166666667,
+  "brier_skill": 0.15648534974871853
  },
  "missing": [
-  "ACA",
-  "ALG",
   "DV",
   "HLX",
   "HZO",
   "INDV",
+  "IRDM",
+  "ITGR",
   "LXP",
   "OGN",
   "PCRX",
-  "QRVO",
   "RAMP",
   "VYLR"
  ],

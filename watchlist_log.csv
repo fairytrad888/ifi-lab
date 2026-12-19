@@ -9,3 +9,11 @@ week,symbol,close,w,detail,bar_this_week,last_month_met
 2026-12-11,FHB,21.510000228881836,invalidated,weekly close 21.51 below the stop 22.08,False,
 2026-12-11,ORCL,97.18000030517578,new low,lowest low of the window this week (92.27),False,
 2026-12-11,DDOG,165.35000610351562,higher low forming,L1 149.84 → peak 198.80 → L2 163.21 (+8.9%); turn-up needs a close above 195.22,False,
+2026-12-18,CTVA,7.730000019073486,invalidated,weekly close 7.73 below the stop 7.82,False,
+2026-12-18,QDEL,8.170000076293945,new low,lowest low of the window this week (6.71),False,
+2026-12-18,STRA,52.380001068115234,new low,lowest low of the window this week (48.65),True,False
+2026-12-18,FHB,20.889999389648438,invalidated,weekly close 20.89 below the stop 22.08,False,
+2026-12-18,ORCL,120.45999908447266,bounce,peak 121.47; no pullback of 0.5 ATR yet (a dip to 112.71 starts the second leg),True,
+2026-12-18,DDOG,203.1199951171875,W complete,closed 203.12 above the middle peak 198.80 in week 2026-12-18; higher low 163.21 vs 149.84,True,
+2026-12-18,PIPR,55.0099983215332,invalidated,weekly close 55.01 below the stop 56.27,False,
+2026-12-18,IREN,14.180000305175781,,,True,
