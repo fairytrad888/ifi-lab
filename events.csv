@@ -1507,3 +1507,97 @@ week,symbol,event
 2026-12-11,CENTA,released: signal this week in a bullish group
 2026-12-11,GNW,suppressed (alerted 2026-11-20): signal this week in a bullish group
 2026-12-11,HUBG,suppressed (alerted 2026-11-20): signal this week in a bullish group
+2026-12-18,AON,expired after 8 weeks
+2026-12-18,LHX,expired after 8 weeks
+2026-12-18,SARO,expired after 8 weeks
+2026-12-18,CMCSA,expired after 8 weeks
+2026-12-18,CRH,expired after 8 weeks
+2026-12-18,LVS,expired after 8 weeks
+2026-12-18,AN,expired after 8 weeks
+2026-12-18,BC,expired after 8 weeks
+2026-12-18,EXP,expired after 8 weeks
+2026-12-18,GPK,expired after 8 weeks
+2026-12-18,HGV,expired after 8 weeks
+2026-12-18,UFPI,disarmed: weekly close below the accumulation low
+2026-12-18,WFRD,expired after 8 weeks
+2026-12-18,WSO,disarmed: weekly close below the accumulation low
+2026-12-18,ABG,expired after 8 weeks
+2026-12-18,APAM,expired after 8 weeks
+2026-12-18,BBT,disarmed: weekly close below the accumulation low
+2026-12-18,BOOT,expired after 8 weeks
+2026-12-18,GPI,expired after 8 weeks
+2026-12-18,IBP,expired after 8 weeks
+2026-12-18,LCII,expired after 8 weeks
+2026-12-18,MRP,expired after 8 weeks
+2026-12-18,PATK,expired after 8 weeks
+2026-12-18,PHIN,expired after 8 weeks
+2026-12-18,WEN,expired after 8 weeks
+2026-12-18,KGS,release window closed (4 weeks): not released
+2026-12-18,CARR,disarmed: weekly close below the accumulation low
+2026-12-18,LEA,disarmed: weekly close below the accumulation low
+2026-12-18,ROCK,disarmed: weekly close below the accumulation low
+2026-12-18,SNDR,disarmed: weekly close below the accumulation low
+2026-12-18,FHB,disarmed: weekly close below the accumulation low
+2026-12-18,GNW,disarmed: weekly close below the accumulation low
+2026-12-18,PIPR,disarmed: weekly close below the accumulation low
+2026-12-18,ADM,armed: red accumulation + accumulation_exit
+2026-12-18,COF,armed: red accumulation + accumulation_exit
+2026-12-18,CI,armed: red accumulation + accumulation_exit
+2026-12-18,CFG,armed: red accumulation + accumulation_exit
+2026-12-18,FIS,"armed: red accumulation + ad_divergence, accumulation_exit"
+2026-12-18,FITB,armed: red accumulation + accumulation_exit
+2026-12-18,HBAN,armed: red accumulation + accumulation_exit
+2026-12-18,KEY,armed: red accumulation + accumulation_exit
+2026-12-18,MTB,armed: red accumulation + accumulation_exit
+2026-12-18,ORCL,"armed: red accumulation + signals_trigger, accumulation_exit"
+2026-12-18,PNC,armed: red accumulation + accumulation_exit
+2026-12-18,RF,armed: red accumulation + accumulation_exit
+2026-12-18,ROST,armed: red accumulation + accumulation_exit
+2026-12-18,SYF,armed: red accumulation + accumulation_exit
+2026-12-18,TFC,armed: red accumulation + accumulation_exit
+2026-12-18,TWLO,"armed: red accumulation + down9, accumulation_exit"
+2026-12-18,CTVA,armed: red accumulation + accumulation_exit
+2026-12-18,EWBC,armed: red accumulation + accumulation_exit
+2026-12-18,FHN,armed: red accumulation + accumulation_exit
+2026-12-18,HIMS,"armed: red accumulation + down9, accumulation_exit"
+2026-12-18,ONB,armed: red accumulation + accumulation_exit
+2026-12-18,PNFP,armed: red accumulation + accumulation_exit
+2026-12-18,TXCP,armed: red accumulation + accumulation_exit
+2026-12-18,WAL,armed: red accumulation + accumulation_exit
+2026-12-18,WHR,armed: red accumulation + accumulation_exit
+2026-12-18,YETI,armed: red accumulation + accumulation_exit
+2026-12-18,ZION,armed: red accumulation + accumulation_exit
+2026-12-18,AX,armed: red accumulation + accumulation_exit
+2026-12-18,BANC,armed: red accumulation + accumulation_exit
+2026-12-18,BFH,armed: red accumulation + accumulation_exit
+2026-12-18,BKU,armed: red accumulation + accumulation_exit
+2026-12-18,CENTA,armed: red accumulation + ad_divergence
+2026-12-18,CLSK,"armed: red accumulation + signals_trigger, down9, accumulation_exit"
+2026-12-18,CUBI,armed: red accumulation + accumulation_exit
+2026-12-18,FHB,armed: red accumulation + accumulation_exit
+2026-12-18,GNW,armed: red accumulation + accumulation_exit
+2026-12-18,HE,armed: red accumulation + accumulation_exit
+2026-12-18,LEU,"armed: red accumulation + signals_trigger, accumulation_exit"
+2026-12-18,LIF,armed: red accumulation + accumulation_exit
+2026-12-18,MARA,"armed: red accumulation + down9, accumulation_exit"
+2026-12-18,MC,armed: red accumulation + accumulation_exit
+2026-12-18,NBHC,armed: red accumulation + accumulation_exit
+2026-12-18,PBI,armed: red accumulation + accumulation_exit
+2026-12-18,PFS,armed: red accumulation + accumulation_exit
+2026-12-18,PIPR,armed: red accumulation + ad_divergence
+2026-12-18,SFBS,armed: red accumulation + accumulation_exit
+2026-12-18,SHOO,"armed: red accumulation + down9, accumulation_exit"
+2026-12-18,GOOGL,"released: group turned bullish, 4 weeks after the accumulation"
+2026-12-18,RDDT,"released: group turned bullish, 4 weeks after the accumulation"
+2026-12-18,TRIP,"released: group turned bullish, 3 weeks after the accumulation"
+2026-12-18,ORCL,suppressed (alerted 2026-12-11): signal this week in a bullish group
+2026-12-18,CENTA,suppressed (alerted 2026-12-11): signal this week in a bullish group
+2026-12-18,CI,released: signal this week in a bullish group
+2026-12-18,ROST,released: signal this week in a basing group
+2026-12-18,TWLO,released: signal this week in a bullish group
+2026-12-18,HIMS,released: signal this week in a bullish group
+2026-12-18,WHR,suppressed (alerted 2026-11-06): signal this week in a bullish group
+2026-12-18,YETI,released: signal this week in a bullish group
+2026-12-18,LEU,released: signal this week in a bullish group
+2026-12-18,LIF,released: signal this week in a bullish group
+2026-12-18,SHOO,released: signal this week in a bullish group

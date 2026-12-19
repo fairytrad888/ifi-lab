@@ -1,245 +1,5 @@
 {
  "armed": {
-  "AON": {
-   "armed_week": "2026-10-16",
-   "low": 266.3299865722656,
-   "group": "KIE",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "down9"
-   ]
-  },
-  "LHX": {
-   "armed_week": "2026-10-16",
-   "low": 232.33999633789062,
-   "group": "ITA",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "signals_trigger"
-   ]
-  },
-  "SARO": {
-   "armed_week": "2026-10-16",
-   "low": 19.559999465942383,
-   "group": "ITA",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "down9"
-   ]
-  },
-  "CMCSA": {
-   "armed_week": "2026-10-16",
-   "low": 20.479999542236328,
-   "group": "XLC",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "CRH": {
-   "armed_week": "2026-10-16",
-   "low": 78.62000274658203,
-   "group": "XLB",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "ad_divergence",
-    "signals_trigger"
-   ]
-  },
-  "LVS": {
-   "armed_week": "2026-10-16",
-   "low": 35.029998779296875,
-   "group": "PEJ",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "down9",
-    "signals_trigger"
-   ]
-  },
-  "AN": {
-   "armed_week": "2026-10-16",
-   "low": 151.82000732421875,
-   "group": "XRT",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "BC": {
-   "armed_week": "2026-10-16",
-   "low": 61.20000076293945,
-   "group": "XLY",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "down9"
-   ]
-  },
-  "EXP": {
-   "armed_week": "2026-10-16",
-   "low": 160.02000427246094,
-   "group": "XLB",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "down9"
-   ]
-  },
-  "GPK": {
-   "armed_week": "2026-10-16",
-   "low": 8.149999618530273,
-   "group": "XLB",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "HGV": {
-   "armed_week": "2026-10-16",
-   "low": 33.98500061035156,
-   "group": "PEJ",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "UFPI": {
-   "armed_week": "2026-10-16",
-   "low": 73.72000122070312,
-   "group": "ITB",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "ad_divergence"
-   ]
-  },
-  "WFRD": {
-   "armed_week": "2026-10-16",
-   "low": 72.4000015258789,
-   "group": "XES",
-   "released": false,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "WSO": {
-   "armed_week": "2026-10-16",
-   "low": 277.3399963378906,
-   "group": "XLI",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "ABG": {
-   "armed_week": "2026-10-16",
-   "low": 160.3000030517578,
-   "group": "XRT",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "APAM": {
-   "armed_week": "2026-10-16",
-   "low": 30.860000610351562,
-   "group": "KCE",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "BBT": {
-   "armed_week": "2026-10-16",
-   "low": 26.670000076293945,
-   "group": "KRE",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "BOOT": {
-   "armed_week": "2026-10-16",
-   "low": 110.52999877929688,
-   "group": "XRT",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "signals_trigger"
-   ]
-  },
-  "GPI": {
-   "armed_week": "2026-10-16",
-   "low": 224.64999389648438,
-   "group": "XRT",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "signals_trigger"
-   ]
-  },
-  "IBP": {
-   "armed_week": "2026-10-16",
-   "low": 176.14999389648438,
-   "group": "ITB",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "LCII": {
-   "armed_week": "2026-10-16",
-   "low": 77.58000183105469,
-   "group": "XLY",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "ad_divergence",
-    "signals_trigger"
-   ]
-  },
-  "MRP": {
-   "armed_week": "2026-10-16",
-   "low": 21.06999969482422,
-   "group": "XLRE",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "PATK": {
-   "armed_week": "2026-10-16",
-   "low": 63.0,
-   "group": "XLY",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "signals_trigger"
-   ]
-  },
-  "PHIN": {
-   "armed_week": "2026-10-16",
-   "low": 55.0,
-   "group": "XRT",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "WEN": {
-   "armed_week": "2026-10-16",
-   "low": 5.940000057220459,
-   "group": "PEJ",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
   "BX": {
    "armed_week": "2026-10-23",
    "low": 105.44000244140625,
@@ -471,7 +231,7 @@
    "armed_week": "2026-11-06",
    "low": 38.209999084472656,
    "group": "XES",
-   "released": false,
+   "released": "late",
    "signals": [
     "accumulation_exit",
     "down9"
@@ -630,15 +390,6 @@
    "armed_week": "2026-11-20",
    "low": 262.07000732421875,
    "group": "FDN",
-   "released": false,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "CARR": {
-   "armed_week": "2026-11-27",
-   "low": 49.7400016784668,
-   "group": "ITB",
    "released": true,
    "signals": [
     "accumulation_exit"
@@ -678,7 +429,7 @@
    "armed_week": "2026-11-20",
    "low": 84.59500122070312,
    "group": "FDN",
-   "released": false,
+   "released": true,
    "signals": [
     "accumulation_exit",
     "signals_trigger"
@@ -736,16 +487,6 @@
    "low": 10.239999771118164,
    "group": "SIL",
    "released": false,
-   "signals": [
-    "accumulation_exit",
-    "down9"
-   ]
-  },
-  "LEA": {
-   "armed_week": "2026-11-27",
-   "low": 101.54000091552734,
-   "group": "XLY",
-   "released": true,
    "signals": [
     "accumulation_exit",
     "down9"
@@ -838,15 +579,6 @@
     "down9"
    ]
   },
-  "ROCK": {
-   "armed_week": "2026-11-27",
-   "low": 26.56999969482422,
-   "group": "ITB",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
   "RSI": {
    "armed_week": "2026-12-04",
    "low": 10.869999885559082,
@@ -856,15 +588,6 @@
     "accumulation_exit",
     "down9",
     "signals_trigger"
-   ]
-  },
-  "SNDR": {
-   "armed_week": "2026-11-27",
-   "low": 27.204999923706055,
-   "group": "IYT",
-   "released": true,
-   "signals": [
-    "accumulation_exit"
    ]
   },
   "SXI": {
@@ -1076,10 +799,10 @@
    ]
   },
   "PBI": {
-   "armed_week": "2026-12-11",
-   "low": 14.5600004196167,
+   "armed_week": "2026-12-18",
+   "low": 14.140000343322754,
    "group": "XLI",
-   "released": true,
+   "released": false,
    "signals": [
     "accumulation_exit"
    ]
@@ -1116,7 +839,7 @@
    "armed_week": "2026-11-27",
    "low": 6.78000020980835,
    "group": "FDN",
-   "released": false,
+   "released": true,
    "signals": [
     "accumulation_exit",
     "ad_divergence"
@@ -1141,13 +864,13 @@
    ]
   },
   "ORCL": {
-   "armed_week": "2026-12-04",
+   "armed_week": "2026-12-18",
    "low": 92.2699966430664,
    "group": "IGV",
    "released": true,
    "signals": [
     "accumulation_exit",
-    "down9"
+    "signals_trigger"
    ]
   },
   "QDEL": {
@@ -1170,30 +893,31 @@
    ]
   },
   "FIS": {
-   "armed_week": "2026-12-11",
-   "low": 22.899999618530273,
+   "armed_week": "2026-12-18",
+   "low": 22.40999984741211,
    "group": "XLF",
-   "released": true,
+   "released": false,
    "signals": [
     "accumulation_exit",
     "ad_divergence"
    ]
   },
   "CTVA": {
-   "armed_week": "2026-12-11",
-   "low": 7.579999923706055,
+   "armed_week": "2026-12-18",
+   "low": 7.539999961853027,
    "group": "XLB",
-   "released": true,
+   "released": false,
    "signals": [
     "accumulation_exit"
    ]
   },
   "FLG": {
    "armed_week": "2026-12-11",
-   "low": 9.119999885559082,
+   "low": 9.0600004196167,
    "group": "KRE",
    "released": false,
    "signals": [
+    "accumulation_exit",
     "signals_trigger"
    ]
   },
@@ -1219,31 +943,12 @@
    ]
   },
   "CENTA": {
-   "armed_week": "2026-12-11",
+   "armed_week": "2026-12-18",
    "low": 30.43000030517578,
    "group": "XLP",
    "released": true,
    "signals": [
     "ad_divergence"
-   ]
-  },
-  "FHB": {
-   "armed_week": "2026-12-11",
-   "low": 21.44499969482422,
-   "group": "KRE",
-   "released": false,
-   "signals": [
-    "accumulation_exit"
-   ]
-  },
-  "GNW": {
-   "armed_week": "2026-12-11",
-   "low": 6.96999979019165,
-   "group": "KIE",
-   "released": true,
-   "signals": [
-    "accumulation_exit",
-    "down9"
    ]
   },
   "HUBG": {
@@ -1255,13 +960,389 @@
     "accumulation_exit"
    ]
   },
+  "ADM": {
+   "armed_week": "2026-12-18",
+   "low": 60.5099983215332,
+   "group": "PBJ",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "COF": {
+   "armed_week": "2026-12-18",
+   "low": 162.32000732421875,
+   "group": "XLF",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "CI": {
+   "armed_week": "2026-12-18",
+   "low": 242.75,
+   "group": "IHF",
+   "released": true,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "CFG": {
+   "armed_week": "2026-12-18",
+   "low": 52.525001525878906,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "FITB": {
+   "armed_week": "2026-12-18",
+   "low": 44.43000030517578,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "HBAN": {
+   "armed_week": "2026-12-18",
+   "low": 12.539999961853027,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "KEY": {
+   "armed_week": "2026-12-18",
+   "low": 17.15999984741211,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "MTB": {
+   "armed_week": "2026-12-18",
+   "low": 183.47999572753906,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "PNC": {
+   "armed_week": "2026-12-18",
+   "low": 188.6999969482422,
+   "group": "KBE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "RF": {
+   "armed_week": "2026-12-18",
+   "low": 23.170000076293945,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "ROST": {
+   "armed_week": "2026-12-18",
+   "low": 189.1699981689453,
+   "group": "XRT",
+   "released": true,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "SYF": {
+   "armed_week": "2026-12-18",
+   "low": 58.810001373291016,
+   "group": "XLF",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "TFC": {
+   "armed_week": "2026-12-18",
+   "low": 39.75,
+   "group": "KBE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "TWLO": {
+   "armed_week": "2026-12-18",
+   "low": 164.47000122070312,
+   "group": "IGV",
+   "released": true,
+   "signals": [
+    "accumulation_exit",
+    "down9"
+   ]
+  },
+  "EWBC": {
+   "armed_week": "2026-12-18",
+   "low": 107.86000061035156,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "FHN": {
+   "armed_week": "2026-12-18",
+   "low": 19.489999771118164,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "HIMS": {
+   "armed_week": "2026-12-18",
+   "low": 11.619999885559082,
+   "group": "IHF",
+   "released": true,
+   "signals": [
+    "accumulation_exit",
+    "down9"
+   ]
+  },
+  "ONB": {
+   "armed_week": "2026-12-18",
+   "low": 20.200000762939453,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "PNFP": {
+   "armed_week": "2026-12-18",
+   "low": 80.75,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "TXCP": {
+   "armed_week": "2026-12-18",
+   "low": 79.9800033569336,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "WAL": {
+   "armed_week": "2026-12-18",
+   "low": 59.459999084472656,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "WHR": {
+   "armed_week": "2026-12-18",
+   "low": 19.3799991607666,
+   "group": "XLY",
+   "released": true,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "YETI": {
+   "armed_week": "2026-12-18",
+   "low": 31.440000534057617,
+   "group": "XLY",
+   "released": true,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "ZION": {
+   "armed_week": "2026-12-18",
+   "low": 53.09000015258789,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "AX": {
+   "armed_week": "2026-12-18",
+   "low": 74.76000213623047,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "BANC": {
+   "armed_week": "2026-12-18",
+   "low": 13.859999656677246,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "BFH": {
+   "armed_week": "2026-12-18",
+   "low": 80.20999908447266,
+   "group": "XLF",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "BKU": {
+   "armed_week": "2026-12-18",
+   "low": 36.150001525878906,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "CLSK": {
+   "armed_week": "2026-12-18",
+   "low": 4.050000190734863,
+   "group": "XLK",
+   "released": false,
+   "signals": [
+    "accumulation_exit",
+    "down9",
+    "signals_trigger"
+   ]
+  },
+  "CUBI": {
+   "armed_week": "2026-12-18",
+   "low": 67.4000015258789,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "FHB": {
+   "armed_week": "2026-12-18",
+   "low": 20.719999313354492,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "GNW": {
+   "armed_week": "2026-12-18",
+   "low": 6.769999980926514,
+   "group": "KIE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "HE": {
+   "armed_week": "2026-12-18",
+   "low": 7.380000114440918,
+   "group": "XLU",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "LEU": {
+   "armed_week": "2026-12-18",
+   "low": 66.58999633789062,
+   "group": "XLE",
+   "released": true,
+   "signals": [
+    "accumulation_exit",
+    "signals_trigger"
+   ]
+  },
+  "LIF": {
+   "armed_week": "2026-12-18",
+   "low": 33.380001068115234,
+   "group": "IGV",
+   "released": true,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "MARA": {
+   "armed_week": "2026-12-18",
+   "low": 4.039999961853027,
+   "group": "XLK",
+   "released": false,
+   "signals": [
+    "accumulation_exit",
+    "down9"
+   ]
+  },
+  "MC": {
+   "armed_week": "2026-12-18",
+   "low": 44.119998931884766,
+   "group": "KCE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "NBHC": {
+   "armed_week": "2026-12-18",
+   "low": 29.06999969482422,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "PFS": {
+   "armed_week": "2026-12-18",
+   "low": 18.450000762939453,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
   "PIPR": {
-   "armed_week": "2026-12-11",
-   "low": 56.27000045776367,
+   "armed_week": "2026-12-18",
+   "low": 54.15999984741211,
    "group": "KCE",
    "released": false,
    "signals": [
     "ad_divergence"
+   ]
+  },
+  "SFBS": {
+   "armed_week": "2026-12-18",
+   "low": 33.275001525878906,
+   "group": "KRE",
+   "released": false,
+   "signals": [
+    "accumulation_exit"
+   ]
+  },
+  "SHOO": {
+   "armed_week": "2026-12-18",
+   "low": 30.040000915527344,
+   "group": "XLY",
+   "released": true,
+   "signals": [
+    "accumulation_exit",
+    "down9"
    ]
   }
  },
@@ -1274,7 +1355,7 @@
   "ALHC": "2026-09-04",
   "SEDG": "2026-11-27",
   "TRN": "2026-09-04",
-  "TRIP": "2026-09-11",
+  "TRIP": "2026-12-18",
   "ANIP": "2026-09-18",
   "FN": "2026-09-25",
   "MTZ": "2026-09-25",
@@ -1301,7 +1382,7 @@
   "TEX": "2026-10-23",
   "ADEA": "2026-10-23",
   "AIR": "2026-10-23",
-  "LEU": "2026-10-23",
+  "LEU": "2026-12-18",
   "GME": "2026-10-30",
   "AZO": "2026-10-30",
   "NCLH": "2026-10-30",
@@ -1521,8 +1602,17 @@
   "PINS": "2026-12-11",
   "DDOG": "2026-12-11",
   "ORCL": "2026-12-11",
-  "CENTA": "2026-12-11"
+  "CENTA": "2026-12-11",
+  "GOOGL": "2026-12-18",
+  "RDDT": "2026-12-18",
+  "CI": "2026-12-18",
+  "ROST": "2026-12-18",
+  "TWLO": "2026-12-18",
+  "HIMS": "2026-12-18",
+  "YETI": "2026-12-18",
+  "LIF": "2026-12-18",
+  "SHOO": "2026-12-18"
  },
- "last_week": "2026-12-11",
+ "last_week": "2026-12-18",
  "version": 2
 }

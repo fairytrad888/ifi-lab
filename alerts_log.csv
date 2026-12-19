@@ -258,3 +258,14 @@ week,symbol,group,group_state,reason,armed_week,acc_low,close,tag_ad_div,tag_tri
 2026-12-11,HXL,ITA,bullish,"group turned bullish, 2 weeks after the accumulation",2026-11-27,72.68000030517578,75.9800033569336,,,True,False
 2026-12-11,AXON,ITA,bullish,"group turned bullish, 2 weeks after the accumulation",2026-11-27,289.69000244140625,394.0799865722656,,,True,False
 2026-12-11,PINS,XLC,bullish,"group turned bullish, 2 weeks after the accumulation",2026-11-27,16.295000076293945,20.5,,,True,False
+2026-12-18,HIMS,IHF,bullish,signal this week in a bullish group,2026-12-18,11.619999885559082,13.3100004196167,,,True,False
+2026-12-18,GOOGL,FDN,bullish,"group turned bullish, 4 weeks after the accumulation",2026-11-20,262.07000732421875,282.489990234375,,,True,False
+2026-12-18,TRIP,FDN,bullish,"group turned bullish, 3 weeks after the accumulation",2026-11-27,6.78000020980835,7.650000095367432,,,True,False
+2026-12-18,TWLO,IGV,bullish,signal this week in a bullish group,2026-12-18,164.47000122070312,168.91000366210938,,,True,False
+2026-12-18,SHOO,XLY,bullish,signal this week in a bullish group,2026-12-18,30.040000915527344,31.489999771118164,,,True,False
+2026-12-18,ROST,XRT,basing,signal this week in a basing group,2026-12-18,189.1699981689453,199.2899932861328,,,True,False
+2026-12-18,CI,IHF,bullish,signal this week in a bullish group,2026-12-18,242.75,254.72000122070312,,,True,False
+2026-12-18,RDDT,FDN,bullish,"group turned bullish, 4 weeks after the accumulation",2026-11-20,84.59500122070312,107.83999633789062,,,True,False
+2026-12-18,LIF,IGV,bullish,signal this week in a bullish group,2026-12-18,33.380001068115234,38.869998931884766,,,True,False
+2026-12-18,YETI,XLY,bullish,signal this week in a bullish group,2026-12-18,31.440000534057617,32.86000061035156,,,True,False
+2026-12-18,LEU,XLE,bullish,signal this week in a bullish group,2026-12-18,66.58999633789062,79.69000244140625,,,True,False
