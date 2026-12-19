@@ -321,7 +321,6 @@
   "daily|GS|2026-04-14 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|ITA|2026-04-14 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|META|2026-04-14 00:00|Playbook E4 anchor reclaim": "closed",
-  "daily|PBW|2026-04-14 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|XLC|2026-04-14 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|XLY|2026-04-14 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|AAPL|2026-04-15 00:00|Playbook E4 anchor reclaim": "closed",
@@ -571,7 +570,6 @@
   "daily|EWU|2026-07-15 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|GOOGL|2026-07-15 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|MSFT|2026-07-15 00:00|Playbook E4 anchor reclaim": "closed",
-  "daily|PBW|2026-07-15 00:00|Playbook E1 trigger with trend": "closed",
   "daily|PLD|2026-07-15 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|CRM|2026-07-16 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|EOG|2026-07-16 00:00|Playbook E4 anchor reclaim": "skipped",
@@ -935,9 +933,19 @@
   "daily|META|2026-12-16 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|PLTR|2026-12-16 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|XLC|2026-12-16 00:00|Playbook E4 anchor reclaim": "skipped",
-  "daily|AVGO|2026-12-17 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|CEG|2026-12-17 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|MU|2026-12-17 00:00|Playbook E4 anchor reclaim": "pending"
+  "daily|AVGO|2026-12-17 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|CEG|2026-12-17 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|MU|2026-12-17 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|AMD|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending",
+  "daily|COP|2026-12-18 00:00|Playbook E1 trigger with trend": "pending",
+  "daily|CVX|2026-12-18 00:00|Playbook E1 trigger with trend": "pending",
+  "daily|GD|2026-12-18 00:00|Playbook E4 anchor reclaim": "skipped",
+  "daily|IGV|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending",
+  "daily|KIE|2026-12-18 00:00|Playbook E1 trigger with trend": "pending",
+  "daily|MET|2026-12-18 00:00|Playbook E1 trigger with trend": "pending",
+  "daily|T|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending",
+  "daily|TXN|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending",
+  "daily|VST|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending"
  },
  "status": {
   "E4_anchor_reclaim": "0.00%",
@@ -947,5 +955,5 @@
   "E4_anchor_reclaim": true,
   "E1_trigger_with_trend": false
  },
- "updated": "2026-12-19T01:17:09.702199+00:00"
+ "updated": "2026-12-19T09:34:58.399287+00:00"
 }

@@ -106,5 +106,8 @@
  "daily|EWD|2026-12-08 00:00|Playbook E4 anchor reclaim": 0.0,
  "daily|MSFT|2026-12-08 00:00|Playbook E1 trigger with trend": 0.0,
  "daily|IYZ|2026-12-09 00:00|Playbook E4 anchor reclaim": 0.0,
- "daily|META|2026-12-11 00:00|Playbook E4 anchor reclaim": 0.0
+ "daily|META|2026-12-11 00:00|Playbook E4 anchor reclaim": 0.0,
+ "daily|AVGO|2026-12-17 00:00|Playbook E4 anchor reclaim": 0.0,
+ "daily|CEG|2026-12-17 00:00|Playbook E4 anchor reclaim": 0.0,
+ "daily|MU|2026-12-17 00:00|Playbook E4 anchor reclaim": 0.0
 }
