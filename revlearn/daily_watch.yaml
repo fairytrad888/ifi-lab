@@ -24,3 +24,28 @@
   rsi_level: 35
   ifi_weekly: true          # weekly IFI flags (A&D red/green, Sig△, Matrix▲) for the EOW lithium scorecard
   note: "Dec 21 (owner): objective is a pullback to 80-82 that is supported (daily)"
+- symbol: ENS
+  added: 2026-12-21
+  since: 2026-12-21
+  mode: level
+  week_close_above: 135.14  # Dec 21 (owner): this week's close above last week's close
+  week_ending: 2026-12-24
+  manual: "track on the daily for sell pressure absorbed (owner checks by hand)"
+- symbol: GOOGL
+  added: 2026-12-21
+  since: 2026-12-21
+  mode: level
+  close_above: 289.00       # Dec 21 (owner): EOD close above 289 for continuation
+  manual: "check the 4-hour chart for green support at 289 (owner checks by hand)"
+- symbol: ENPH
+  added: 2026-12-21
+  since: 2026-12-21
+  mode: level
+  close_above: 21.16        # Dec 21 (owner): EOD close above 21.16
+  week_close_above: 21.95   # and this week's close above 21.95 (last week's close)
+  week_ending: 2026-12-24
+- symbol: LEU
+  added: 2026-12-21
+  since: 2026-12-21
+  mode: level
+  close_above: 81.44        # Dec 21 (owner): daily close above 81.44

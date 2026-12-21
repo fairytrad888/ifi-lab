@@ -12,6 +12,8 @@ Pullback watch (mode: pullback; support S, zone z%), on daily bars since `since`
   in zone, holding   a low reached S*(1+z%) or lower and every close stayed >= S
   supported, turned up  after the first zone touch, a green day closing above the prior day's high, closes still >= S
   support broken     a daily close below S
+Level watch (mode: level): `close_above` X -> today's daily close above X = "above", else "below" (and whether the high
+reached it). Can be combined with `week_close_above`. `manual` notes are echoed (checks the owner does by hand).
 Daily RSI(14) (Wilder) is reported with every watch; with `rsi_level`, also above/below that level and any cross today.
 With `week_close_above` (+ `week_ending`): the week's close so far vs that level (final on the week's last trading day).
 Green-volume check: green days since `since` with volume vs the 20-day average; "expanding" when the latest two green
@@ -64,13 +66,22 @@ def grade_pullback(d: pd.DataFrame, s: pd.DataFrame, e: dict) -> tuple[str, str]
 def grade(d: pd.DataFrame, e: dict) -> dict:
     avg = d["volume"].shift(1).rolling(20, min_periods=10).mean()
     s = d[d.index >= pd.Timestamp(e["since"])]
-    sup, res = float(e["support"]), float(e.get("resistance", "nan"))
+    sup, res = float(e.get("support", "nan")), float(e.get("resistance", "nan"))
     out = {"symbol": e["symbol"], "date": str(d.index[-1].date()), "close": float(d["close"].iloc[-1])}
     if s.empty:
         return {**out, "status": "no bars since start", "detail": ""}
     c, lo, hi = s["close"], s["low"], s["high"]
     tests = s.index[hi >= res] if e.get("mode", "sr") == "sr" else []
-    if e.get("mode") == "pullback":
+    if e.get("mode") == "level":
+        if e.get("close_above") is not None:
+            lv = float(e["close_above"])
+            cl, hi_ = float(d["close"].iloc[-1]), float(d["high"].iloc[-1])
+            status = f"close above {lv:g}" if cl > lv else f"close below {lv:g}"
+            det = (f"close {cl:.2f} vs {lv:g} ({cl / lv - 1:+.1%}); high {hi_:.2f}"
+                   + (" reached it intraday" if hi_ >= lv and cl <= lv else ""))
+        else:
+            status, det = "weekly level watch", f"close {d['close'].iloc[-1]:.2f}"
+    elif e.get("mode") == "pullback":
         status, det = grade_pullback(d, s, e)
     elif len(tests):
         t = tests[0]
@@ -117,6 +128,8 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
     g = s[s["close"] > s["open"]]
     vr = (g["volume"] / avg.reindex(g.index)).round(2)
     expanding = len(g) >= 2 and g["volume"].iloc[-1] > g["volume"].iloc[-2] and vr.iloc[-1] >= 1.0
+    if e.get("manual"):
+        out["manual"] = e["manual"]
     out.update(status=status, detail=det, green_days=len(g),
                green_vol=", ".join(f"{t.date():%m-%d} {v:.2f}×" for t, v in vr.items()),
                expanding_green_vol=bool(expanding), rsi=round(float(rsi(d["close"]).iloc[-1]), 1),
@@ -148,8 +161,9 @@ def main() -> int:
          "|---|---|---|---|---|---|---|---|"]
     extra = [f"- **{r['symbol']}**: " + "; ".join(x for x in (r.get("rsi_vs_level") and f"RSI {r['rsi_vs_level']}",
                                                              r.get("week_close"),
-                                                             r.get("ifi_weekly") and f"IFI {r['ifi_weekly']}") if x)
-             for r in rows if r.get("rsi_vs_level") or r.get("week_close") or r.get("ifi_weekly")]
+                                                             r.get("ifi_weekly") and f"IFI {r['ifi_weekly']}",
+                                                             r.get("manual") and f"manual check: {r['manual']}") if x)
+             for r in rows if r.get("rsi_vs_level") or r.get("week_close") or r.get("ifi_weekly") or r.get("manual")]
     for r in rows:
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | **{r['status']}** | {r.get('detail', '')} | "
                  f"{r.get('today', '')} | {r.get('rsi', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
