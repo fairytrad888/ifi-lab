@@ -76,7 +76,7 @@ def scan_reads(reads: dict, daily: dict, group_of: dict, gser: dict, uc: dict) -
     return df
 
 
-def run(out: Path, now: datetime | None = None, universe=None, daily=None, log=print) -> dict:
+def run(out: Path, now: datetime | None = None, universe=None, daily=None, log=print, closed: bool = False) -> dict:
     now = now or datetime.now(timezone.utc)
     if universe is None:
         universe, _ = fetch(WCFG["universe"]["sources"])
@@ -86,6 +86,8 @@ def run(out: Path, now: datetime | None = None, universe=None, daily=None, log=p
     spy_d = daily[WCFG["benchmark"]]
     last_day = spy_d.index[-1]
     fri = last_day + timedelta(days=(4 - last_day.weekday()) % 7)
+    if closed and fri.date() >= now.date():                 # use the last COMPLETED week instead of the forming one
+        fri = fri - timedelta(days=7)
     incl = datetime.combine((fri + timedelta(days=1)).date(), datetime.min.time(), tzinfo=timezone.utc)
     wk = lambda d: md.weekly(d, incl)  # noqa: E731  (includes the forming week ending `fri`)
     spy_w = wk(spy_d)
@@ -100,17 +102,21 @@ def run(out: Path, now: datetime | None = None, universe=None, daily=None, log=p
         if (k + 1) % 400 == 0:
             log(f"  read {k + 1}")
     df = scan_reads(reads, daily, group_of, gser, WCFG["universe"])
-    q = week_progress(last_day)
-    tag = f"{last_day.date()}"
+    q = 3 if closed else week_progress(last_day)
+    tag = f"closed-{fri.date()}" if closed else f"{last_day.date()}"
     d = out / "adhoc" / tag
     d.mkdir(parents=True, exist_ok=True)
     df.to_csv(d / "scan.csv", index=False)
-    L = [f"# Mid-week accumulation scan · forming week ending {fri.date()} (data to {last_day.date()} close)", "",
-         f"_{len(reads)} stocks read · {len(df)} hits · liquid only · PROVISIONAL: the weekly bar is still forming "
-         f"(Q{q + 1} of the week). Odds a mid-week signal survives Friday's close: red {ODDS['red'][q]}%, green "
-         f"{ODDS['green'][q]}%, Signals trigger ~{ODDS['trigger'][q]}%._", "",
-         "- **A** = red or green accumulation bar showing on the forming week.",
-         "- **B** = accumulation bar in one of the last 3 closed weeks + a NEW Sig△ or Matrix▲ this week.", ""]
+    head = (f"# Weekly accumulation scan · CLOSED week ending {fri.date()}" if closed else
+            f"# Mid-week accumulation scan · forming week ending {fri.date()} (data to {last_day.date()} close)")
+    sub_ = (f"_{len(reads)} stocks read · {len(df)} hits · liquid only · closed weekly bars (final, no repainting)._"
+            if closed else
+            f"_{len(reads)} stocks read · {len(df)} hits · liquid only · PROVISIONAL: the weekly bar is still forming "
+            f"(Q{q + 1} of the week). Odds a mid-week signal survives Friday's close: red {ODDS['red'][q]}%, green "
+            f"{ODDS['green'][q]}%, Signals trigger ~{ODDS['trigger'][q]}%._")
+    L = [head, "", sub_, "",
+         f"- **A** = red or green accumulation bar on the {'week' if closed else 'forming week'}.",
+         "- **B** = accumulation bar in one of the 3 weeks before + a NEW Sig△ or Matrix▲ that week.", ""]
     for rule, title in (("B", "B: prior accumulation + new Sig△ / Matrix▲ this week"),
                         ("A", "A: accumulation bar on the forming week")):
         sub = df[df["rule"].str.contains(rule)] if len(df) else df
@@ -124,7 +130,7 @@ def run(out: Path, now: datetime | None = None, universe=None, daily=None, log=p
                          f"{' ✓' if r['gate_open'] else ''} | {r['down_count'] or ''} |")
         L.append("")
     (d / "SCAN.md").write_text("\n".join(L))
-    res = {"forming_week": str(fri.date()), "data_to": str(last_day.date()), "read": len(reads), "hits": int(len(df)),
+    res = {"closed": closed, "forming_week": str(fri.date()), "data_to": str(last_day.date()), "read": len(reads), "hits": int(len(df)),
            "A": int(df["rule"].str.contains("A").sum()) if len(df) else 0,
            "B": int(df["rule"].str.contains("B").sum()) if len(df) else 0, "quarter": q + 1}
     (d / "RUN.json").write_text(json.dumps(res, indent=1))
@@ -134,8 +140,9 @@ def run(out: Path, now: datetime | None = None, universe=None, daily=None, log=p
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="revlearn.adhoc")
     ap.add_argument("--out")
+    ap.add_argument("--closed", action="store_true", help="scan the last completed week instead of the forming one")
     a = ap.parse_args(argv)
-    print(json.dumps(run(out_dir(a.out)), indent=1))
+    print(json.dumps(run(out_dir(a.out), closed=a.closed), indent=1))
     return 0
 
 
