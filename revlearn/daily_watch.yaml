@@ -4,6 +4,9 @@
   since: 2026-12-17          # daily bars from this date are graded
   support: 20.00
   resistance: 20.80
+  rsi_level: 35            # Dec 21 (owner): track daily RSI(14) relative to 35
+  week_close_above: 19.61  # Dec 21 (owner): this week's close above 19.61 (week ends Thu Dec 24, Christmas)
+  week_ending: 2026-12-24
   note: "monthly downtrend; needs daily strength: test of 20.8 resistance, pullback supported at 20, clear expanding green volume"
 - symbol: LRCX
   added: 2026-12-17

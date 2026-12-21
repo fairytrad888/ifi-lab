@@ -12,7 +12,8 @@ Pullback watch (mode: pullback; support S, zone z%), on daily bars since `since`
   in zone, holding   a low reached S*(1+z%) or lower and every close stayed >= S
   supported, turned up  after the first zone touch, a green day closing above the prior day's high, closes still >= S
   support broken     a daily close below S
-Daily RSI(14) (Wilder) is reported with every watch.
+Daily RSI(14) (Wilder) is reported with every watch; with `rsi_level`, also above/below that level and any cross today.
+With `week_close_above` (+ `week_ending`): the week's close so far vs that level (final on the week's last trading day).
 Green-volume check: green days since `since` with volume vs the 20-day average; "expanding" when the latest two green
 days rise in volume and the latest is >= 1.0x average.
 
@@ -88,6 +89,22 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
         status, det = "reclaimed", f"close {c.iloc[-1]:.2f} ≥ {sup:g}; best high {hi.max():.2f}, needs {res:g}"
     else:
         status, det = "below support", f"close {c.iloc[-1]:.2f} < {sup:g}; best high {hi.max():.2f}"
+    r_ser = rsi(d["close"])
+    if e.get("rsi_level") is not None:
+        lv, now_, prev = float(e["rsi_level"]), float(r_ser.iloc[-1]), float(r_ser.iloc[-2])
+        cross = " (crossed up today)" if prev < lv <= now_ else " (crossed down today)" if prev >= lv > now_ else ""
+        out["rsi_vs_level"] = f"{now_:.1f} {'above' if now_ >= lv else 'below'} {lv:g}{cross}"
+    if e.get("week_close_above") is not None:
+        lv = float(e["week_close_above"])
+        last = d.index[-1]
+        wk_start = last - pd.Timedelta(days=last.weekday())
+        wk = d[d.index >= wk_start]
+        end = pd.Timestamp(e.get("week_ending", str((wk_start + pd.Timedelta(days=4)).date())))
+        final = last >= end
+        out["week_close"] = (f"week of {wk_start.date()}: {'final' if final else 'so far'} close {wk['close'].iloc[-1]:.2f} "
+                             f"{'>' if wk['close'].iloc[-1] > lv else '≤'} {lv:g} "
+                             f"({'PASS' if wk['close'].iloc[-1] > lv else 'FAIL'}{'' if final else ', provisional'}); "
+                             f"week open {wk['open'].iloc[0]:.2f}")
     g = s[s["close"] > s["open"]]
     vr = (g["volume"] / avg.reindex(g.index)).round(2)
     expanding = len(g) >= 2 and g["volume"].iloc[-1] > g["volume"].iloc[-2] and vr.iloc[-1] >= 1.0
@@ -111,15 +128,21 @@ def main() -> int:
     L = [f"# Daily watch · {day}", "",
          "| stock | close | status | detail | today | RSI(14) | green-day volume (vs 20-day avg) | expanding |",
          "|---|---|---|---|---|---|---|---|"]
+    extra = [f"- **{r['symbol']}**: " + "; ".join(x for x in (r.get("rsi_vs_level") and f"RSI {r['rsi_vs_level']}",
+                                                             r.get("week_close")) if x)
+             for r in rows if r.get("rsi_vs_level") or r.get("week_close")]
     for r in rows:
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | **{r['status']}** | {r.get('detail', '')} | "
                  f"{r.get('today', '')} | {r.get('rsi', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
+    if extra:
+        L += [""] + extra
     (out / "daily" / f"{day}.md").write_text("\n".join(L) + "\n")
     f = out / "daily_log.csv"
     new = not f.exists()
     with f.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["date", "symbol", "close", "status", "detail", "today", "green_vol",
-                                           "expanding_green_vol", "green_days", "rsi"], extrasaction="ignore")
+                                           "expanding_green_vol", "green_days", "rsi", "rsi_vs_level", "week_close"],
+                           extrasaction="ignore")
         if new:
             w.writeheader()
         w.writerows(rows)
