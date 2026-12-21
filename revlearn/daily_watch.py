@@ -105,6 +105,15 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
                              f"{'>' if wk['close'].iloc[-1] > lv else '≤'} {lv:g} "
                              f"({'PASS' if wk['close'].iloc[-1] > lv else 'FAIL'}{'' if final else ', provisional'}); "
                              f"week open {wk['open'].iloc[0]:.2f}")
+    if e.get("ifi_weekly"):
+        from datetime import datetime, timedelta, timezone
+        from weekscan.marketdata import weekly
+        from .watchlist import ifi_flags
+        last = d.index[-1]
+        fri = last + timedelta(days=(4 - last.weekday()) % 7)
+        incl = datetime.combine((fri + timedelta(days=1)).date(), datetime.min.time(), tzinfo=timezone.utc)
+        f = ifi_flags(weekly(d, incl))
+        out["ifi_weekly"] = f"week ending {fri.date()}{'' if last.weekday() >= 3 and last >= fri - timedelta(days=1) else ' (forming)'}: {f['ifi']}"
     g = s[s["close"] > s["open"]]
     vr = (g["volume"] / avg.reindex(g.index)).round(2)
     expanding = len(g) >= 2 and g["volume"].iloc[-1] > g["volume"].iloc[-2] and vr.iloc[-1] >= 1.0
@@ -120,13 +129,13 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
 def main() -> int:
     watches = yaml.safe_load(FILE.read_text()) or []
     import time
-    daily, missing = md.daily([e["symbol"] for e in watches], "6mo")
+    daily, missing = md.daily([e["symbol"] for e in watches], "3y")
     for attempt in range(3):                      # yfinance's cache can lock under threads; retry one by one
         if not missing:
             break
         time.sleep(5)
         for t in list(missing):
-            got, _ = md.daily([t], "6mo")
+            got, _ = md.daily([t], "3y")
             daily.update(got)
         missing = [t for t in missing if t not in daily]
     rows = [grade(daily[e["symbol"]], e) if e["symbol"] in daily else {"symbol": e["symbol"], "status": "no data"}
@@ -138,8 +147,9 @@ def main() -> int:
          "| stock | close | status | detail | today | RSI(14) | green-day volume (vs 20-day avg) | expanding |",
          "|---|---|---|---|---|---|---|---|"]
     extra = [f"- **{r['symbol']}**: " + "; ".join(x for x in (r.get("rsi_vs_level") and f"RSI {r['rsi_vs_level']}",
-                                                             r.get("week_close")) if x)
-             for r in rows if r.get("rsi_vs_level") or r.get("week_close")]
+                                                             r.get("week_close"),
+                                                             r.get("ifi_weekly") and f"IFI {r['ifi_weekly']}") if x)
+             for r in rows if r.get("rsi_vs_level") or r.get("week_close") or r.get("ifi_weekly")]
     for r in rows:
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | **{r['status']}** | {r.get('detail', '')} | "
                  f"{r.get('today', '')} | {r.get('rsi', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
@@ -150,7 +160,7 @@ def main() -> int:
     new = not f.exists()
     with f.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["date", "symbol", "close", "status", "detail", "today", "green_vol",
-                                           "expanding_green_vol", "green_days", "rsi", "rsi_vs_level", "week_close"],
+                                           "expanding_green_vol", "green_days", "rsi", "rsi_vs_level", "week_close", "ifi_weekly"],
                            extrasaction="ignore")
         if new:
             w.writeheader()

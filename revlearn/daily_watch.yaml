@@ -22,4 +22,5 @@
   support: 80.00
   zone_pct: 2.5             # a low at or below 82.00 counts as reaching the 80-82 zone
   rsi_level: 35
+  ifi_weekly: true          # weekly IFI flags (A&D red/green, Sig△, Matrix▲) for the EOW lithium scorecard
   note: "Dec 21 (owner): objective is a pullback to 80-82 that is supported (daily)"
