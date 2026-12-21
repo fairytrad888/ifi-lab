@@ -60,3 +60,9 @@
   confirm_min_volume: 280000000
   confirm_vs_prior: false
   note: "EOW watch: green weekly candle on >= 280M shares (owner, Dec 16)"
+- symbol: ALB
+  added: 2026-12-21
+  flag_week: 2026-12-18
+  stop: 76.34               # the 4-week low at the Dec 18 week close (closed-week scan)
+  checks: [ifi_flags, defending_bar]
+  note: "lithium bottom thesis; daily pullback to 80-82 supported; weekly scorecard in IFI_Watchlist_Deeper_Analysis.md (owner, Dec 21)"

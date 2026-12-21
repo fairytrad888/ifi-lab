@@ -146,6 +146,26 @@ def monthly_green(daily: pd.DataFrame, min_vol: float, now) -> dict:
     return out
 
 
+def ifi_flags(w: pd.DataFrame) -> dict:
+    """IFI weekly flags on the latest completed week and how many weeks since each last printed."""
+    from weekscan import scan
+    x = scan.read_weekly(w)
+    if x is None:
+        return {"ifi": "not enough history"}
+    cols = {"red bar": "ad_washout", "green bar": "ad_washout_exit", "Sig△": "sig_trig_bull", "Matrix▲": "mx_strong_bull",
+            "A&D▲": "ad_bull_div"}
+    now_ = [k for k, c in cols.items() if c in x and bool(x[c].iloc[-1])]
+    ago = []
+    for k, c in cols.items():
+        if c in x:
+            hits = [i for i in range(1, 9) if bool(x[c].iloc[-1 - i])]
+            if hits:
+                ago.append(f"{k} {hits[0]}w ago")
+    acc = bool(x["ad_washout"].iloc[-1]) or bool(x["ad_washout_exit"].iloc[-1])
+    return {"ifi": ("this week: " + (", ".join(now_) or "none")) + ("; recent: " + ", ".join(ago) if ago else ""),
+            "ifi_accumulation_this_week": acc}
+
+
 def check(daily: dict, now) -> list[dict]:
     rows = []
     for e in load():
@@ -173,6 +193,8 @@ def check(daily: dict, now) -> list[dict]:
             r.update(confirm_week(w, e["confirm_by"], e["stop"], e.get("confirm_min_vol_ratio"),
                                   e.get("confirm_min_volume"), e.get("confirm_above"),
                                   e.get("confirm_vs_prior", True)))
+        if "ifi_flags" in e["checks"]:
+            r.update(ifi_flags(w))
         if "monthly_green" in e["checks"]:
             r.update(monthly_green(d, e.get("monthly_min_volume", 0), now))
         rows.append(r)
@@ -199,6 +221,8 @@ def report(rows: list[dict]) -> list[str]:
                  if "last_month" in r else ""), (f"month to date: {r['mtd_detail']}" if "mtd_detail" in r else "")) if x)
         if "confirm" in r:
             mo = f"**{r['confirm']}**: {r['confirm_detail']}" + (f"; {mo}" if mo else "")
+        if "ifi" in r:
+            mo = f"IFI {r['ifi']}" + (f"; {mo}" if mo else "")
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | {r['stop']:.2f} | {w} | {db} | {mo} | "
                  f"{r['note']} |")
     return L
@@ -214,6 +238,8 @@ def push_lines(rows: list[dict]) -> list[str]:
             bits.append("defending bar this week")
         if "confirm" in r:
             bits.append(f"confirmation {r['confirm']}")
+        if r.get("ifi_accumulation_this_week"):
+            bits.append("IFI accumulation bar this week")
         if "monthly_green" in r["checks"] and "last_month_met" in r:
             bits.append(f"{r['last_month']} monthly {'met' if r['last_month_met'] else 'not met'}")
         out.append(f"{r['symbol']}: " + (", ".join(bits) or "no defending bar yet"))

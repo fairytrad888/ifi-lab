@@ -15,3 +15,11 @@
   support: 190.00
   zone_pct: 1.5             # a low at or below 192.85 counts as reaching the ~190 zone
   note: "testing the high end of RSI where past bounces peaked; watch for a pullback to ~190 that holds"
+- symbol: ALB
+  added: 2026-12-21
+  since: 2026-12-21
+  mode: pullback
+  support: 80.00
+  zone_pct: 2.5             # a low at or below 82.00 counts as reaching the 80-82 zone
+  rsi_level: 35
+  note: "Dec 21 (owner): objective is a pullback to 80-82 that is supported (daily)"
