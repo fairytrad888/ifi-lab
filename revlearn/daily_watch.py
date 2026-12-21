@@ -119,7 +119,16 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
 
 def main() -> int:
     watches = yaml.safe_load(FILE.read_text()) or []
-    daily, _ = md.daily([e["symbol"] for e in watches], "6mo")
+    import time
+    daily, missing = md.daily([e["symbol"] for e in watches], "6mo")
+    for attempt in range(3):                      # yfinance's cache can lock under threads; retry one by one
+        if not missing:
+            break
+        time.sleep(5)
+        for t in list(missing):
+            got, _ = md.daily([t], "6mo")
+            daily.update(got)
+        missing = [t for t in missing if t not in daily]
     rows = [grade(daily[e["symbol"]], e) if e["symbol"] in daily else {"symbol": e["symbol"], "status": "no data"}
             for e in watches]
     out = out_dir(None)
