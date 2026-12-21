@@ -118,7 +118,7 @@ def run(out: Path, now: datetime | None = None, universe=None, daily=None, log=p
          f"- **A** = red or green accumulation bar on the {'week' if closed else 'forming week'}.",
          "- **B** = accumulation bar in one of the 3 weeks before + a NEW Sig△ or Matrix▲ that week.", ""]
     for rule, title in (("B", "B: prior accumulation + new Sig△ / Matrix▲ this week"),
-                        ("A", "A: accumulation bar on the forming week")):
+                        ("A", "A: accumulation bar on the week" if closed else "A: accumulation bar on the forming week")):
         sub = df[df["rule"].str.contains(rule)] if len(df) else df
         L += [f"## {title} ({len(sub)})", ""]
         if len(sub):
