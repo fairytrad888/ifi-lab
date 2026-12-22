@@ -8,7 +8,7 @@
    "live_total_r": -56.55200000000001,
    "live_expectancy": -1.0472592592592593,
    "live_win_rate": 0.0,
-   "open_trades": 47,
+   "open_trades": 52,
    "prior_mean": 0.2824351138101105,
    "prior_n": 4081,
    "prior_sigma": 1.4966623704991622,
@@ -29,7 +29,7 @@
    "live_total_r": -10.647999999999998,
    "live_expectancy": -1.0647999999999997,
    "live_win_rate": 0.0,
-   "open_trades": 0,
+   "open_trades": 4,
    "prior_mean": 0.33678892576734965,
    "prior_n": 662,
    "prior_sigma": 1.7797461934719432,
@@ -44,7 +44,7 @@
   }
  },
  "portfolio": {
-  "live_drawdown": -0.015369999999999998,
+  "live_drawdown": -0.010294999999999999,
   "ref_drawdown": null,
   "breaker": "ok",
   "multiplier": 1.0,

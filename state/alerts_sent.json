@@ -938,16 +938,17 @@
   "daily|AVGO|2026-12-17 00:00|Playbook E4 anchor reclaim": "open",
   "daily|CEG|2026-12-17 00:00|Playbook E4 anchor reclaim": "open",
   "daily|MU|2026-12-17 00:00|Playbook E4 anchor reclaim": "open",
-  "daily|AMD|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|COP|2026-12-18 00:00|Playbook E1 trigger with trend": "pending",
-  "daily|CVX|2026-12-18 00:00|Playbook E1 trigger with trend": "pending",
+  "daily|AMD|2026-12-18 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|COP|2026-12-18 00:00|Playbook E1 trigger with trend": "open",
+  "daily|CVX|2026-12-18 00:00|Playbook E1 trigger with trend": "open",
   "daily|GD|2026-12-18 00:00|Playbook E4 anchor reclaim": "skipped",
-  "daily|IGV|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|KIE|2026-12-18 00:00|Playbook E1 trigger with trend": "pending",
-  "daily|MET|2026-12-18 00:00|Playbook E1 trigger with trend": "pending",
-  "daily|T|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|TXN|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending",
-  "daily|VST|2026-12-18 00:00|Playbook E4 anchor reclaim": "pending"
+  "daily|IGV|2026-12-18 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|KIE|2026-12-18 00:00|Playbook E1 trigger with trend": "open",
+  "daily|MET|2026-12-18 00:00|Playbook E1 trigger with trend": "open",
+  "daily|T|2026-12-18 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|TXN|2026-12-18 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|VST|2026-12-18 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|NRG|2026-12-21 00:00|Playbook E4 anchor reclaim": "pending"
  },
  "status": {
   "E4_anchor_reclaim": "0.00%",
@@ -957,5 +958,5 @@
   "E4_anchor_reclaim": true,
   "E1_trigger_with_trend": false
  },
- "updated": "2026-12-19T16:44:57.560700+00:00"
+ "updated": "2026-12-22T03:20:54.898079+00:00"
 }

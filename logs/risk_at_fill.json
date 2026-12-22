@@ -109,5 +109,14 @@
  "daily|META|2026-12-11 00:00|Playbook E4 anchor reclaim": 0.0,
  "daily|AVGO|2026-12-17 00:00|Playbook E4 anchor reclaim": 0.0,
  "daily|CEG|2026-12-17 00:00|Playbook E4 anchor reclaim": 0.0,
- "daily|MU|2026-12-17 00:00|Playbook E4 anchor reclaim": 0.0
+ "daily|MU|2026-12-17 00:00|Playbook E4 anchor reclaim": 0.0,
+ "daily|AMD|2026-12-18 00:00|Playbook E4 anchor reclaim": 0.0,
+ "daily|COP|2026-12-18 00:00|Playbook E1 trigger with trend": 0.0,
+ "daily|CVX|2026-12-18 00:00|Playbook E1 trigger with trend": 0.0,
+ "daily|IGV|2026-12-18 00:00|Playbook E4 anchor reclaim": 0.0,
+ "daily|KIE|2026-12-18 00:00|Playbook E1 trigger with trend": 0.0,
+ "daily|MET|2026-12-18 00:00|Playbook E1 trigger with trend": 0.0,
+ "daily|T|2026-12-18 00:00|Playbook E4 anchor reclaim": 0.0,
+ "daily|TXN|2026-12-18 00:00|Playbook E4 anchor reclaim": 0.0,
+ "daily|VST|2026-12-18 00:00|Playbook E4 anchor reclaim": 0.0
 }
