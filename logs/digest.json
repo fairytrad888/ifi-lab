@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-22 03:19",
+ "generated_utc": "2026-12-22 10:38",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-21",
@@ -1551,20 +1551,7 @@
   "universe_rows": 949
  },
  "playbook_new": [],
- "alerts_this_run": [
-  "Paper fill: AMD E4 @ 506.34 stop 385.3642 target 869.2673",
-  "Paper fill: COP E1 @ 130.75 stop 120.2485 target 162.2545",
-  "Paper fill: CVX E1 @ 201.56 stop 188.1711 target 241.7266",
-  "Paper fill: IGV E4 @ 105.65 stop 94.0382 target 140.4854",
-  "Paper fill: KIE E1 @ 60.46 stop 58.5876 target 66.0772",
-  "Paper fill: MET E1 @ 89.64 stop 83.7019 target 107.4542",
-  "Paper fill: T E4 @ 23.59 stop 21.6854 target 29.3037",
-  "Paper fill: TXN E4 @ 297.51 stop 251.5563 target 435.3712",
-  "Paper fill: VST E4 @ 146.485 stop 122.2997 target 219.0408",
-  "SPY daily: Stage -1 -> 2 | stage 2 score 2 | stop 681.2025 size 3",
-  "XLP daily: Anchor lost | stage 1 score 1 | stop 86.1233 size 164",
-  "XLY daily: Stage 0 -> 3 | stage 3 score 3 | stop 111.3579 size 30"
- ],
+ "alerts_this_run": [],
  "alerts_last_7d": 136,
  "candidates": [
   {
