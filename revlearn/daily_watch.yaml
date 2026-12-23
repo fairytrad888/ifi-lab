@@ -15,6 +15,8 @@
   support: 190.00
   zone_pct: 1.5             # a low at or below 192.85 counts as reaching the ~190 zone
   note: "testing the high end of RSI where past bounces peaked; watch for a pullback to ~190 that holds"
+  compare: [SPY, QQQ, SMH, SOXX]   # Dec 23 (owner): close relative to indexes, impact of the China rare-earth / chip-bill headlines
+  compare_since: 2026-12-18        # last close before the House passed the chip bill (Mon Dec 21)
 - symbol: ALB
   added: 2026-12-21
   since: 2026-12-21
@@ -49,3 +51,10 @@
   since: 2026-12-21
   mode: level
   close_above: 81.44        # Dec 21 (owner): daily close above 81.44
+- symbol: MP
+  added: 2026-12-23
+  since: 2026-12-23
+  mode: gap
+  gap_date: 2026-12-23      # Dec 23 (owner): headline gap up on open (China rare-earth ban report); does it fade into next week?
+  iv_term: true             # front-month vs 6-month (and 12-month) ATM implied vol; rising 6-12m IV = lasting deficit priced
+  compare: [SPY, REMX]

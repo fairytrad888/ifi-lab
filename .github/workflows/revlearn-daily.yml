@@ -46,6 +46,6 @@ jobs:
       - name: Push
         run: |
           cd "$REVLEARN_OUT"
-          git add -A daily daily_log.csv
+          git add -A daily daily_log.csv iv_term_log.csv 2>/dev/null || git add -A daily daily_log.csv
           git commit -qm "Daily watch $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           git push origin revlearn-results

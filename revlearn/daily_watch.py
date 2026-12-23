@@ -16,6 +16,15 @@ Level watch (mode: level): `close_above` X -> today's daily close above X = "abo
 reached it). Can be combined with `week_close_above`. `manual` notes are echoed (checks the owner does by hand).
 Daily RSI(14) (Wilder) is reported with every watch; with `rsi_level`, also above/below that level and any cross today.
 With `week_close_above` (+ `week_ending`): the week's close so far vs that level (final on the week's last trading day).
+Gap watch (mode: gap, `gap_date` D): P = close before D, O = open on D, gap = O - P.
+  holding above open   latest close >= O
+  fading               P < latest close < O (reports the share of the gap kept)
+  gap filled           any close <= P since D (the gap has faded completely)
+With `compare` (list of index ETFs): today's % change vs each, and since `compare_since` (a close date) if given.
+With `iv_term: true`: at-the-money implied volatility by expiry from Yahoo option chains (Black-Scholes on the bid/ask
+mid, or the last trade when there is no quote; call and put at the strike nearest the close, averaged). Reports the
+front month (first expiry >= 7 days out), ~6 months and ~12 months, the 6m-minus-front spread, and the change in the
+6m and 12m IV since the first logged day. Every expiry's ATM IV is appended to iv_term_log.csv (one set per day).
 Green-volume check: green days since `since` with volume vs the 20-day average; "expanding" when the latest two green
 days rise in volume and the latest is >= 1.0x average.
 
@@ -63,6 +72,115 @@ def grade_pullback(d: pd.DataFrame, s: pd.DataFrame, e: dict) -> tuple[str, str]
     return "in zone, holding", f"zone touched {t.date()} (low {s.loc[t, 'low']:.2f}); closes holding ≥ {sup:g}"
 
 
+def grade_gap(d: pd.DataFrame, e: dict) -> tuple[str, str]:
+    g = pd.Timestamp(e["gap_date"])
+    if g not in d.index:
+        return "no gap-day bar", f"no bar on {g.date()}"
+    i = d.index.get_loc(g)
+    p, o = float(d["close"].iloc[i - 1]), float(d.loc[g, "open"])
+    gap = o - p
+    after = d[d.index >= g]
+    c = float(after["close"].iloc[-1])
+    base = (f"gap day {g.date()}: prior close {p:.2f} → open {o:.2f} ({gap / p:+.1%}), "
+            f"gap-day high {after['high'].iloc[0]:.2f}, close {after['close'].iloc[0]:.2f}")
+    filled = after[after["close"] <= p] if gap > 0 else after[after["close"] >= p]
+    if len(filled):
+        return "gap filled", f"{base}; closed {filled['close'].iloc[0]:.2f} back through {p:.2f} on {filled.index[0].date()}"
+    if (gap > 0 and c >= o) or (gap < 0 and c <= o):
+        return "holding above open" if gap > 0 else "holding below open", f"{base}; latest close {c:.2f}"
+    kept = (c - p) / gap if gap else float("nan")
+    return "fading", f"{base}; latest close {c:.2f} keeps {kept:.0%} of the gap"
+
+
+def relative(d: pd.DataFrame, e: dict, idx: dict[str, pd.DataFrame]) -> str:
+    def chg(x: pd.DataFrame, since=None):
+        if since is None:
+            return float(x["close"].iloc[-1] / x["close"].iloc[-2] - 1)
+        base = x[x.index <= pd.Timestamp(since)]["close"]
+        return float(x["close"].iloc[-1] / base.iloc[-1] - 1) if len(base) else float("nan")
+    me = chg(d)
+    parts = [f"today {e['symbol']} {me:+.2%}"] + [
+        f"{k} {chg(idx[k]):+.2%} (rel {100 * (me - chg(idx[k])):+.2f} pp)" for k in e["compare"] if k in idx]
+    out = "; ".join(parts)
+    if e.get("compare_since"):
+        sn = e["compare_since"]
+        ms = chg(d, sn)
+        out += f" | since {sn} close: {e['symbol']} {ms:+.2%}; " + "; ".join(
+            f"{k} {chg(idx[k], sn):+.2%} (rel {100 * (ms - chg(idx[k], sn)):+.2f} pp)" for k in e["compare"] if k in idx)
+    return out
+
+
+def bs_iv(price: float, s: float, k: float, t: float, call: bool, r: float = 0.04) -> float:
+    import math
+    from scipy.optimize import brentq
+    from scipy.stats import norm
+
+    def bs(v):
+        d1 = (math.log(s / k) + (r + v * v / 2) * t) / (v * math.sqrt(t))
+        d2 = d1 - v * math.sqrt(t)
+        return (s * norm.cdf(d1) - k * math.exp(-r * t) * norm.cdf(d2)) if call else \
+               (k * math.exp(-r * t) * norm.cdf(-d2) - s * norm.cdf(-d1))
+    intrinsic = max(0.0, s - k * math.exp(-r * t)) if call else max(0.0, k * math.exp(-r * t) - s)
+    if not price or price <= intrinsic + 1e-6:
+        return float("nan")
+    try:
+        return brentq(lambda v: bs(v) - price, 1e-3, 5.0)
+    except ValueError:
+        return float("nan")
+
+
+def iv_term(sym: str, spot: float, asof: pd.Timestamp) -> list[dict]:
+    import yfinance as yf
+    tk = yf.Ticker(sym)
+    rows = []
+    for exp in tk.options or []:
+        days = (pd.Timestamp(exp) - asof.normalize()).days
+        if days < 1:
+            continue
+        try:
+            ch = tk.option_chain(exp)
+        except Exception:
+            continue
+        ivs = []
+        for side, call in ((ch.calls, True), (ch.puts, False)):
+            if side is None or side.empty:
+                continue
+            r = side.iloc[(side["strike"] - spot).abs().argsort()[:1]].iloc[0]
+            bid, ask, last = (float(r.get(x) or 0) for x in ("bid", "ask", "lastPrice"))
+            px, src = ((bid + ask) / 2, "mid") if bid > 0 and ask > 0 else (last, "last")
+            v = bs_iv(px, spot, float(r["strike"]), max(days, 1) / 365, call)
+            if v == v:
+                ivs.append((v, src, float(r["strike"]), int(r.get("openInterest") or 0)))
+        if ivs:
+            rows.append({"symbol": sym, "date": str(asof.date()), "expiry": exp, "days": days,
+                         "strike": ivs[0][2], "atm_iv": round(sum(x[0] for x in ivs) / len(ivs), 4),
+                         "source": "/".join(x[1] for x in ivs), "oi": sum(x[3] for x in ivs)})
+    return rows
+
+
+def iv_summary(rows: list[dict], hist: pd.DataFrame | None) -> str:
+    if not rows:
+        return "no option data"
+    df = pd.DataFrame(rows)
+    front = df[df["days"] >= 7].iloc[0] if (df["days"] >= 7).any() else df.iloc[0]
+    pick = lambda t: df.iloc[(df["days"] - t).abs().argsort()[:1]].iloc[0]
+    m6, m12 = pick(182), pick(365)
+    txt = (f"ATM IV front {front['atm_iv']:.0%} ({front['expiry']}, {front['days']}d) · "
+           f"6m {m6['atm_iv']:.0%} ({m6['expiry']}) · 12m {m12['atm_iv']:.0%} ({m12['expiry']}) · "
+           f"6m − front {100 * (m6['atm_iv'] - front['atm_iv']):+.1f} vol pts "
+           f"({'backwardation: near-term stress priced' if m6['atm_iv'] < front['atm_iv'] else 'contango: longer-dated premium'})")
+    if hist is not None and len(hist):
+        first_day = hist["date"].min()
+        h0 = hist[hist["date"] == first_day]
+        if first_day != rows[0]["date"] and len(h0):
+            def near(t):
+                return float(h0.iloc[(h0["days"] - t).abs().argsort()[:1]]["atm_iv"].iloc[0])
+            d6, d12 = m6["atm_iv"] - near(182), m12["atm_iv"] - near(365)
+            txt += (f" · since {first_day}: 6m {100 * d6:+.1f}, 12m {100 * d12:+.1f} vol pts"
+                    + (" (6–12m IV rising)" if d6 > 0.02 and d12 > 0.02 else ""))
+    return txt
+
+
 def grade(d: pd.DataFrame, e: dict) -> dict:
     avg = d["volume"].shift(1).rolling(20, min_periods=10).mean()
     s = d[d.index >= pd.Timestamp(e["since"])]
@@ -83,6 +201,8 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
             status, det = "weekly level watch", f"close {d['close'].iloc[-1]:.2f}"
     elif e.get("mode") == "pullback":
         status, det = grade_pullback(d, s, e)
+    elif e.get("mode") == "gap":
+        status, det = grade_gap(d, e)
     elif len(tests):
         t = tests[0]
         after = s[s.index > t]
@@ -142,7 +262,8 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
 def main() -> int:
     watches = yaml.safe_load(FILE.read_text()) or []
     import time
-    daily, missing = md.daily([e["symbol"] for e in watches], "3y")
+    syms = sorted({e["symbol"] for e in watches} | {k for e in watches for k in e.get("compare", [])})
+    daily, missing = md.daily(syms, "3y")
     for attempt in range(3):                      # yfinance's cache can lock under threads; retry one by one
         if not missing:
             break
@@ -154,6 +275,25 @@ def main() -> int:
     rows = [grade(daily[e["symbol"]], e) if e["symbol"] in daily else {"symbol": e["symbol"], "status": "no data"}
             for e in watches]
     out = out_dir(None)
+    ivf = out / "iv_term_log.csv"
+    ivh = pd.read_csv(ivf) if ivf.exists() else pd.DataFrame(columns=["symbol", "date", "days", "atm_iv"])
+    for e, r in zip(watches, rows):
+        if e.get("compare") and e["symbol"] in daily:
+            try:
+                r["relative"] = relative(daily[e["symbol"]], e, daily)
+            except Exception as x:
+                r["relative"] = f"relative failed: {x}"
+        if e.get("iv_term") and e["symbol"] in daily:
+            try:
+                ivr = iv_term(e["symbol"], r["close"], pd.Timestamp(r["date"]))
+                hist = ivh[(ivh["symbol"] == e["symbol"]) & (ivh["date"] != r["date"])]
+                r["iv_term"] = iv_summary(ivr, hist)
+                ivh = pd.concat([ivh[~((ivh["symbol"] == e["symbol"]) & (ivh["date"] == r["date"]))],
+                                 pd.DataFrame(ivr)], ignore_index=True)
+            except Exception as x:
+                r["iv_term"] = f"option data failed: {x}"
+    if len(ivh):
+        ivh.to_csv(ivf, index=False)
     day = max((r.get("date", "") for r in rows), default="none")
     (out / "daily").mkdir(parents=True, exist_ok=True)
     L = [f"# Daily watch · {day}", "",
@@ -162,8 +302,10 @@ def main() -> int:
     extra = [f"- **{r['symbol']}**: " + "; ".join(x for x in (r.get("rsi_vs_level") and f"RSI {r['rsi_vs_level']}",
                                                              r.get("week_close"),
                                                              r.get("ifi_weekly") and f"IFI {r['ifi_weekly']}",
+                                                             r.get("relative") and f"vs indexes: {r['relative']}",
+                                                             r.get("iv_term") and f"options term structure: {r['iv_term']}",
                                                              r.get("manual") and f"manual check: {r['manual']}") if x)
-             for r in rows if r.get("rsi_vs_level") or r.get("week_close") or r.get("ifi_weekly") or r.get("manual")]
+             for r in rows if any(r.get(k) for k in ("rsi_vs_level", "week_close", "ifi_weekly", "relative", "iv_term", "manual"))]
     for r in rows:
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | **{r['status']}** | {r.get('detail', '')} | "
                  f"{r.get('today', '')} | {r.get('rsi', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
@@ -174,7 +316,8 @@ def main() -> int:
     new = not f.exists()
     with f.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["date", "symbol", "close", "status", "detail", "today", "green_vol",
-                                           "expanding_green_vol", "green_days", "rsi", "rsi_vs_level", "week_close", "ifi_weekly"],
+                                           "expanding_green_vol", "green_days", "rsi", "rsi_vs_level", "week_close", "ifi_weekly",
+                                           "relative", "iv_term"],
                            extrasaction="ignore")
         if new:
             w.writeheader()
