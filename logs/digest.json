@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-23 02:16",
+ "generated_utc": "2026-12-23 10:40",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-22",
@@ -1722,11 +1722,7 @@
  },
  "playbook_new": [],
  "alerts_this_run": [
-  "\u26a0 Data stale: the 2026-12-22 session has closed but 169 symbol(s) still lack it after a repair attempt (AAPL, ABBV, ABT, ACN, ADBE, AIG, AMD, AMGN +161 more; SPY ends 2026-12-21). Their signals for that day will be processed on the next run.",
-  "XBI h4: Anchor lost | stage -1 score 2 | stop 154.0124 size 119",
-  "XLE h4: Stage 0 -> 2 | stage 2 score 1 | stop 58.566 size 66",
-  "XLF h4: Stage 0 -> 2 | stage 2 score 2 | stop 54.3794 size 220",
-  "XLU h4: Stage 0 -> 2 | stage 2 score 2 | stop 42.2622 size 223"
+  "RSP h4: Stage 0 -> 2 | stage 2 score 3 | stop 212.7563 size 108"
  ],
  "alerts_last_7d": 109,
  "candidates": [
