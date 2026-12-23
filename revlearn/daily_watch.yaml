@@ -1,13 +1,13 @@
 # Owner's daily-bar watches. Checked after every weekday close by .github/workflows/revlearn-daily.yml.
 - symbol: HUBG
   added: 2026-12-17
-  since: 2026-12-17          # daily bars from this date are graded
-  support: 20.00
-  resistance: 20.80
-  rsi_level: 35            # Dec 21 (owner): track daily RSI(14) relative to 35
-  week_close_above: 19.61  # Dec 21 (owner): this week's close above 19.61 (week ends Thu Dec 24, Christmas)
-  week_ending: 2026-12-24
-  note: "monthly downtrend; needs daily strength: test of 20.8 resistance, pullback supported at 20, clear expanding green volume"
+  since: 2026-12-23          # Dec 23 (owner): objective reset after the downgrade break
+  mode: level
+  close_above: 16.32         # Dec 23 (owner): buyers defending 16.32 -> daily close above 16.32
+  week_close_above: 16.32    # and next week's close above 16.32 (week ends Thu Dec 31; Jan 1 holiday)
+  week_ending: 2026-12-31
+  rsi_level: 35
+  note: "Dec 23: broke on the Raymond James downgrade / EY auditor exit (old ladder 20 / 20.8 and 19.61 weekly retired); now watching buyers defend 16.32"
 - symbol: LRCX
   added: 2026-12-17
   since: 2026-12-17
