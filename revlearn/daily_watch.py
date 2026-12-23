@@ -23,7 +23,7 @@ Gap watch (mode: gap, `gap_date` D): P = close before D, O = open on D, gap = O 
 With `compare` (list of index ETFs): today's % change vs each, and since `compare_since` (a close date) if given.
 With `iv_term: true`: at-the-money implied volatility by expiry from Yahoo option chains (Black-Scholes on the bid/ask
 mid, or the last trade when there is no quote; call and put at the strike nearest the close, averaged). Reports the
-front month (first expiry >= 7 days out), ~6 months and ~12 months, the 6m-minus-front spread, and the change in the
+front month (first standard monthly expiry >= 7 days out; last trades from before today are skipped), ~6 months and ~12 months, the 6m-minus-front spread, and the change in the
 6m and 12m IV since the first logged day. Every expiry's ATM IV is appended to iv_term_log.csv (one set per day).
 Green-volume check: green days since `since` with volume vs the 20-day average; "expanding" when the latest two green
 days rise in volume and the latest is >= 1.0x average.
@@ -148,6 +148,9 @@ def iv_term(sym: str, spot: float, asof: pd.Timestamp) -> list[dict]:
             r = side.iloc[(side["strike"] - spot).abs().argsort()[:1]].iloc[0]
             bid, ask, last = (float(r.get(x) or 0) for x in ("bid", "ask", "lastPrice"))
             px, src = ((bid + ask) / 2, "mid") if bid > 0 and ask > 0 else (last, "last")
+            ltd = pd.Timestamp(r.get("lastTradeDate")) if r.get("lastTradeDate") is not None else None
+            if src == "last" and (ltd is None or ltd.tz_localize(None).normalize() < asof.normalize()):
+                continue                       # last trade from before today: priced off an old spot, skip
             v = bs_iv(px, spot, float(r["strike"]), max(days, 1) / 365, call)
             if v == v:
                 ivs.append((v, src, float(r["strike"]), int(r.get("openInterest") or 0)))
@@ -162,7 +165,8 @@ def iv_summary(rows: list[dict], hist: pd.DataFrame | None) -> str:
     if not rows:
         return "no option data"
     df = pd.DataFrame(rows)
-    front = df[df["days"] >= 7].iloc[0] if (df["days"] >= 7).any() else df.iloc[0]
+    monthly = df[(df["days"] >= 7) & pd.to_datetime(df["expiry"]).map(lambda x: x.weekday() in (3, 4) and 15 <= x.day <= 21)]
+    front = monthly.iloc[0] if len(monthly) else (df[df["days"] >= 7].iloc[0] if (df["days"] >= 7).any() else df.iloc[0])
     pick = lambda t: df.iloc[(df["days"] - t).abs().argsort()[:1]].iloc[0]
     m6, m12 = pick(182), pick(365)
     txt = (f"ATM IV front {front['atm_iv']:.0%} ({front['expiry']}, {front['days']}d) · "
