@@ -77,7 +77,7 @@ def grade_gap(d: pd.DataFrame, e: dict) -> tuple[str, str]:
     if g not in d.index:
         return "no gap-day bar", f"no bar on {g.date()}"
     i = d.index.get_loc(g)
-    p, o = float(d["close"].iloc[i - 1]), float(d.loc[g, "open"])
+    p, o = float(e.get("gap_prior_close") or d["close"].iloc[i - 1]), float(d.loc[g, "open"])
     gap = o - p
     after = d[d.index >= g]
     c = float(after["close"].iloc[-1])
@@ -279,6 +279,13 @@ def main() -> int:
     rows = [grade(daily[e["symbol"]], e) if e["symbol"] in daily else {"symbol": e["symbol"], "status": "no data"}
             for e in watches]
     out = out_dir(None)
+    gaps = []
+    if daily:
+        ref = max(daily.values(), key=len)
+        last = ref.index[-1]
+        bdays = pd.bdate_range(last - pd.Timedelta(days=10), last)
+        hol = {pd.Timestamp("2026-12-25"), pd.Timestamp("2027-01-01")}
+        gaps = [str(x.date()) for x in bdays if x not in ref.index and x not in hol]
     ivf = out / "iv_term_log.csv"
     ivh = pd.read_csv(ivf) if ivf.exists() else pd.DataFrame(columns=["symbol", "date", "days", "atm_iv"])
     for e, r in zip(watches, rows):
@@ -315,6 +322,9 @@ def main() -> int:
                  f"{r.get('today', '')} | {r.get('rsi', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
     if extra:
         L += [""] + extra
+    if gaps:
+        L += ["", f"> **Data warning:** Yahoo's daily bars are missing {', '.join(gaps)}. 'Today' changes and "
+              "prior-close references span more than one session; levels and closes are unaffected."]
     (out / "daily" / f"{day}.md").write_text("\n".join(L) + "\n")
     f = out / "daily_log.csv"
     new = not f.exists()

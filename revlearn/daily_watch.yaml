@@ -56,6 +56,7 @@
   added: 2026-12-23
   since: 2026-12-23
   mode: gap
+  gap_prior_close: 40.83    # Dec 22 official close (Yahoo dropped the Dec 22 bar; reported by Tickeron/Chip Dispatch)
   gap_date: 2026-12-23      # Dec 23 (owner): headline gap up on open (China rare-earth ban report); does it fade into next week?
   iv_term: true             # front-month vs 6-month (and 12-month) ATM implied vol; rising 6-12m IV = lasting deficit priced
   compare: [SPY, REMX]
