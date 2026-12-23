@@ -7,6 +7,7 @@
   week_close_above: 16.32    # and next week's close above 16.32 (week ends Thu Dec 31; Jan 1 holiday)
   week_ending: 2026-12-31
   rsi_level: 35
+  manual: "check the 4-hour chart at EOD for buyers defending 16.32 (owner checks by hand)"
   note: "Dec 23: broke on the Raymond James downgrade / EY auditor exit (old ladder 20 / 20.8 and 19.61 weekly retired); now watching buyers defend 16.32"
 - symbol: LRCX
   added: 2026-12-17
