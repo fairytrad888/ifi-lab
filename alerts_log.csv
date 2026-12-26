@@ -269,3 +269,7 @@ week,symbol,group,group_state,reason,armed_week,acc_low,close,tag_ad_div,tag_tri
 2026-12-18,LIF,IGV,bullish,signal this week in a bullish group,2026-12-18,33.380001068115234,38.869998931884766,,,True,False
 2026-12-18,YETI,XLY,bullish,signal this week in a bullish group,2026-12-18,31.440000534057617,32.86000061035156,,,True,False
 2026-12-18,LEU,XLE,bullish,signal this week in a bullish group,2026-12-18,66.58999633789062,79.69000244140625,,,True,False
+2026-12-25,NOW,IGV,bullish,signal this week in a bullish group,2026-12-25,74.23999786376953,80.26000213623047,,,True,False
+2026-12-25,COF,XLF,bullish,"group turned bullish, 1 week after the accumulation",2026-12-18,162.32000732421875,171.8800048828125,,,True,False
+2026-12-25,SYF,XLF,bullish,"group turned bullish, 1 week after the accumulation",2026-12-18,58.810001373291016,64.11000061035156,,,True,False
+2026-12-25,BFH,XLF,bullish,"group turned bullish, 1 week after the accumulation",2026-12-18,80.20999908447266,87.58999633789062,,,True,False

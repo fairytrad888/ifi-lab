@@ -1,25 +1,24 @@
 {
- "week": "2026-12-18",
- "released": 11,
+ "week": "2026-12-25",
+ "released": 4,
  "pushed": 0,
- "armed_waiting": 45,
- "groups_ok": 16,
+ "armed_waiting": 70,
+ "groups_ok": 17,
  "groups": 36,
  "missing": [
+  "ALKS",
   "DV",
   "HLX",
   "HZO",
-  "INDV",
   "IRDM",
   "ITGR",
-  "LXP",
+  "MKTX",
+  "MSGR",
   "OGN",
-  "PCRX",
-  "RAMP",
   "VYLR"
  ],
  "notes": [
-  "universe: 1502 stocks (sp400 400, sp500 503, sp600 599); 832 mapped to an industry ETF, 0 with no sector ETF"
+  "universe: 1501 stocks (sp400 400, sp500 503, sp600 598); 831 mapped to an industry ETF, 0 with no sector ETF"
  ],
  "push": "push skipped: NTFY_TOPIC not set"
 }
