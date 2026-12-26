@@ -1,14 +1,14 @@
 {
  "E4_anchor_reclaim": {
-  "live_signals": 178,
+  "live_signals": 179,
   "cancel_live": 0.0,
   "cancel_pre": 0.0,
-  "skip_live": 0.3707865168539326,
-  "skip_pre": 0.4813153961136024,
-  "stop_width_live": 0.0711348997407377,
-  "stop_width_pre": 0.07071054454759608,
-  "ks": 0.5520705709384954,
-  "ks_p": 4.627942581570341e-15,
+  "skip_live": 0.3687150837988827,
+  "skip_pre": 0.48059701492537316,
+  "stop_width_live": 0.07154794149512465,
+  "stop_width_pre": 0.07095498409784175,
+  "ks": 0.5527281624663567,
+  "ks_p": 4.268010782599909e-15,
   "ks_flag": true
  },
  "E1_trigger_with_trend": {
