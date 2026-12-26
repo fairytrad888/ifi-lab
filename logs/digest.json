@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-25 10:58",
+ "generated_utc": "2026-12-26 02:18",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-24",
@@ -1726,30 +1726,9 @@
   "live_signals_n": 199,
   "universe_rows": 959
  },
- "playbook_new": [
-  {
-   "symbol": "RSP",
-   "tf": "daily",
-   "event": "Playbook E4 anchor reclaim",
-   "close": 217.85,
-   "stop": 211.3279,
-   "target": 237.4163,
-   "cancel_if_open_below": 212.76
-  }
- ],
- "alerts_this_run": [
-  "Paper exit: EWA E4 stop -1.04R",
-  "Paper skipped: EWA E4 (a trade from this setup is already open)",
-  "Paper skipped: EWA E4 (a trade from this setup is already open)",
-  "\u2605 RSP daily: Playbook E4 anchor reclaim | entry ~217.85 stop 211.3279 target 237.4163 | 28 sh | cancel if open < 212.76",
-  "RSP daily: Stage 2 -> 3 | stage 3 score 3 | stop 211.3279 size 28",
-  "RSP daily: Anchor reclaimed | stage 3 score 3 | stop 211.3279 size 28",
-  "XLE daily: Stage 0 -> 2 | stage 2 score 0 | stop 58.351 size 50",
-  "XLF daily: Stage 0 -> 2 | stage 2 score 0 | stop 53.9728 size 88",
-  "XLP daily: Anchor reclaimed | stage -1 score 1 | stop 86.191 size 66",
-  "XLV daily: Stage 0 -> 3 | stage 3 score 1 | stop 174.5245 size 26"
- ],
- "alerts_last_7d": 78,
+ "playbook_new": [],
+ "alerts_this_run": [],
+ "alerts_last_7d": 72,
  "candidates": [
   {
    "id": "L1",
