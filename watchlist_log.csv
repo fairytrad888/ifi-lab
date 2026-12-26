@@ -17,3 +17,12 @@ week,symbol,close,w,detail,bar_this_week,last_month_met
 2026-12-18,DDOG,203.1199951171875,W complete,closed 203.12 above the middle peak 198.80 in week 2026-12-18; higher low 163.21 vs 149.84,True,
 2026-12-18,PIPR,55.0099983215332,invalidated,weekly close 55.01 below the stop 56.27,False,
 2026-12-18,IREN,14.180000305175781,,,True,
+2026-12-25,CTVA,7.730000019073486,invalidated,weekly close 7.73 below the stop 7.82,False,
+2026-12-25,QDEL,8.420000076293945,no bounce,"best bounce 8.65, needs 8.76 (L1 + 1 ATR)",True,
+2026-12-25,STRA,50.849998474121094,no bounce,"best bounce 52.76, needs 54.94 (L1 + 1 ATR)",False,False
+2026-12-25,FHB,21.5,invalidated,weekly close 21.50 below the stop 22.08,False,
+2026-12-25,ORCL,120.04000091552734,bounce,peak 126.00; no pullback of 0.5 ATR yet (a dip to 117.34 starts the second leg),False,
+2026-12-25,DDOG,196.8300018310547,W complete,closed 203.12 above the middle peak 198.80 in week 2026-12-18; higher low 163.21 vs 149.84,False,
+2026-12-25,PIPR,54.97999954223633,invalidated,weekly close 54.98 below the stop 56.27,False,
+2026-12-25,IREN,13.739999771118164,,,False,
+2026-12-25,ALB,82.70999908447266,,,False,

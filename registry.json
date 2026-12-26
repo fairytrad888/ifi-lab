@@ -14,10 +14,10 @@
    24.05
   ],
   "discovery_n": 4515,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "univ_red_share>=0.02921": {
   "id": "univ_red_share>=0.02921",
@@ -34,10 +34,10 @@
    21.17
   ],
   "discovery_n": 4515,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "spy_ret_13w<=-0.04414": {
   "id": "spy_ret_13w<=-0.04414",
@@ -54,10 +54,10 @@
    19.79
   ],
   "discovery_n": 4515,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "vix>=23.43": {
   "id": "vix>=23.43",
@@ -74,10 +74,10 @@
    19.78
   ],
   "discovery_n": 4515,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "copper_gold_13w<=-0.07898": {
   "id": "copper_gold_13w<=-0.07898",
@@ -94,10 +94,10 @@
    17.8
   ],
   "discovery_n": 4515,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "spy_dd_52w<=-0.08222": {
   "id": "spy_dd_52w<=-0.08222",
@@ -114,10 +114,10 @@
    18.62
   ],
   "discovery_n": 4515,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "yield10_chg_13w<=-0.146": {
   "id": "yield10_chg_13w<=-0.146",
@@ -134,10 +134,10 @@
    17.11
   ],
   "discovery_n": 4515,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "vix_pct_52w>=0.8654": {
   "id": "vix_pct_52w>=0.8654",
@@ -154,10 +154,10 @@
    16.75
   ],
   "discovery_n": 4515,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "breadth_stage2>=0.4": {
   "id": "breadth_stage2>=0.4",
@@ -174,10 +174,10 @@
    -3.44
   ],
   "discovery_n": 4515,
-  "forward_n": 1,
-  "forward_gap_pp": null,
+  "forward_n": 2,
+  "forward_gap_pp": 0.0,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "curve_10y_3m>=1.37": {
   "id": "curve_10y_3m>=1.37",
@@ -194,10 +194,10 @@
    -2.61
   ],
   "discovery_n": 4516,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "credit_13w<=-0.0167": {
   "id": "credit_13w<=-0.0167",
@@ -214,10 +214,10 @@
    16.03
   ],
   "discovery_n": 4516,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "spy_above_sma40==1": {
   "id": "spy_above_sma40==1",
@@ -234,10 +234,10 @@
    -0.22
   ],
   "discovery_n": 4516,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "breadth_acc>=0.25": {
   "id": "breadth_acc>=0.25",
@@ -254,10 +254,10 @@
    13.81
   ],
   "discovery_n": 4516,
-  "forward_n": 1,
-  "forward_gap_pp": null,
+  "forward_n": 2,
+  "forward_gap_pp": 0.0,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  },
  "univ_above_sma40>=0.5849": {
   "id": "univ_above_sma40>=0.5849",
@@ -274,9 +274,9 @@
    -2.04
   ],
   "discovery_n": 4516,
-  "forward_n": 1,
+  "forward_n": 2,
   "forward_gap_pp": null,
   "forward_p": null,
-  "status": "tracking (1/150 forward events)"
+  "status": "tracking (2/150 forward events)"
  }
 }

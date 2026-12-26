@@ -1,13 +1,13 @@
 {
- "week": "2026-12-18",
+ "week": "2026-12-25",
  "version": "d62a0740a52d",
- "events_total": 4881,
- "learnable": 4555,
- "candidates": 34,
+ "events_total": 4876,
+ "learnable": 4523,
+ "candidates": 33,
  "champion": "boosted_trees",
  "trusted": false,
- "brier_skill": -0.01472839305922169,
- "auc": 0.5745737574528905,
+ "brier_skill": -0.013484829770181728,
+ "auc": 0.5791049041620239,
  "frozen_findings": 14,
  "watchlist": [
   {
@@ -19,43 +19,43 @@
   },
   {
    "symbol": "QDEL",
-   "w": "new low",
-   "detail": "lowest low of the window this week (6.71)",
-   "bar_this_week": false,
+   "w": "no bounce",
+   "detail": "best bounce 8.65, needs 8.76 (L1 + 1 ATR)",
+   "bar_this_week": true,
    "last_month_met": null
   },
   {
    "symbol": "STRA",
-   "w": "new low",
-   "detail": "lowest low of the window this week (48.65)",
-   "bar_this_week": true,
+   "w": "no bounce",
+   "detail": "best bounce 52.76, needs 54.94 (L1 + 1 ATR)",
+   "bar_this_week": false,
    "last_month_met": false
   },
   {
    "symbol": "FHB",
    "w": "invalidated",
-   "detail": "weekly close 20.89 below the stop 22.08",
+   "detail": "weekly close 21.50 below the stop 22.08",
    "bar_this_week": false,
    "last_month_met": null
   },
   {
    "symbol": "ORCL",
    "w": "bounce",
-   "detail": "peak 121.47; no pullback of 0.5 ATR yet (a dip to 112.71 starts the second leg)",
-   "bar_this_week": true,
+   "detail": "peak 126.00; no pullback of 0.5 ATR yet (a dip to 117.34 starts the second leg)",
+   "bar_this_week": false,
    "last_month_met": null
   },
   {
    "symbol": "DDOG",
    "w": "W complete",
    "detail": "closed 203.12 above the middle peak 198.80 in week 2026-12-18; higher low 163.21 vs 149.84",
-   "bar_this_week": true,
+   "bar_this_week": false,
    "last_month_met": null
   },
   {
    "symbol": "PIPR",
    "w": "invalidated",
-   "detail": "weekly close 55.01 below the stop 56.27",
+   "detail": "weekly close 54.98 below the stop 56.27",
    "bar_this_week": false,
    "last_month_met": null
   },
@@ -63,34 +63,39 @@
    "symbol": "IREN",
    "w": null,
    "detail": null,
-   "bar_this_week": true,
+   "bar_this_week": false,
+   "last_month_met": null
+  },
+  {
+   "symbol": "ALB",
+   "w": null,
+   "detail": null,
+   "bar_this_week": false,
    "last_month_met": null
   }
  ],
- "logged_now": 34,
+ "logged_now": 33,
  "week_was_logged": false,
  "live": {
-  "logged": 47,
-  "weeks": 3,
-  "resolved": 6,
+  "logged": 80,
+  "weeks": 4,
+  "resolved": 7,
   "success_rate": 0.0,
-  "mean_prob": 0.3054666666666666,
-  "mean_r": -1.642327964528171,
-  "brier": 0.0933213,
-  "brier_base": 0.11063388166666667,
-  "brier_skill": 0.15648534974871853
+  "mean_prob": 0.30625714285714284,
+  "mean_r": -1.656075264791182,
+  "brier": 0.09380697142857142,
+  "brier_base": 0.11059430428571429,
+  "brier_skill": 0.1517920200824603
  },
  "missing": [
   "DV",
   "HLX",
   "HZO",
-  "INDV",
   "IRDM",
   "ITGR",
-  "LXP",
+  "MKTX",
+  "MSGR",
   "OGN",
-  "PCRX",
-  "RAMP",
   "VYLR"
  ],
  "notes": [
