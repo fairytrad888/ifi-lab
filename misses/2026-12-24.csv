@@ -1,0 +1,21 @@
+symbol,name,sub_industry,raw,move,paused_leader,peers_moved_first,short_pause,defended,peers
+MP,MP Materials,Diversified Metals & Mining,27.6,21.8,44.0,45.0,100.0,81.0,LEU KTOS AOSL HLIT INTC ADEA
+CLF,Cleveland-Cliffs,Steel,25.7,20.3,56.0,42.0,78.0,83.0,STLD CMC JCI AVT KEYS LFUS
+DAN,Dana Incorporated,Automotive Parts & Equipment,20.1,18.7,88.0,51.0,96.0,1.0,BWA ENS VC MCHP DIOD PLXS
+CALX,Calix,Application Software,17.3,17.4,17.0,90.0,55.0,59.0,MTCH SHC PATH DT ZBRA INSP
+HPQ,HP Inc.,"Technology Hardware, Storage & Peripherals",13.2,13.0,74.0,84.0,52.0,86.0,CDW WDAY DBX KD BFAM DXC
+NAVI,Navient,Consumer Finance,15.8,12.3,6.0,8.0,2.0,59.0,LGIH CAG EVTC KMPR PPC NVR
+AMR,"Alpha Metallurgical Resources, Inc.",Steel,16.0,12.2,20.0,14.0,10.0,11.0,HCC BTU FCX MP AA ALB
+ATEN,"A10 Networks, Inc.",Systems Software,12.5,11.8,22.0,37.0,84.0,100.0,EXTR ANET DOCN DDOG MKSI MTRN
+ADNT,Adient,Automotive Parts & Equipment,12.6,11.6,64.0,93.0,79.0,6.0,LEA ALV F VC GNTX EMN
+FIVN,"Five9, Inc.",Application Software,9.4,11.4,45.0,1.0,18.0,87.0,RNG PATH NOW FRSH CRM HUBS
+CDNS,Cadence Design Systems,Application Software,-13.0,-14.1,58.0,99.0,96.0,55.0,SNPS MTSI ANET LSCC IPGP MPWR
+ELF,e.l.f. Beauty,Personal Care Products,-13.3,-13.0,63.0,4.0,67.0,18.0,EL HIMS CELH COIN SBH OLLI
+FIVE,Five Below,Other Specialty Retail,-11.1,-11.8,97.0,99.0,51.0,4.0,OLLI ULTA ROST DLTR TGT CAKE
+TER,Teradyne,Semiconductor Materials & Equipment,-12.0,-11.7,30.0,36.0,8.0,11.0,COHU AEIS KEYS MKSI BHE ONTO
+ONTO,Onto Innovation,Semiconductor Materials & Equipment,-12.1,-11.7,90.0,66.0,46.0,8.0,MKSI COHU AEIS KLAC PDFS AMAT
+MKSI,MKS Inc.[18],Semiconductor Materials & Equipment,-11.1,-11.4,72.0,54.0,70.0,36.0,ONTO COHU AEIS AMAT KLAC ACLS
+VICR,Vicor Corporation,Electrical Components & Equipment,-9.9,-11.2,93.0,39.0,15.0,17.0,COHU MKSI KEYS ONTO BHE AEIS
+SNPS,Synopsys,Application Software,-10.1,-11.2,51.0,96.0,97.0,43.0,CDNS MTSI CIEN KEYS LITE COHR
+HUBG,"Hub Group, Inc.",Air Freight & Logistics,-8.1,-10.7,45.0,89.0,79.0,3.0,SNDR ODFL WERN CHRW KNX LSTR
+FN,Fabrinet,Electronic Manufacturing Services,-9.8,-10.4,2.0,66.0,36.0,38.0,VIAV COHR AEIS MTSI LITE KEYS
