@@ -1,0 +1,51 @@
+name: Ecosystem engine
+
+# After each weekday close (23:50 UTC): ranks, scores and reports from ecosystem/ go to the `eco-results` branch.
+# Never commits to the default branch and never touches the other scans.
+on:
+  schedule:
+    - cron: "50 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ecosystem
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - run: echo "ECO_OUT=$RUNNER_TEMP/eco-results" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r ecosystem/requirements.txt
+      - name: Guard window
+        run: |
+          python - <<'PY'
+          from datetime import datetime, timezone
+          import sys
+          n = datetime.now(timezone.utc); hm = n.hour * 60 + n.minute; d = n.weekday()
+          wins = [((0,1,2,3,4), 21*60+45, 23*60+15), ((1,2,3,4,5), 3*60, 4*60+15), ((5,), 11*60+45, 13*60+45)]
+          hit = [w for w in wins if d in w[0] and w[1] <= hm < w[2]]
+          print("window:", "inside a prior-system window" if hit else "clear"); sys.exit(1 if hit else 0)
+          PY
+      - name: Results branch
+        run: |
+          git config user.name "ecosystem-bot"
+          git config user.email "ecosystem-bot@users.noreply.github.com"
+          git fetch --depth 1 origin eco-results
+          git worktree add "$ECO_OUT" FETCH_HEAD
+          git -C "$ECO_OUT" checkout -B eco-results
+      - run: python -m ecosystem.engine
+      - name: Push
+        run: |
+          cd "$ECO_OUT"
+          git add -A
+          git commit -qm "Ecosystem engine $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push origin eco-results
