@@ -57,8 +57,8 @@
 | MD | Health Care Services | middle | 95 | 11 | THC NHC CRVL BALL MCK MCD |
 | CAKE | Restaurants | LEADING | 94 | 79 | DRI BJRI EAT SBUX OLLI FIVE |
 | EBAY | Broadline Retail | middle | 94 | 38 | MCD WMG ETSY BALL MO EG |
-| NSP | Human Resource & Employment Services | middle | 94 | 15 | KFY ADP BRO PLMR PAYX MRSH |
 | BSY | Application Software | middle | 94 | 75 | ADSK ROP TYL PTC MANH APPF |
+| NSP | Human Resource & Employment Services | middle | 94 | 15 | KFY ADP BRO PLMR PAYX MRSH |
 | CRVL | Health Care Services | middle | 93 | 62 | ADP BRO AMH INVH JKHY IRT |
 | TWLO | Systems Software | ARRIVING | 93 | 90 | OKTA FIVN DDOG RNG PLTR NTNX |
 | TTEK | Construction & Engineering | ARRIVING | 91 | 18 | ACN EXPO BR KBR BAH VLTO |
