@@ -153,7 +153,8 @@ def iv_term(sym: str, spot: float, asof: pd.Timestamp) -> list[dict]:
                 continue                       # last trade from before today: priced off an old spot, skip
             v = bs_iv(px, spot, float(r["strike"]), max(days, 1) / 365, call)
             if v == v:
-                ivs.append((v, src, float(r["strike"]), int(r.get("openInterest") or 0)))
+                oi = r.get("openInterest")
+                ivs.append((v, src, float(r["strike"]), int(oi) if pd.notna(oi) else 0))
         if ivs:
             rows.append({"symbol": sym, "date": str(asof.date()), "expiry": exp, "days": days,
                          "strike": ivs[0][2], "atm_iv": round(sum(x[0] for x in ivs) / len(ivs), 4),
@@ -185,12 +186,21 @@ def iv_summary(rows: list[dict], hist: pd.DataFrame | None) -> str:
     return txt
 
 
-def _div(x: pd.Series, rx: pd.Series, recent: int = 10, back: int = 60) -> dict:
-    """Peak in the last `recent` sessions vs the peak in the `back` sessions before them."""
-    a, b = x.iloc[-recent:], x.iloc[-(recent + back):-recent]
-    if len(b) < 10:
+def _div(x: pd.Series, rx: pd.Series, recent: int = 10, back: int = 60, gap: int = 5) -> dict:
+    """Latest swing high (pivot: highest within +-3 sessions; the last bar counts if it is the high of the last
+    `recent` sessions) vs the previous swing high at least `gap` sessions earlier and within `back` sessions."""
+    x = x.dropna()
+    piv = list(x.index[(x == x.rolling(7, center=True).max())])
+    if x.iloc[-1] == x.iloc[-recent:].max():
+        piv.append(x.index[-1])
+    piv = [p for p in dict.fromkeys(piv) if x.index.get_loc(p) >= len(x) - recent - back]
+    if not piv or x.index.get_loc(piv[-1]) < len(x) - recent:
+        return {"none": True}
+    ta = piv[-1]
+    prior = [p for p in piv[:-1] if x.index.get_loc(ta) - x.index.get_loc(p) >= gap]
+    if not prior:
         return {}
-    ta, tb = a.idxmax(), b.idxmax()
+    tb = max(prior, key=lambda p: x[p])
     return {"hh": a[ta] > b[tb], "rsi_lh": rx[ta] < rx[tb], "now": ta, "prev": tb,
             "v_now": float(a[ta]), "v_prev": float(b[tb]), "r_now": float(rx[ta]), "r_prev": float(rx[tb])}
 
@@ -206,8 +216,7 @@ def ratio_watch(d: pd.DataFrame, bench: pd.DataFrame, e: dict) -> tuple[str, str
     ch = lambda n: float(r.iloc[-1] / r.iloc[-1 - n] - 1)
     dv, dp = _div(r, rr), _div(d["close"], pr)
     above = r.iloc[-1] >= ma20.iloc[-1]
-    rdiv = bool(dv) and dv["hh"] and dv["rsi_lh"]
-    pdiv = bool(dp) and dp["hh"] and dp["rsi_lh"]
+    rdiv = bool(dv.get("hh")) and bool(dv.get("rsi_lh"))
     if rdiv and not above:
         status = f"ratio divergence, breaking down vs {bn}"
     elif rdiv:
@@ -221,6 +230,8 @@ def ratio_watch(d: pd.DataFrame, bench: pd.DataFrame, e: dict) -> tuple[str, str
     def fmt(lbl, x):
         if not x:
             return f"{lbl}: n/a"
+        if x.get("none"):
+            return f"{lbl}: no swing high in the last 10 sessions"
         kind = ("higher high, RSI lower high → bearish divergence" if x["hh"] and x["rsi_lh"] else
                 "higher high, RSI confirming" if x["hh"] else "no new high")
         return (f"{lbl}: high {x['v_now']:.4g} ({x['now'].date()}, RSI {x['r_now']:.1f}) vs prior "
@@ -279,8 +290,10 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
         lv = float(e["week_close_above"])
         last = d.index[-1]
         wk_start = last - pd.Timedelta(days=last.weekday())
-        wk = d[d.index >= wk_start]
         end = pd.Timestamp(e.get("week_ending", str((wk_start + pd.Timedelta(days=4)).date())))
+        if e.get("week_ending") and last > end + pd.Timedelta(days=3):
+            wk_start = end - pd.Timedelta(days=end.weekday())      # graded week is over: keep reporting that week
+        wk = d[(d.index >= wk_start) & (d.index <= wk_start + pd.Timedelta(days=6))]
         final = last >= end
         out["week_close"] = (f"week of {wk_start.date()}: {'final' if final else 'so far'} close {wk['close'].iloc[-1]:.2f} "
                              f"{'>' if wk['close'].iloc[-1] > lv else '≤'} {lv:g} "
