@@ -21,6 +21,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m ecosystem.sec_history --out "$RUNNER_TEMP/sec"
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
       - name: Push
         run: |
           mkdir "$RUNNER_TEMP/b" && cd "$RUNNER_TEMP/b" && git init -q -b eco-sec

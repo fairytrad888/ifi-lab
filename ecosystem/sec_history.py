@@ -3,23 +3,31 @@
 Run on a normal home connection:  python3 sec_history.py [--out DIR]
 Writes facts.csv.gz (each reported figure with the date it was filed), filings.csv.gz (earnings releases and reports) and
 coverage.csv, then a single zip. Sends at most about 6 requests a second (SEC allows 10) and stops if SEC refuses."""
-import argparse, csv, gzip, io, json, subprocess, sys, time, zipfile
+import argparse, csv, gzip, io, json, os, re, subprocess, sys, time, zipfile
 from pathlib import Path
-UA = "ifi-lab research fairytrad888@users.noreply.github.com"
 UNIVERSE = "https://raw.githubusercontent.com/fairytrad888/ifi-lab/main/ecosystem/universe.csv"
 TAGS = {"RevenueFromContractWithCustomerExcludingAssessedTax": "revenue", "RevenueFromContractWithCustomerIncludingAssessedTax": "revenue", "Revenues": "revenue", "SalesRevenueNet": "revenue",
         "SalesRevenueGoodsNet": "revenue", "RevenuesNetOfInterestExpense": "revenue", "EarningsPerShareDiluted": "eps", "EarningsPerShareBasicAndDiluted": "eps", "OperatingIncomeLoss": "opinc", "NetIncomeLoss": "netinc", "GrossProfit": "gross"}
 last = [0.0]
+ua = [""]
+
+
+def contact():
+    """SEC asks automated tools to declare a name and a contact email. It goes to SEC only and is not saved in any file."""
+    e = os.environ.get("SEC_CONTACT", "").strip()
+    if not e and sys.stdin.isatty(): e = input("Contact email to declare to SEC (sent to SEC only, not saved): ").strip()
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", e) or "noreply" in e: sys.exit("A real contact email is needed. Nothing was sent to SEC.")
+    ua[0] = "ifi-lab " + e
 
 
 def fetch(url):
     for k in range(4):
         time.sleep(max(0, last[0] + .16 - time.time())); last[0] = time.time()
-        r = subprocess.run(["curl", "-sS", "--compressed", "-m", "90", "-A", UA, "-w", "\n%{http_code}", url], capture_output=True)
+        r = subprocess.run(["curl", "-sS", "--compressed", "-m", "90", "-A", ua[0], "-w", "\n%{http_code}", url], capture_output=True)
         body, _, code = r.stdout.rpartition(b"\n"); code = code.decode() or "000"
         if code == "200": return body
         if code == "404": return None
-        if code == "403": sys.exit(f"Refused (403) for {url}. Stopped, nothing more was sent. Try again in an hour.")
+        if code == "403": sys.exit(f"Refused (403) for {url}. Stopped, nothing more was sent. SEC's reply: " + " ".join(re.sub(r"(?s)<style.*?</style>|<script.*?</script>|<[^>]+>", " ", body.decode("utf-8", "replace")).split())[:700])
         time.sleep(5 * (k + 1))
     return None
 
@@ -42,7 +50,7 @@ def one(s, cik):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="sec_history"); a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--out", default="sec_history"); a = ap.parse_args(); contact(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent / "universe.csv"; txt = here.read_text() if here.exists() else fetch(UNIVERSE).decode()
     u = [r["symbol"] for r in csv.DictReader(io.StringIO(txt))]; m = {v["ticker"].replace(".", "-"): v["cik_str"] for v in get("https://www.sec.gov/files/company_tickers.json").values()}
     job = [(s, m[s]) for s in u if s in m]; print(f"{len(job)} of {len(u)} stocks matched. About 10 to 20 minutes.", flush=True); C = []; t = time.time()
