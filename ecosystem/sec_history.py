@@ -2,7 +2,7 @@
 """One-off download of SEC filing history for the engine's stocks (public data, manual runs only).
 Writes facts.csv.gz (each reported figure with the date it was filed), filings.csv.gz (earnings releases and reports, with
 acceptance time) and coverage.csv. Stays under SEC's limit of 10 requests a second."""
-import argparse, threading, time
+import argparse, re, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pandas as pd, requests
@@ -20,7 +20,7 @@ def get(url):
         time.sleep(w); r = requests.get(url, headers=UA, timeout=60)
         if r.status_code == 200: return r.json()
         if r.status_code == 404: return None
-        if r.status_code == 403: raise SystemExit("SEC refused the request (403); stopping, not retrying")
+        if r.status_code == 403: raise SystemExit("SEC refused the request (403) for " + url + "; stopping, not retrying. Its reply: " + " ".join(re.sub(r"(?s)<(style|script).*?</\\1>|<[^>]+>", " ", r.text).split())[:900])
         time.sleep(10 * (k + 1))
     return None
 
