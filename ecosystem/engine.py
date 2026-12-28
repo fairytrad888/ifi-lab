@@ -28,8 +28,8 @@ SIGNALS = {
     "defended": dict(own=(), noise=.125, prior="replay no", say="held up on the market's down days"),
     "buying_volume": dict(own=(), noise=.125, prior="replay weak", say="more of its volume on up days"),
 }
-# chance that a top-fifth theme is out of the top fifth 20 sessions later (fit on 2009-2026, walk-forward AUC 0.81)
-FADE = dict(b0=.0873, margin=-1.3307, roll=1.4228, last10=-.0462, last21=-.0975, age=-.0614)
+# chance that a top-fifth theme is out of the top fifth 10 sessions later (fit on 2009-2026, walk-forward AUC 0.78)
+FADE = dict(b0=.1122, margin=-1.5843, roll=.8028, last10=-.0811, last21=-.0836, age=-.0873)
 roll = lambda a, n, f="mean": getattr(pd.DataFrame(a).rolling(n, min_periods=max(2, int(n * .8))), f)().values
 prank = lambda x: pd.Series(x).rank(pct=True).values
 
@@ -69,6 +69,7 @@ def features(X, uni, t=None):
                           mom=mom + th126, th63=th63, rel21=rel[21], rel5=rel[5], rel63=rel[63]))
     d["paused_leader"] = rk(mom) - rk(rel[21]); d["peers_moved_first"] = rk(pm(rel[21])) - rk(rel[21]); d["short_pause"] = -rel[5]
     d["defended"] = np.nansum(e[-21:][down], 0); d["buying_volume"] = np.nansum(np.where(r[-63:] > 0, V[-63:], 0), 0) / np.nansum(V[-63:], 0)
+    d["movers"] = [" ".join(sym[j] for j in p) if p[0] >= 0 else "" for p in peers]
     d["peers"] = [" ".join(sym[j] for j in p[:6]) if p[0] >= 0 else "" for p in peers]
     d = d.merge(uni, on="symbol", how="left"); d["hot"] = rk(th63) >= .8
     # industry themes
@@ -80,9 +81,9 @@ def features(X, uni, t=None):
     sd = np.nanstd(Xt[-63:], axis=0, ddof=1); ro = cu[-44] - cu[-64]; cut = np.quantile(S(63), .8)
     lg = FADE["b0"] + FADE["margin"] * (S(63) - cut) / (sd * 20 ** .5) + FADE["roll"] * ro / (sd * 20 ** .5) + FADE["last10"] * S(10) / (sd * 10 ** .5) + FADE["last21"] * S(21) / (sd * 21 ** .5) + FADE["age"] * np.log1p(age)
     th = pd.DataFrame(dict(theme=names, members=[int((ok & (g == n)).sum()) for n in names], r5=100 * S(5), r10=100 * S(10), r21=100 * S(21), r63=100 * S(63), rank63=prank(S(63)), rank21=prank(S(21)), rank10=prank(S(10)),
-                           days_leading=age, was_leading=top[-11], p_exit20=np.where(top[-1], 1 / (1 + np.exp(-lg)), np.nan)))
+                           days_leading=age, was_leading=top[-11], p_exit10=np.where(top[-1], 1 / (1 + np.exp(-lg)), np.nan)))
     lead = th.days_leading > 0
-    th["state"] = np.select([lead & (th.p_exit20 < .5), lead, ~lead & th.was_leading, ~lead & (th.rank21 >= .8) & (th.rank10 >= .6), th.rank63 <= .2], ["LEADING", "LEADING, LIKELY TO EXIT", "JUST LOST LEAD", "ARRIVING", "LAGGING"], "middle")
+    th["state"] = np.select([lead & (th.p_exit10 < .5), lead, ~lead & th.was_leading, ~lead & (th.rank21 >= .8) & (th.rank10 >= .6), th.rank63 <= .2], ["LEADING", "LEADING, LIKELY TO EXIT", "JUST LOST LEAD", "ARRIVING", "LAGGING"], "middle")
     return ix[-1], d, th
 
 
@@ -159,21 +160,70 @@ def decide(x, noise):
     return best[0], llr, best[1] or 0
 
 
+def big_moves(X, syms, ok):
+    """Daily move vs the average stock, and big moves: 5 points and 3 normal days, none in the 10 sessions before."""
+    C = X["Close"].loc[X["Close"]["SPY"].dropna().index, list(syms)].astype(float); r = C.pct_change(fill_method=None).clip(-.9, 3)
+    e = r.sub(r.loc[:, np.asarray(ok)].clip(-.5, .5).mean(axis=1), axis=0); sd = e.rolling(63, min_periods=40).std().shift(1)
+    h = pd.DataFrame(np.where((e.abs() >= .05) & (e.abs() >= 3 * sd), np.sign(e), 0), e.index, e.columns)
+    return e, h, h.where((h != 0).astype(float).shift(1).rolling(10, min_periods=1).sum() == 0, 0)
+
+
+def early_read(X, d):
+    """Session 1: who just broke away. Session 2: does the move belong to the THEME (its 15 closest movers) or the INDIVIDUAL."""
+    e, _, new = big_moves(X, d.symbol, d.ok); V = X["Volume"].reindex(e.index)[list(d.symbol)]; q = d.set_index("symbol"); rows = []
+    for k in (2, 1):
+        t = len(e) - k; mv = (1 + e.iloc[t:]).prod(min_count=k) - 1
+        for s in new.columns[(new.iloc[t] != 0) & d.ok.values]:
+            g = new.iloc[t][s]; a = mv.reindex(q.movers[s].split()).dropna() * g; br, av = (a > 0).mean(), a.mean()
+            rows.append(dict(session=k, symbol=s, name=q.name_[s] if "name_" in q else "", sub_industry=q.sub_industry[s], direction="up" if g > 0 else "down", move=100 * mv[s], movers_with_it=100 * br, movers_avg=100 * av * g,
+                             volume=V.iloc[t][s] / V.iloc[max(0, t - 21):t][s].mean(), read="THEME" if br >= .7 and av >= .005 * k else "INDIVIDUAL" if br <= .5 else "UNCLEAR", peers=q.peers[s]))
+    return pd.DataFrame(rows, columns="session symbol name sub_industry direction move movers_with_it movers_avg volume read peers".split())
+
+
+def early_table(out, X):
+    """Grok's calls made before a move (grok_early.csv: day,symbol,scope,direction,sign,...). Counts big moves in the next 10
+    sessions, right way and wrong way, against five twins of the same sector and volatility over the same days."""
+    p = out / "grok_early.csv"
+    if not p.exists(): return []
+    a, H = [], {}
+    days, last, seen = X["Close"]["SPY"].dropna().index, {}, []
+    for r in pd.read_csv(p).sort_values("day").itertuples():               # a repeat within 10 sessions is the same call
+        i = days.searchsorted(pd.Timestamp(r.day)); k = (r.symbol, str(r.direction).lower())
+        if k not in last or i - last[k] > 10: last[k] = i; seen.append(r)
+    for q, g in pd.DataFrame(seen).groupby("day"):
+        f = out / "ranks" / f"{q}.csv.gz"
+        if not f.exists(): continue
+        z = pd.read_csv(f); z = z[z.ok & z.symbol.isin(X["Close"].columns)].reset_index(drop=True); _, h, _ = big_moves(X, z.symbol, np.ones(len(z), bool)); w = h.loc[h.index > pd.Timestamp(q)].iloc[:10]
+        if not len(w): continue
+        first = w.where(w != 0).bfill().iloc[0].fillna(0); y = outcome(X, z.symbol, q, 10); c = pd.Series(clean(z, y), z.symbol) if y is not None else None
+        for r in g.itertuples():
+            if r.symbol not in first.index: continue
+            i = z.index[z.symbol == r.symbol][0]; tw = z[(z.sector == z.sector[i]) & ~z.symbol.isin(g.symbol)]; tw = tw.assign(k=(tw.vol - z.vol[i]).abs()).nsmallest(5, "k").symbol; sg = 1 if str(r.direction).lower() == "up" else -1
+            a.append((len(w), first[r.symbol] == sg, first[r.symbol] == -sg, (first[tw] == sg).mean(), (first[tw] == -sg).mean(), sg * 100 * c[r.symbol] if c is not None else np.nan))
+    if not a: return ["Calls logged; no session since then yet."]
+    t = pd.DataFrame(a, columns="age hit miss thit tmiss ret".split()).astype(float); n = len(t); ed = (t.hit - t.miss) - (t.thit - t.tmiss)
+    L = [f"{n} calls, {int((t.age >= 10).sum())} with all 10 sessions done.", "", "| | Big move the right way | Big move the wrong way |", "|---|---|---|", f"| Grok's calls | {100 * t.hit.mean():.0f}% | {100 * t.miss.mean():.0f}% |", f"| Similar stocks, same days | {100 * t.thit.mean():.0f}% | {100 * t.tmiss.mean():.0f}% |",
+         "", f"Net edge {100 * ed.mean():+.1f} points" + (f" (t {ed.mean() / (ed.std() / n ** .5):+.1f}, treats calls as independent)" if n > 5 and ed.std() > 0 else "")]
+    if t.ret.notna().any(): L.append(f"Return over 10 sessions vs comparable stocks, in the called direction: {t.ret.mean():+.2f}% ({int(t.ret.notna().sum())} calls)")
+    return L
+
+
 def cause_table(out, X):
-    """Grok's cause labels (grok_labels.csv: day,symbol,cause,lasting), scored blind: did the move keep going or reverse?"""
+    """Grok's cause labels (grok_labels.csv: day,symbol,cause,lasting,scope), scored blind: did the move keep going or reverse?"""
     p = out / "grok_labels.csv"
     if not p.exists(): return []
     rows = []
     for q, g in pd.read_csv(p).drop_duplicates(["day", "symbol"]).groupby("day"):
-        if not (out / "misses" / f"{q}.csv").exists() or not (out / "ranks" / f"{q}.csv.gz").exists(): continue
-        mv = pd.read_csv(out / "misses" / f"{q}.csv").set_index("symbol").move; z = pd.read_csv(out / "ranks" / f"{q}.csv.gz")
+        mv = [pd.read_csv(out / k / f"{q}.csv").set_index("symbol").move for k in ("events", "misses") if (out / k / f"{q}.csv").exists()]
+        if not mv or not (out / "ranks" / f"{q}.csv.gz").exists(): continue
+        mv = pd.concat(mv); mv = mv[~mv.index.duplicated()]; z = pd.read_csv(out / "ranks" / f"{q}.csv.gz")
         for h in (5, 10, 20):
             y = outcome(X, z.symbol, q, h)
             if y is None: continue
-            res = pd.Series(clean(z, y), index=z.symbol); rows += [(r.cause, r.lasting, h, 100 * np.sign(mv.get(r.symbol, np.nan)) * res.get(r.symbol, np.nan)) for r in g.itertuples()]
+            res = pd.Series(clean(z, y), index=z.symbol); rows += [(r.cause, r.lasting, getattr(r, "scope", "not given"), h, 100 * np.sign(mv.get(r.symbol, np.nan)) * res.get(r.symbol, np.nan)) for r in g.itertuples()]
     if not rows: return ["Labels logged; none has 5 sessions of results yet."]
-    t = pd.DataFrame(rows, columns=["cause", "lasting", "h", "go"]).dropna(); L = ["| Cause | Sessions after | Cases | Kept going (+) or reversed (-) | t |", "|---|---|---|---|---|"]
-    for (c, h), g in [*t.groupby(["cause", "h"]), *t.assign(lasting="judged lasting: " + t.lasting.astype(str)).groupby(["lasting", "h"])]: L.append(f"| {c} | {h} | {len(g)} | {g.go.mean():+.2f}% | {g.go.mean() / (g.go.std() / len(g) ** .5) if len(g) > 2 else float('nan'):+.1f} |")
+    t = pd.DataFrame(rows, columns=["cause", "lasting", "scope", "h", "go"]).dropna(); L = ["| Cause | Sessions after | Cases | Kept going (+) or reversed (-) | t |", "|---|---|---|---|---|"]
+    for (c, h), g in [*t.groupby(["cause", "h"]), *t.assign(lasting="judged lasting: " + t.lasting.astype(str)).groupby(["lasting", "h"]), *t.assign(scope="Grok read: " + t.scope.astype(str)).groupby(["scope", "h"])]: L.append(f"| {c} | {h} | {len(g)} | {g.go.mean():+.2f}% | {g.go.mean() / (g.go.std() / len(g) ** .5) if len(g) > 2 else float('nan'):+.1f} |")
     return L
 
 
@@ -181,7 +231,7 @@ def rank_days(out): return sorted(p.name[:10] for p in (out / "ranks").glob("*.c
 
 
 def run(out, asof=None, snap=True, X=None):
-    out = Path(out); [(out / k).mkdir(parents=True, exist_ok=True) for k in ("ranks", "themes", "snapshots", "misses", "reports")]
+    out = Path(out); [(out / k).mkdir(parents=True, exist_ok=True) for k in ("ranks", "themes", "snapshots", "misses", "events", "reports")]
     uni = pd.read_csv(HERE / "universe.csv"); end = pd.Timestamp(asof) if asof else pd.Timestamp.now(tz="America/New_York").tz_localize(None).normalize()
     if X is None: X = fetch(["SPY", *uni.symbol], str((end - pd.Timedelta(days=800)).date()), str((end + pd.Timedelta(days=1)).date()))
     now = pd.Timestamp.now(tz="America/New_York")
@@ -224,9 +274,10 @@ def run(out, asof=None, snap=True, X=None):
     # theme-exit calibration
     cal = []; days = X["Close"]["SPY"].dropna().index
     for q in rank_days(out):
-        i = days.searchsorted(pd.Timestamp(q)); u = str(days[i + 20].date()) if i + 20 < len(days) else None
+        i = days.searchsorted(pd.Timestamp(q)); u = str(days[i + 10].date()) if i + 10 < len(days) else None
         if u and (out / "themes" / f"{u}.csv").exists():
-            m = pd.read_csv(out / "themes" / f"{q}.csv").merge(pd.read_csv(out / "themes" / f"{u}.csv"), on="theme", suffixes=("", "_u")); m = m[m.p_exit20.notna()]; cal.append((m.p_exit20.mean(), (m.days_leading_u == 0).mean(), len(m)))
+            if "p_exit10" not in pd.read_csv(out / "themes" / f"{q}.csv", nrows=1): continue
+            m = pd.read_csv(out / "themes" / f"{q}.csv").merge(pd.read_csv(out / "themes" / f"{u}.csv"), on="theme", suffixes=("", "_u")); m = m[m.p_exit10.notna()]; cal.append((m.p_exit10.mean(), (m.days_leading_u == 0).mean(), len(m)))
     # candidate list: only signals that have earned a vote
     state = dict(zip(th.theme, th.state)); d["theme_state"] = d.sub_industry.map(state).fillna("small group"); d["score"] = sum(w * np.nan_to_num(prank(np.where(d.ok, d[k], np.nan)), nan=.5) for k, w in vote.items()) / sum(vote.values())
     pool = d[d.ok & (d.hot | d.theme_state.isin(["LEADING", "ARRIVING"])) & ~d.theme_state.isin(["LEADING, LIKELY TO EXIT", "JUST LOST LEAD", "LAGGING"])]
@@ -235,13 +286,14 @@ def run(out, asof=None, snap=True, X=None):
     pr = []
     if pp.exists():
         P = pd.read_csv(pp)
-        for h in (5, 20, 40):
+        for h in (5, 10, 20):
             v = []
             for q, z in P.groupby("day"):
                 if pd.Timestamp(q) < X["Close"].index[0]: continue
                 k = pd.read_csv(out / "ranks" / f"{q}.csv.gz"); y = outcome(X, k.symbol, q, h)
                 if y is not None: res = pd.Series(clean(k, y), index=k.symbol); v.append(res.reindex(z.symbol).mean())
             if v: pr.append(f"{h} sessions: {100 * np.mean(v):+.2f}% per name vs comparable stocks ({len(v)} lists)")
+    ev = early_read(X, d.rename(columns={"name": "name_"})); ev.round(2).to_csv(out / "events" / f"{D}.csv", index=False)
     # misses: the largest unexplained moves of the last 5 sessions and what we knew before them
     ix = X["Close"]["SPY"].dropna().index; _, b, _ = features(X, uni, len(ix) - 6); y = outcome(X, b.symbol, ix[-6], 5); b["move"] = 100 * (np.exp(clean(b, y)) - 1); b["raw"] = 100 * (np.exp(y) - 1)
     for k in ("paused_leader", "peers_moved_first", "short_pause", "defended"): b[k] = (100 * prank(np.where(b.ok, b[k], np.nan))).round()
@@ -258,10 +310,10 @@ def run(out, asof=None, snap=True, X=None):
         if r.state != "collecting" and was.get(r.signal) != r.state: alerts.insert(0, f"SIGNAL {r.state}: {r.signal} after {r.decided_at} sessions")
     vf.write_text(json.dumps(dict(zip(ver.signal, ver.state)), indent=1))
     L = [f"# Ecosystem engine · close of {D}", "", f"{int(cover)} stocks ranked · fundamentals snapshot: {note} · paper research only", "", "## Changes since the last run", *([f"- {a}" for a in alerts] or ["- none"]), "", "## Themes (industry groups vs the average stock)",
-         "| Theme | State | 63 sessions | 21 | 10 | Sessions leading | Chance it loses the lead in 20 |", "|---|---|---|---|---|---|---|"]
+         "| Theme | State | 63 sessions | 21 | 10 | Sessions leading | Chance it loses the lead in 10 |", "|---|---|---|---|---|---|---|"]
     od = ["LEADING", "ARRIVING", "LEADING, LIKELY TO EXIT", "JUST LOST LEAD"]
     for r in th[th.state.isin(od)].assign(o=lambda q: q.state.map(od.index)).sort_values(["o", "r63"], ascending=[True, False]).itertuples():
-        L.append(f"| {r.theme} | {r.state} | {r.r63:+.1f}% | {r.r21:+.1f}% | {r.r10:+.1f}% | {r.days_leading or '-'} | {'' if np.isnan(r.p_exit20) else f'{100 * r.p_exit20:.0f}%'} |")
+        L.append(f"| {r.theme} | {r.state} | {r.r63:+.1f}% | {r.r21:+.1f}% | {r.r10:+.1f}% | {r.days_leading or '-'} | {'' if np.isnan(r.p_exit10) else f'{100 * r.p_exit10:.0f}%'} |")
     if cal: q = np.array(cal); L += ["", f"Exit forecast check: expected {100 * np.average(q[:, 0], weights=q[:, 2]):.0f}% to lose the lead, {100 * np.average(q[:, 1], weights=q[:, 2]):.0f}% did."]
     L += ["", "## Paper list (max 2 per industry; votes: " + ", ".join(use) + ")", "| Stock | Industry | Theme state | Score | Growth rank | Closest movers |", "|---|---|---|---|---|---|"]
     gr = 100 * prank(np.where(d.ok, d.growth, np.nan)); d["gr"] = gr
@@ -269,6 +321,10 @@ def run(out, asof=None, snap=True, X=None):
     L += ["", "## Signals (links are x100; +3 or more is what the test looks for)", "| Signal | Meaning | Replay | Verdict | Sessions | Evidence (drop at -1.6, confirm at +4.4) | 3 | 5 | 10 | 20 | 40 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     fm = lambda v: "" if pd.isna(v) else f"{v:+.1f}"
     L += [f"| {r.signal} | {SIGNALS[r.signal]['say']} | {r.prior} | {r.state} | {r.sessions} | {r.evidence:+.2f} | " + " | ".join(fm(getattr(r, f'link{h}')) for h in HZ) + " |" for r in ver.itertuples()]
+    L += ["", "## Early read: does the move belong to the theme or to one stock?", "Big moves of the last two sessions vs the average stock. THEME = at least 70% of its 15 closest movers went with it. Past data: this read alone does not say what happens next; the cause has to.", "",
+          "| Session | Stock | Industry | Move | Movers with it | Read | Volume vs usual | Closest movers |", "|---|---|---|---|---|---|---|---|"]
+    L += [f"| {r.session} | {r.symbol} | {r.sub_industry} | {r.move:+.1f}% | {r.movers_with_it:.0f}% ({r.movers_avg:+.1f}%) | {r.read}{' (first look)' if r.session == 1 else ''} | {r.volume:.1f}x | {r.peers} |" for r in ev.assign(a=ev.move.abs()).sort_values(["session", "a"], ascending=[True, False]).groupby("session").head(15).itertuples()] or ["| - | no big moves | | | | | | |"]
+    L += ["", "## Grok's early calls (made before the move)", *(early_table(out, X) or ["No calls logged yet."])]
     L += ["", "## Unexplained moves, last 5 sessions (send to Grok for a cause)", "Own move = after removing market, size, volatility, momentum, theme and sector.", "", "| Stock | Industry | Move | Own move | Closest movers |", "|---|---|---|---|---|"]
     L += [f"| {r.symbol} | {r.sub_industry} | {r.raw:+.1f}% | {r.move:+.1f}% | {r.peers} |" for r in mi.itertuples()]
     ct = cause_table(out, X); L += ["", "## Do causes matter? (Grok labels)", *(ct or ["No labels yet."])]

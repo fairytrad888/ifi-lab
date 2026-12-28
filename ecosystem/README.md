@@ -18,6 +18,7 @@ At least 15 scored sessions are needed.
 
 **Files on the `eco-results` branch:** `LATEST.md` (read this), `reports/`, `ranks/`, `themes/`, `snapshots/` (Yahoo growth,
 estimates, short interest as seen that day), `scores.csv`, `verdicts.csv`, `picks.csv`, `misses/`, and optional
-`grok_labels.csv` (`day,symbol,cause,lasting`).
+`grok_labels.csv` (`day,symbol,cause,lasting,scope`) and `grok_early.csv` (`day,symbol,scope,direction,sign,source_date,source_url`).
+`events/` holds the two-session read: THEME, INDIVIDUAL or UNCLEAR. Grok's calls are judged at 10 sessions.
 
 Run by hand: `python -m ecosystem.engine --out DIR` (not between 9:30 and 16:30 ET on weekdays).
