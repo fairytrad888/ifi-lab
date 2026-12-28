@@ -191,8 +191,9 @@ def _div(x: pd.Series, rx: pd.Series, recent: int = 10, back: int = 60, gap: int
     `recent` sessions) vs the previous swing high at least `gap` sessions earlier and within `back` sessions."""
     x = x.dropna()
     piv = list(x.index[(x == x.rolling(7, center=True).max())])
-    if x.iloc[-1] == x.iloc[-recent:].max():
-        piv.append(x.index[-1])
+    tail = x.iloc[-recent:].idxmax()
+    if x.index.get_loc(tail) >= len(x) - 3:          # forming high in the last 3 sessions (not yet a confirmed pivot)
+        piv.append(tail)
     piv = [p for p in dict.fromkeys(piv) if x.index.get_loc(p) >= len(x) - recent - back]
     if not piv or x.index.get_loc(piv[-1]) < len(x) - recent:
         return {"none": True}
