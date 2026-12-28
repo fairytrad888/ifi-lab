@@ -59,3 +59,15 @@
   gap_date: 2026-12-23      # Dec 23 (owner): headline gap up on open (China rare-earth ban report); does it fade into next week?
   iv_term: true             # front-month vs 6-month (and 12-month) ATM implied vol; rising 6-12m IV = lasting deficit priced
   compare: [SPY, REMX]
+- symbol: ITA
+  added: 2026-12-28
+  since: 2026-12-28
+  mode: ratio
+  ratio_vs: SPY
+  note: "Dec 28 (owner): monitor strength vs SPY; daily ratio bearish divergence observed (price extending, signals and RSI lower high)"
+- symbol: LMT
+  added: 2026-12-28
+  since: 2026-12-28
+  mode: ratio
+  ratio_vs: SPY
+  note: "Dec 28 (owner): monitor strength vs SPY; daily ratio bearish divergence observed (price extending, signals and RSI lower high)"

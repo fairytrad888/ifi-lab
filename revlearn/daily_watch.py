@@ -185,6 +185,50 @@ def iv_summary(rows: list[dict], hist: pd.DataFrame | None) -> str:
     return txt
 
 
+def _div(x: pd.Series, rx: pd.Series, recent: int = 10, back: int = 60) -> dict:
+    """Peak in the last `recent` sessions vs the peak in the `back` sessions before them."""
+    a, b = x.iloc[-recent:], x.iloc[-(recent + back):-recent]
+    if len(b) < 10:
+        return {}
+    ta, tb = a.idxmax(), b.idxmax()
+    return {"hh": a[ta] > b[tb], "rsi_lh": rx[ta] < rx[tb], "now": ta, "prev": tb,
+            "v_now": float(a[ta]), "v_prev": float(b[tb]), "r_now": float(rx[ta]), "r_prev": float(rx[tb])}
+
+
+def ratio_watch(d: pd.DataFrame, bench: pd.DataFrame, e: dict) -> tuple[str, str, str]:
+    """Stock / benchmark close ratio: trend, RSI(14) of the ratio, and bearish-divergence checks
+    (higher high in the last 10 sessions vs the prior 60, with a lower RSI at that high) on the ratio and on price."""
+    bn = e.get("ratio_vs", "SPY")
+    j = pd.concat([d["close"], bench["close"]], axis=1, join="inner").dropna()
+    r = j.iloc[:, 0] / j.iloc[:, 1]
+    rr, pr = rsi(r), rsi(d["close"])
+    ma20 = r.rolling(20).mean()
+    ch = lambda n: float(r.iloc[-1] / r.iloc[-1 - n] - 1)
+    dv, dp = _div(r, rr), _div(d["close"], pr)
+    above = r.iloc[-1] >= ma20.iloc[-1]
+    rdiv = bool(dv) and dv["hh"] and dv["rsi_lh"]
+    pdiv = bool(dp) and dp["hh"] and dp["rsi_lh"]
+    if rdiv and not above:
+        status = f"ratio divergence, breaking down vs {bn}"
+    elif rdiv:
+        status = f"ratio bearish divergence vs {bn}"
+    elif not above:
+        status = f"lagging {bn} (ratio < 20d avg)"
+    else:
+        status = f"leading {bn} (ratio ≥ 20d avg)"
+    det = (f"ratio vs {bn} {r.iloc[-1]:.4f}: 1d {ch(1):+.2%}, 5d {ch(5):+.2%}, 20d {ch(20):+.2%}; "
+           f"{'above' if above else 'below'} 20d avg {ma20.iloc[-1]:.4f}; ratio RSI {rr.iloc[-1]:.1f}")
+    def fmt(lbl, x):
+        if not x:
+            return f"{lbl}: n/a"
+        kind = ("higher high, RSI lower high → bearish divergence" if x["hh"] and x["rsi_lh"] else
+                "higher high, RSI confirming" if x["hh"] else "no new high")
+        return (f"{lbl}: high {x['v_now']:.4g} ({x['now'].date()}, RSI {x['r_now']:.1f}) vs prior "
+                f"{x['v_prev']:.4g} ({x['prev'].date()}, RSI {x['r_prev']:.1f}): {kind}")
+    extra = fmt("ratio", dv) + "; " + fmt("price", dp)
+    return status, det, extra
+
+
 def grade(d: pd.DataFrame, e: dict) -> dict:
     avg = d["volume"].shift(1).rolling(20, min_periods=10).mean()
     s = d[d.index >= pd.Timestamp(e["since"])]
@@ -207,6 +251,8 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
         status, det = grade_pullback(d, s, e)
     elif e.get("mode") == "gap":
         status, det = grade_gap(d, e)
+    elif e.get("mode") == "ratio":
+        status, det = "ratio watch", ""
     elif len(tests):
         t = tests[0]
         after = s[s.index > t]
@@ -266,7 +312,8 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
 def main() -> int:
     watches = yaml.safe_load(FILE.read_text()) or []
     import time
-    syms = sorted({e["symbol"] for e in watches} | {k for e in watches for k in e.get("compare", [])})
+    syms = sorted({e["symbol"] for e in watches} | {k for e in watches for k in e.get("compare", [])}
+                  | {e.get("ratio_vs", "SPY") for e in watches if e.get("mode") == "ratio"})
     daily, missing = md.daily(syms, "3y")
     for attempt in range(3):                      # yfinance's cache can lock under threads; retry one by one
         if not missing:
@@ -289,6 +336,12 @@ def main() -> int:
     ivf = out / "iv_term_log.csv"
     ivh = pd.read_csv(ivf) if ivf.exists() else pd.DataFrame(columns=["symbol", "date", "days", "atm_iv"])
     for e, r in zip(watches, rows):
+        bn = e.get("ratio_vs", "SPY")
+        if e.get("mode") == "ratio" and e["symbol"] in daily and bn in daily:
+            try:
+                r["status"], r["detail"], r["ratio_peaks"] = ratio_watch(daily[e["symbol"]], daily[bn], e)
+            except Exception as x:
+                r["status"], r["detail"] = "ratio failed", str(x)
         if e.get("compare") and e["symbol"] in daily:
             try:
                 r["relative"] = relative(daily[e["symbol"]], e, daily)
@@ -314,9 +367,10 @@ def main() -> int:
                                                              r.get("week_close"),
                                                              r.get("ifi_weekly") and f"IFI {r['ifi_weekly']}",
                                                              r.get("relative") and f"vs indexes: {r['relative']}",
+                                                             r.get("ratio_peaks") and f"divergence check: {r['ratio_peaks']}",
                                                              r.get("iv_term") and f"options term structure: {r['iv_term']}",
                                                              r.get("manual") and f"manual check: {r['manual']}") if x)
-             for r in rows if any(r.get(k) for k in ("rsi_vs_level", "week_close", "ifi_weekly", "relative", "iv_term", "manual"))]
+             for r in rows if any(r.get(k) for k in ("rsi_vs_level", "week_close", "ifi_weekly", "relative", "ratio_peaks", "iv_term", "manual"))]
     for r in rows:
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | **{r['status']}** | {r.get('detail', '')} | "
                  f"{r.get('today', '')} | {r.get('rsi', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
@@ -331,7 +385,7 @@ def main() -> int:
     with f.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["date", "symbol", "close", "status", "detail", "today", "green_vol",
                                            "expanding_green_vol", "green_days", "rsi", "rsi_vs_level", "week_close", "ifi_weekly",
-                                           "relative", "iv_term"],
+                                           "relative", "ratio_peaks", "iv_term"],
                            extrasaction="ignore")
         if new:
             w.writeheader()
