@@ -1,0 +1,31 @@
+name: SEC filings download
+
+# Manual only. Downloads public SEC filing history for the ecosystem/ stocks to the `eco-sec` branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ecosystem-sec
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas==3.0.6 "requests>=2.31"
+      - run: python -m ecosystem.sec_history --out "$RUNNER_TEMP/sec"
+      - name: Push
+        run: |
+          mkdir "$RUNNER_TEMP/b" && cd "$RUNNER_TEMP/b" && git init -q -b eco-sec
+          cp "$RUNNER_TEMP"/sec/* . && git add -A
+          git config user.name "ecosystem-bot"; git config user.email "ecosystem-bot@users.noreply.github.com"
+          git commit -qm "SEC filing history $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" eco-sec
