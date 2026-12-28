@@ -71,3 +71,8 @@
   mode: ratio
   ratio_vs: SPY
   note: "Dec 28 (owner): monitor strength vs SPY; daily ratio bearish divergence observed (price extending, signals and RSI lower high)"
+- symbol: SMH
+  added: 2026-12-28
+  since: 2026-12-28
+  mode: level
+  close_above: 448.58       # Dec 28 (owner): flag the daily close relative to 448.58
