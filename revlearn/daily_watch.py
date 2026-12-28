@@ -201,8 +201,8 @@ def _div(x: pd.Series, rx: pd.Series, recent: int = 10, back: int = 60, gap: int
     if not prior:
         return {}
     tb = max(prior, key=lambda p: x[p])
-    return {"hh": a[ta] > b[tb], "rsi_lh": rx[ta] < rx[tb], "now": ta, "prev": tb,
-            "v_now": float(a[ta]), "v_prev": float(b[tb]), "r_now": float(rx[ta]), "r_prev": float(rx[tb])}
+    return {"hh": x[ta] > x[tb], "rsi_lh": rx[ta] < rx[tb], "now": ta, "prev": tb,
+            "v_now": float(x[ta]), "v_prev": float(x[tb]), "r_now": float(rx[ta]), "r_prev": float(rx[tb])}
 
 
 def ratio_watch(d: pd.DataFrame, bench: pd.DataFrame, e: dict) -> tuple[str, str, str]:
