@@ -38,8 +38,7 @@
   added: 2026-12-21
   since: 2026-12-21
   mode: level
-  close_above: 289.00       # Dec 21 (owner): EOD close above 289 for continuation
-  manual: "check the 4-hour chart for green support at 289 (owner checks by hand)"
+  close_above: 291.11       # Dec 28 (owner): EOD close above 291.11 for strength (was 289, Dec 21)
 - symbol: ENPH
   added: 2026-12-21
   since: 2026-12-21
