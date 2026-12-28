@@ -20,7 +20,7 @@ def get(url):
         time.sleep(w); r = requests.get(url, headers=UA, timeout=60)
         if r.status_code == 200: return r.json()
         if r.status_code == 404: return None
-        if r.status_code == 403: raise SystemExit("SEC refused the request (403) for " + url + "; stopping, not retrying. Its reply: " + " ".join(re.sub(r"(?s)<(style|script).*?</\\1>|<[^>]+>", " ", r.text).split())[:900])
+        if r.status_code == 403: raise SystemExit("SEC refused the request (403) for " + url + "; stopping, not retrying. Its reply: " + " ".join(re.sub(r"(?s)<style.*?</style>|<script.*?</script>|<[^>]+>", " ", r.text).split())[:900])
         time.sleep(10 * (k + 1))
     return None
 
