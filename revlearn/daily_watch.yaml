@@ -65,12 +65,15 @@
   mode: ratio
   ratio_vs: SPY
   note: "Dec 28 (owner): monitor strength vs SPY; daily ratio bearish divergence observed (price extending, signals and RSI lower high)"
+  green_vol_above: 1350000   # Dec 29 (owner): ITA looks to be exhausting; today's green volume vs 1.35M
+  close_vs: 75.52            # and the close vs 75.52 (Dec 28 close)
 - symbol: LMT
   added: 2026-12-28
   since: 2026-12-28
   mode: ratio
   ratio_vs: SPY
   note: "Dec 28 (owner): monitor strength vs SPY; daily ratio bearish divergence observed (price extending, signals and RSI lower high)"
+  green_vol_above: 583000    # Dec 29 (owner): today's green volume vs 583k
 - symbol: SMH
   added: 2026-12-28
   since: 2026-12-28

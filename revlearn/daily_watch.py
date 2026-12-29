@@ -287,6 +287,20 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
         lv, now_, prev = float(e["rsi_level"]), float(r_ser.iloc[-1]), float(r_ser.iloc[-2])
         cross = " (crossed up today)" if prev < lv <= now_ else " (crossed down today)" if prev >= lv > now_ else ""
         out["rsi_vs_level"] = f"{now_:.1f} {'above' if now_ >= lv else 'below'} {lv:g}{cross}"
+    if e.get("green_vol_above") is not None or e.get("close_vs") is not None:
+        o_, c_, v_ = (float(d[k].iloc[-1]) for k in ("open", "close", "volume"))
+        bits = []
+        if e.get("green_vol_above") is not None:
+            nv = float(e["green_vol_above"])
+            green = c_ > o_
+            bits.append(f"{'green' if green else 'red'} day, volume {v_ / 1e6:.2f}M vs {nv / 1e6:.2f}M: "
+                        + ("PASS (green, volume above)" if green and v_ > nv else
+                           "volume above, but not green" if v_ > nv else
+                           "green, but volume short" if green else "FAIL (red, volume short)"))
+        if e.get("close_vs") is not None:
+            lv = float(e["close_vs"])
+            bits.append(f"close {c_:.2f} {'>' if c_ > lv else '≤'} {lv:g} ({c_ / lv - 1:+.2%})")
+        out["vol_check"] = "; ".join(bits)
     if e.get("week_close_above") is not None:
         lv = float(e["week_close_above"])
         last = d.index[-1]
@@ -381,10 +395,11 @@ def main() -> int:
                                                              r.get("week_close"),
                                                              r.get("ifi_weekly") and f"IFI {r['ifi_weekly']}",
                                                              r.get("relative") and f"vs indexes: {r['relative']}",
+                                                             r.get("vol_check") and f"today vs owner's levels: {r['vol_check']}",
                                                              r.get("ratio_peaks") and f"divergence check: {r['ratio_peaks']}",
                                                              r.get("iv_term") and f"options term structure: {r['iv_term']}",
                                                              r.get("manual") and f"manual check: {r['manual']}") if x)
-             for r in rows if any(r.get(k) for k in ("rsi_vs_level", "week_close", "ifi_weekly", "relative", "ratio_peaks", "iv_term", "manual"))]
+             for r in rows if any(r.get(k) for k in ("rsi_vs_level", "week_close", "ifi_weekly", "relative", "vol_check", "ratio_peaks", "iv_term", "manual"))]
     for r in rows:
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | **{r['status']}** | {r.get('detail', '')} | "
                  f"{r.get('today', '')} | {r.get('rsi', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
@@ -399,7 +414,7 @@ def main() -> int:
     with f.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["date", "symbol", "close", "status", "detail", "today", "green_vol",
                                            "expanding_green_vol", "green_days", "rsi", "rsi_vs_level", "week_close", "ifi_weekly",
-                                           "relative", "ratio_peaks", "iv_term"],
+                                           "relative", "vol_check", "ratio_peaks", "iv_term"],
                            extrasaction="ignore")
         if new:
             w.writeheader()
