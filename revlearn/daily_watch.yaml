@@ -79,3 +79,9 @@
   since: 2026-12-28
   mode: level
   close_above: 448.58       # Dec 28 (owner): flag the daily close relative to 448.58
+- symbol: KRE
+  added: 2026-12-29
+  since: 2026-12-29
+  mode: fin_gate
+  ratio_vs: SPY
+  note: "Dec 29 (owner): FIS and all financials on hold until KRE/SPY strengthens (KRE green on a SPY red day) and the yield curve stops flattening"

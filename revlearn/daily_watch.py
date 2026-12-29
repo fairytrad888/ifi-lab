@@ -241,6 +241,52 @@ def ratio_watch(d: pd.DataFrame, bench: pd.DataFrame, e: dict) -> tuple[str, str
     return status, det, extra
 
 
+def curve_10y2y() -> pd.Series:
+    """FRED T10Y2Y (10-year minus 2-year Treasury, percent; daily, about one business day behind)."""
+    import io
+    import urllib.request
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=T10Y2Y"
+    with urllib.request.urlopen(url, timeout=30) as f:
+        t = pd.read_csv(io.StringIO(f.read().decode()))
+    t.columns = ["date", "v"]
+    t["v"] = pd.to_numeric(t["v"], errors="coerce")
+    return t.dropna().set_index(pd.to_datetime(t.dropna()["date"]))["v"]
+
+
+def fin_gate(kre: pd.DataFrame, spy: pd.DataFrame, e: dict) -> tuple[str, str, str]:
+    """Owner's Dec 29 hold on financials: lifted only when KRE/SPY strengthens (KRE green on a SPY red day) and the
+    yield curve (10y-2y) stops flattening (5-day change >= 0 and spread >= its 10-day average)."""
+    j = pd.concat([kre[["open", "close"]], spy[["open", "close"]]], axis=1, join="inner", keys=["k", "s"]).dropna()
+    since = pd.Timestamp(e.get("since"))
+    kg = j[("k", "close")] > j[("k", "open")]
+    sr = j[("s", "close")] < j[("s", "close")].shift(1)        # SPY red = down day vs the prior close
+    hit = j.index[(kg & sr) & (j.index >= since)]
+    today = bool(kg.iloc[-1] and sr.iloc[-1])
+    r = j[("k", "close")] / j[("s", "close")]
+    ma20 = r.rolling(20).mean()
+    k1 = float(j[("k", "close")].iloc[-1] / j[("k", "close")].iloc[-2] - 1)
+    s1 = float(j[("s", "close")].iloc[-1] / j[("s", "close")].iloc[-2] - 1)
+    kre_ok = today or len(hit) > 0
+    try:
+        c = curve_10y2y()
+        c5, c20 = float(c.iloc[-1] - c.iloc[-6]), float(c.iloc[-1] - c.iloc[-21])
+        ma10 = float(c.iloc[-10:].mean())
+        flat_stop = c5 >= 0 and c.iloc[-1] >= ma10
+        ctxt = (f"10y-2y {c.iloc[-1]:.2f}% ({c.index[-1].date()}): 5d {100 * c5:+.0f} bp, 20d {100 * c20:+.0f} bp, "
+                f"10d avg {ma10:.2f}% → {'stopped flattening' if flat_stop else 'still flattening' if c5 < 0 else 'mixed (not above 10d avg)'}")
+    except Exception as x:  # noqa: BLE001
+        flat_stop, ctxt = False, f"yield curve unavailable ({x})"
+    status = ("HOLD LIFTED: both conditions met" if (kre_ok and flat_stop) else
+              "hold: KRE condition met, curve still flattening" if kre_ok else
+              "hold: curve stopped flattening, KRE condition not met" if flat_stop else "hold")
+    det = (f"KRE {k1:+.2%} ({'green' if kg.iloc[-1] else 'red'}) vs SPY {s1:+.2%}"
+           f"{' — green on a SPY red day ✓' if today else ''}; KRE/SPY {r.iloc[-1]:.4f} "
+           f"({'above' if r.iloc[-1] >= ma20.iloc[-1] else 'below'} 20d avg {ma20.iloc[-1]:.4f})")
+    extra = (f"KRE green on SPY red days since {since.date()}: "
+             f"{', '.join(str(x.date()) for x in hit) or 'none'}; {ctxt}")
+    return status, det, extra
+
+
 def grade(d: pd.DataFrame, e: dict) -> dict:
     avg = d["volume"].shift(1).rolling(20, min_periods=10).mean()
     s = d[d.index >= pd.Timestamp(e["since"])]
@@ -263,7 +309,7 @@ def grade(d: pd.DataFrame, e: dict) -> dict:
         status, det = grade_pullback(d, s, e)
     elif e.get("mode") == "gap":
         status, det = grade_gap(d, e)
-    elif e.get("mode") == "ratio":
+    elif e.get("mode") in ("ratio", "fin_gate"):
         status, det = "ratio watch", ""
     elif len(tests):
         t = tests[0]
@@ -341,7 +387,7 @@ def main() -> int:
     watches = yaml.safe_load(FILE.read_text()) or []
     import time
     syms = sorted({e["symbol"] for e in watches} | {k for e in watches for k in e.get("compare", [])}
-                  | {e.get("ratio_vs", "SPY") for e in watches if e.get("mode") == "ratio"})
+                  | {e.get("ratio_vs", "SPY") for e in watches if e.get("mode") in ("ratio", "fin_gate")})
     daily, missing = md.daily(syms, "3y")
     for attempt in range(3):                      # yfinance's cache can lock under threads; retry one by one
         if not missing:
@@ -370,6 +416,11 @@ def main() -> int:
                 r["status"], r["detail"], r["ratio_peaks"] = ratio_watch(daily[e["symbol"]], daily[bn], e)
             except Exception as x:
                 r["status"], r["detail"] = "ratio failed", str(x)
+        if e.get("mode") == "fin_gate" and e["symbol"] in daily and bn in daily:
+            try:
+                r["status"], r["detail"], r["ratio_peaks"] = fin_gate(daily[e["symbol"]], daily[bn], e)
+            except Exception as x:  # noqa: BLE001
+                r["status"], r["detail"] = "gate failed", str(x)
         if e.get("compare") and e["symbol"] in daily:
             try:
                 r["relative"] = relative(daily[e["symbol"]], e, daily)
@@ -396,7 +447,7 @@ def main() -> int:
                                                              r.get("ifi_weekly") and f"IFI {r['ifi_weekly']}",
                                                              r.get("relative") and f"vs indexes: {r['relative']}",
                                                              r.get("vol_check") and f"today vs owner's levels: {r['vol_check']}",
-                                                             r.get("ratio_peaks") and f"divergence check: {r['ratio_peaks']}",
+                                                             r.get("ratio_peaks") and f"{'financials hold' if r['symbol'] == 'KRE' else 'divergence check'}: {r['ratio_peaks']}",
                                                              r.get("iv_term") and f"options term structure: {r['iv_term']}",
                                                              r.get("manual") and f"manual check: {r['manual']}") if x)
              for r in rows if any(r.get(k) for k in ("rsi_vs_level", "week_close", "ifi_weekly", "relative", "vol_check", "ratio_peaks", "iv_term", "manual"))]
