@@ -1,0 +1,7 @@
+symbol,kind,green_weeks_ago,green_last_week,triangles,signals_tri,div_tri,triangle_on_or_after_green,close,low_4w,stop_pct,group,group_state,down_count,forming_week,gate_open
+PIPR,stock,last week,True,A&D▲ 3w ago,False,True,False,54.97999954223633,53.63999938964844,0.024372502068838425,KCE,bearish,6,red bar,False
+FIS,stock,1w,False,"Sig△ last week, A&D▲ 3w ago",True,True,True,25.010000228881836,22.40999984741211,0.10395843093464734,XLF,bullish,8,none,True
+LEU,stock,1w,False,Sig△ 1w ago,True,False,True,79.66999816894531,66.58999633789062,0.16417725783447001,XLE,bullish,9,none,True
+ORCL,stock,2w,False,Sig△ 1w ago,True,False,True,120.04000091552734,92.2699966430664,0.2313395873097569,IGV,bullish,0,none,True
+CLSK,stock,1w,False,Sig△ 1w ago,True,False,True,5.289999961853027,4.050000190734863,0.23440449528544158,XLK,bearish,0,none,False
+FLO,stock,1w,False,Sig△ last week,True,False,True,5.199999809265137,3.9200000762939453,0.2461538038310199,PBJ,bearish,7,A&D▲,False

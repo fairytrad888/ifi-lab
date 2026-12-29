@@ -1,0 +1,15 @@
+{
+ "mode": "green",
+ "last_completed_week": "2026-12-25",
+ "forming_week": "2027-01-01",
+ "data_to": "2026-12-29",
+ "read": {
+  "stock": 1300,
+  "ETF": 37,
+  "ratio": 36
+ },
+ "hits": 6,
+ "by_kind": {
+  "stock": 6
+ }
+}
