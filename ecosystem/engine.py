@@ -34,6 +34,18 @@ roll = lambda a, n, f="mean": getattr(pd.DataFrame(a).rolling(n, min_periods=max
 prank = lambda x: pd.Series(x).rank(pct=True).values
 
 
+def expected_session(now):
+    """The last US session whose close is at least 30 minutes old, by the NYSE holiday rules."""
+    from pandas.tseries.holiday import AbstractHolidayCalendar, GoodFriday, Holiday, USLaborDay, USMartinLutherKingJr, USMemorialDay, USPresidentsDay, USThanksgivingDay, nearest_workday, sunday_to_monday
+    class NYSE(AbstractHolidayCalendar):
+        rules = [Holiday("New Year", month=1, day=1, observance=sunday_to_monday), USMartinLutherKingJr, USPresidentsDay, GoodFriday, USMemorialDay, Holiday("Juneteenth", month=6, day=19, observance=nearest_workday),
+                 Holiday("July 4", month=7, day=4, observance=nearest_workday), USLaborDay, USThanksgivingDay, Holiday("Christmas", month=12, day=25, observance=nearest_workday)]
+    d = now.tz_localize(None).normalize(); off = NYSE().holidays(d - pd.Timedelta(days=15), d + pd.Timedelta(days=5))
+    if now.hour * 60 + now.minute < 990: d -= pd.Timedelta(days=1)
+    while d.weekday() > 4 or d in off: d -= pd.Timedelta(days=1)
+    return str(d.date())
+
+
 def fetch(symbols, start, end):
     parts = []
     for i in range(0, len(symbols), 100):
@@ -233,9 +245,19 @@ def rank_days(out): return sorted(p.name[:10] for p in (out / "ranks").glob("*.c
 def run(out, asof=None, snap=True, X=None):
     out = Path(out); [(out / k).mkdir(parents=True, exist_ok=True) for k in ("ranks", "themes", "snapshots", "misses", "events", "reports")]
     uni = pd.read_csv(HERE / "universe.csv"); end = pd.Timestamp(asof) if asof else pd.Timestamp.now(tz="America/New_York").tz_localize(None).normalize()
-    if X is None: X = fetch(["SPY", *uni.symbol], str((end - pd.Timedelta(days=800)).date()), str((end + pd.Timedelta(days=1)).date()))
     now = pd.Timestamp.now(tz="America/New_York")
     if asof is None and now.weekday() < 5 and 570 <= now.hour * 60 + now.minute < 990: raise SystemExit("market hours: ranks are only written between 16:30 and the next 9:30 ET")
+    if X is None:
+        want = expected_session(now) if asof is None else None                  # Yahoo can be hours late with a new close: wait for it
+        for k in range(9):
+            if k: time.sleep(300)
+            if want and k:
+                t = fetch(["SPY", *uni.symbol[::25]], str((end - pd.Timedelta(days=10)).date()), str((end + pd.Timedelta(days=1)).date()))["Close"]
+                if want not in t.index.strftime("%Y-%m-%d") or t.loc[want].notna().mean() < .9 or pd.isna(t.loc[want, "SPY"]): print("still waiting for", want, flush=True); continue
+            X = fetch(["SPY", *uni.symbol], str((end - pd.Timedelta(days=800)).date()), str((end + pd.Timedelta(days=1)).date())); c = X["Close"]; got = c.index.strftime("%Y-%m-%d")
+            if want is None or (want in got and c.loc[want].notna().mean() >= .9 and pd.notna(c.loc[want, "SPY"])): break
+            print(f"prices for {want} are not complete yet (try {k + 1})", flush=True); X = None
+        if X is None: raise SystemExit(f"no complete {want} prices after 40 minutes; nothing written")
     X = {k: v.loc[:end] for k, v in X.items()}; day, d, th = features(X, uni); D = str(day.date()); cover = float(d.ok.sum())
     stale = float(X["Close"].iloc[-1].notna().mean())
     if stale < .9: raise SystemExit(f"only {stale:.0%} of stocks have a {D} price; nothing written")

@@ -1,10 +1,11 @@
 name: Ecosystem engine
 
-# After each weekday close (23:50 UTC): ranks, scores and reports from ecosystem/ go to the `eco-results` branch.
+# After each weekday close: ranks, scores and reports from ecosystem/ go to the `eco-results` branch.
 # Never commits to the default branch and never touches the other scans.
 on:
   schedule:
     - cron: "50 23 * * 1-5"
+    - cron: "20 5 * * 2-6"     # catch-up; does nothing new if the first run worked
   workflow_dispatch:
 
 permissions:
@@ -17,7 +18,7 @@ concurrency:
 jobs:
   daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - run: echo "ECO_OUT=$RUNNER_TEMP/eco-results" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
@@ -43,9 +44,22 @@ jobs:
           git worktree add "$ECO_OUT" FETCH_HEAD
           git -C "$ECO_OUT" checkout -B eco-results
       - run: python -m ecosystem.engine
-      - name: Push
+      - name: Push engine results
         run: |
           cd "$ECO_OUT"
           git add -A
           git commit -qm "Ecosystem engine $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push origin eco-results
+      - name: Grok jobs
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GROK_MODEL: ${{ vars.GROK_MODEL }}
+          GROK_MONTHLY_USD: ${{ vars.GROK_MONTHLY_USD }}
+        run: python -m ecosystem.grok
+      - name: Push Grok results
+        if: always()
+        run: |
+          cd "$ECO_OUT"
+          git add -A
+          git commit -qm "Grok jobs $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           git push origin eco-results
