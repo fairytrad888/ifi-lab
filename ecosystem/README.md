@@ -18,13 +18,13 @@ At least 15 scored sessions are needed.
 
 **Files on the `eco-results` branch:** `LATEST.md` (read this), `reports/`, `ranks/`, `themes/`, `snapshots/` (Yahoo growth,
 estimates, short interest as seen that day), `scores.csv`, `verdicts.csv`, `picks.csv`, `misses/`, and optional
-`grok_labels.csv` (`day,symbol,cause,lasting,scope`) and `grok_early.csv` (`day,symbol,scope,direction,sign,source_date,source_url`).
-`events/` holds the two-session read: THEME, INDIVIDUAL or UNCLEAR. Grok's calls are judged at 10 sessions.
+`cause_labels.csv` and `early_calls.csv`.
+`events/` holds the two-session read: THEME, INDIVIDUAL or UNCLEAR. Early calls are judged at 10 sessions.
 
 Run by hand: `python -m ecosystem.engine --out DIR` (not between 9:30 and 16:30 ET on weekdays).
 
-**Grok, automated.** `grok.py` runs after the engine in the same nightly job: Job A (early signs), Job B (causes of today's
-moves) and, on Fridays, Job C (missed signs). It writes `grok_early.csv`, `grok_labels.csv`, `grok_weekly/`, the raw answers
-(`grok_raw/`) and the cost of every request (`grok_runs.csv`). It needs the repository secret `XAI_API_KEY`. Optional
-variables: `GROK_MODEL` and `GROK_MONTHLY_USD` (default 30; no new request is sent once it is reached). Rows failing the plain
-checks (unknown ticker, already moved, missing or old date, no link) are left out and named in the report.
+**Nightly research, free.** The evening Claude task looks for early signs (Job A) and causes of today's moves (Job B) with
+web search, opens each source, and files the rows through `research.py`, which leaves out anything unscored, already moved,
+undated, old, without a link, or not backed by its source. Grok's free scheduled automation can add calls the same way
+(`--by grok`); each source is scored separately. No paid API and no key are used. Files: `early_calls.csv`,
+`cause_labels.csv`, `research_runs.csv`, `research/`.

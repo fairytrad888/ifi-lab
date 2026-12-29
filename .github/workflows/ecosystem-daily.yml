@@ -44,22 +44,9 @@ jobs:
           git worktree add "$ECO_OUT" FETCH_HEAD
           git -C "$ECO_OUT" checkout -B eco-results
       - run: python -m ecosystem.engine
-      - name: Push engine results
+      - name: Push
         run: |
           cd "$ECO_OUT"
           git add -A
           git commit -qm "Ecosystem engine $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
-          git push origin eco-results
-      - name: Grok jobs
-        env:
-          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
-          GROK_MODEL: ${{ vars.GROK_MODEL }}
-          GROK_MONTHLY_USD: ${{ vars.GROK_MONTHLY_USD }}
-        run: python -m ecosystem.grok
-      - name: Push Grok results
-        if: always()
-        run: |
-          cd "$ECO_OUT"
-          git add -A
-          git commit -qm "Grok jobs $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
           git push origin eco-results

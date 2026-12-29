@@ -193,13 +193,19 @@ def early_read(X, d):
 
 
 def early_table(out, X):
-    """Grok's calls made before a move (grok_early.csv: day,symbol,scope,direction,sign,...). Counts big moves in the next 10
-    sessions, right way and wrong way, against five twins of the same sector and volatility over the same days."""
-    p = out / "grok_early.csv"
+    p = out / "early_calls.csv"
     if not p.exists(): return []
-    a, H = [], {}
+    c = pd.read_csv(p); L = []
+    for by, g in c.groupby("by"): L += [f"**By {by}:**", "", *early_score(g, out, X), ""]
+    return L
+
+
+def early_score(calls, out, X):
+    """Calls made before a move (early_calls.csv: day,by,symbol,scope,direction,sign,...). Counts big moves in the next 10
+    sessions, right way and wrong way, against five twins of the same sector and volatility over the same days."""
+    a = []
     days, last, seen = X["Close"]["SPY"].dropna().index, {}, []
-    for r in pd.read_csv(p).sort_values("day").itertuples():               # a repeat within 10 sessions is the same call
+    for r in calls.sort_values("day").itertuples():               # a repeat within 10 sessions is the same call
         i = days.searchsorted(pd.Timestamp(r.day)); k = (r.symbol, str(r.direction).lower())
         if k not in last or i - last[k] > 10: last[k] = i; seen.append(r)
     for q, g in pd.DataFrame(seen).groupby("day"):
@@ -214,15 +220,15 @@ def early_table(out, X):
             a.append((len(w), first[r.symbol] == sg, first[r.symbol] == -sg, (first[tw] == sg).mean(), (first[tw] == -sg).mean(), sg * 100 * c[r.symbol] if c is not None else np.nan))
     if not a: return ["Calls logged; no session since then yet."]
     t = pd.DataFrame(a, columns="age hit miss thit tmiss ret".split()).astype(float); n = len(t); ed = (t.hit - t.miss) - (t.thit - t.tmiss)
-    L = [f"{n} calls, {int((t.age >= 10).sum())} with all 10 sessions done.", "", "| | Big move the right way | Big move the wrong way |", "|---|---|---|", f"| Grok's calls | {100 * t.hit.mean():.0f}% | {100 * t.miss.mean():.0f}% |", f"| Similar stocks, same days | {100 * t.thit.mean():.0f}% | {100 * t.tmiss.mean():.0f}% |",
+    L = [f"{n} calls, {int((t.age >= 10).sum())} with all 10 sessions done.", "", "| | Big move the right way | Big move the wrong way |", "|---|---|---|", f"| Calls | {100 * t.hit.mean():.0f}% | {100 * t.miss.mean():.0f}% |", f"| Similar stocks, same days | {100 * t.thit.mean():.0f}% | {100 * t.tmiss.mean():.0f}% |",
          "", f"Net edge {100 * ed.mean():+.1f} points" + (f" (t {ed.mean() / (ed.std() / n ** .5):+.1f}, treats calls as independent)" if n > 5 and ed.std() > 0 else "")]
     if t.ret.notna().any(): L.append(f"Return over 10 sessions vs comparable stocks, in the called direction: {t.ret.mean():+.2f}% ({int(t.ret.notna().sum())} calls)")
     return L
 
 
 def cause_table(out, X):
-    """Grok's cause labels (grok_labels.csv: day,symbol,cause,lasting,scope), scored blind: did the move keep going or reverse?"""
-    p = out / "grok_labels.csv"
+    """Cause labels (cause_labels.csv: day,by,symbol,cause,lasting,scope), scored blind: did the move keep going or reverse?"""
+    p = out / "cause_labels.csv"
     if not p.exists(): return []
     rows = []
     for q, g in pd.read_csv(p).drop_duplicates(["day", "symbol"]).groupby("day"):
@@ -235,7 +241,7 @@ def cause_table(out, X):
             res = pd.Series(clean(z, y), index=z.symbol); rows += [(r.cause, r.lasting, getattr(r, "scope", "not given"), h, 100 * np.sign(mv.get(r.symbol, np.nan)) * res.get(r.symbol, np.nan)) for r in g.itertuples()]
     if not rows: return ["Labels logged; none has 5 sessions of results yet."]
     t = pd.DataFrame(rows, columns=["cause", "lasting", "scope", "h", "go"]).dropna(); L = ["| Cause | Sessions after | Cases | Kept going (+) or reversed (-) | t |", "|---|---|---|---|---|"]
-    for (c, h), g in [*t.groupby(["cause", "h"]), *t.assign(lasting="judged lasting: " + t.lasting.astype(str)).groupby(["lasting", "h"]), *t.assign(scope="Grok read: " + t.scope.astype(str)).groupby(["scope", "h"])]: L.append(f"| {c} | {h} | {len(g)} | {g.go.mean():+.2f}% | {g.go.mean() / (g.go.std() / len(g) ** .5) if len(g) > 2 else float('nan'):+.1f} |")
+    for (c, h), g in [*t.groupby(["cause", "h"]), *t.assign(lasting="judged lasting: " + t.lasting.astype(str)).groupby(["lasting", "h"]), *t.assign(scope="Scope read: " + t.scope.astype(str)).groupby(["scope", "h"])]: L.append(f"| {c} | {h} | {len(g)} | {g.go.mean():+.2f}% | {g.go.mean() / (g.go.std() / len(g) ** .5) if len(g) > 2 else float('nan'):+.1f} |")
     return L
 
 
@@ -346,10 +352,11 @@ def run(out, asof=None, snap=True, X=None):
     L += ["", "## Early read: does the move belong to the theme or to one stock?", "Big moves of the last two sessions vs the average stock. THEME = at least 70% of its 15 closest movers went with it. Past data: this read alone does not say what happens next; the cause has to.", "",
           "| Session | Stock | Industry | Move | Movers with it | Read | Volume vs usual | Closest movers |", "|---|---|---|---|---|---|---|---|"]
     L += [f"| {r.session} | {r.symbol} | {r.sub_industry} | {r.move:+.1f}% | {r.movers_with_it:.0f}% ({r.movers_avg:+.1f}%) | {r.read}{' (first look)' if r.session == 1 else ''} | {r.volume:.1f}x | {r.peers} |" for r in ev.assign(a=ev.move.abs()).sort_values(["session", "a"], ascending=[True, False]).groupby("session").head(15).itertuples()] or ["| - | no big moves | | | | | | |"]
-    L += ["", "## Grok's early calls (made before the move)", *(early_table(out, X) or ["No calls logged yet."])]
-    L += ["", "## Unexplained moves, last 5 sessions (send to Grok for a cause)", "Own move = after removing market, size, volatility, momentum, theme and sector.", "", "| Stock | Industry | Move | Own move | Closest movers |", "|---|---|---|---|---|"]
+    L += ["", "## Early calls (made before the move)", *(early_table(out, X) or ["No calls logged yet."])]
+    L += ["", "## Unexplained moves, last 5 sessions (cause to be found)", "Own move = after removing market, size, volatility, momentum, theme and sector.", "", "| Stock | Industry | Move | Own move | Closest movers |", "|---|---|---|---|---|"]
     L += [f"| {r.symbol} | {r.sub_industry} | {r.raw:+.1f}% | {r.move:+.1f}% | {r.peers} |" for r in mi.itertuples()]
-    ct = cause_table(out, X); L += ["", "## Do causes matter? (Grok labels)", *(ct or ["No labels yet."])]
+    ct = cause_table(out, X); L += ["", "## Do causes matter?", *(ct or ["No labels yet."])]
+    if (out / "research" / f"{D}.md").exists(): L += [(out / "research" / f"{D}.md").read_text().rstrip("\n")]
     txt = "\n".join(L) + "\n"; (out / "reports" / f"{D}.md").write_text(txt); (out / "LATEST.md").write_text(txt); print(txt); return D, d, th
 
 
