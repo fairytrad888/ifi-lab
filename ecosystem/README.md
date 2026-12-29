@@ -23,8 +23,7 @@ estimates, short interest as seen that day), `scores.csv`, `verdicts.csv`, `pick
 
 Run by hand: `python -m ecosystem.engine --out DIR` (not between 9:30 and 16:30 ET on weekdays).
 
-**Nightly research, free.** The evening Claude task looks for early signs (Job A) and causes of today's moves (Job B) with
-web search, opens each source, and files the rows through `research.py`, which leaves out anything unscored, already moved,
-undated, old, without a link, or not backed by its source. Grok's free scheduled automation can add calls the same way
-(`--by grok`); each source is scored separately. No paid API and no key are used. Files: `early_calls.csv`,
-`cause_labels.csv`, `research_runs.csv`, `research/`.
+**Grok, free and without scraping.** Grok's own scheduled automations do the research and email the answer. It covers early
+signs (A), crowd mood on X (S) and causes of the engine's big moves (B, from the public `ask.md`). Claude only collects the
+email, opens the sources and files the rows with `research.py`, which leaves out anything unscored, undated, old, without a
+link or not backed by its source. Files: `early_calls.csv`, `sentiment.csv`, `cause_labels.csv`, `research_runs.csv`, `research/`.

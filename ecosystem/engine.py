@@ -200,6 +200,15 @@ def early_table(out, X):
     return L
 
 
+def mood_table(out, X):
+    """Grok's reading of the crowd on X. Bullish counts as up, bearish as down; early and crowded are scored apart."""
+    p = out / "sentiment.csv"
+    if not p.exists(): return []
+    c = pd.read_csv(p); c = c[c.direction.isin(["up", "down"])]; L = []
+    for k, g in c.groupby(["stage", "mood"]): L += [f"**{k[1]}, {k[0]}:**", "", *early_score(g, out, X), ""]
+    return L
+
+
 def early_score(calls, out, X):
     """Calls made before a move (early_calls.csv: day,by,symbol,scope,direction,sign,...). Counts big moves in the next 10
     sessions, right way and wrong way, against five twins of the same sector and volatility over the same days."""
@@ -353,6 +362,7 @@ def run(out, asof=None, snap=True, X=None):
           "| Session | Stock | Industry | Move | Movers with it | Read | Volume vs usual | Closest movers |", "|---|---|---|---|---|---|---|---|"]
     L += [f"| {r.session} | {r.symbol} | {r.sub_industry} | {r.move:+.1f}% | {r.movers_with_it:.0f}% ({r.movers_avg:+.1f}%) | {r.read}{' (first look)' if r.session == 1 else ''} | {r.volume:.1f}x | {r.peers} |" for r in ev.assign(a=ev.move.abs()).sort_values(["session", "a"], ascending=[True, False]).groupby("session").head(15).itertuples()] or ["| - | no big moves | | | | | | |"]
     L += ["", "## Early calls (made before the move)", *(early_table(out, X) or ["No calls logged yet."])]
+    L += ["", "## Crowd mood on X, scored the same way", *(mood_table(out, X) or ["None logged yet."])]
     L += ["", "## Unexplained moves, last 5 sessions (cause to be found)", "Own move = after removing market, size, volatility, momentum, theme and sector.", "", "| Stock | Industry | Move | Own move | Closest movers |", "|---|---|---|---|---|"]
     L += [f"| {r.symbol} | {r.sub_industry} | {r.raw:+.1f}% | {r.move:+.1f}% | {r.peers} |" for r in mi.itertuples()]
     ct = cause_table(out, X); L += ["", "## Do causes matter?", *(ct or ["No labels yet."])]

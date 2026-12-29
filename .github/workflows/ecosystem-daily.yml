@@ -44,6 +44,8 @@ jobs:
           git worktree add "$ECO_OUT" FETCH_HEAD
           git -C "$ECO_OUT" checkout -B eco-results
       - run: python -m ecosystem.engine
+      - run: python -m ecosystem.research ask --out "$ECO_OUT"
+        continue-on-error: true
       - name: Push
         run: |
           cd "$ECO_OUT"

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Files the nightly research (early calls and causes) after plain checks. No paid service, no key, no network use.
-The research itself is done by the evening Claude task with web search, and optionally by Grok's free scheduled automation.
-  python -m ecosystem.research brief --out DIR                              what to look into tonight
-  python -m ecosystem.research log --out DIR --by claude --job A --file a.json
-Job A rows: symbol, scope, theme, others, direction, sign, source_date, source_url, checked   -> early_calls.csv
-Job B rows: symbol, cause, lasting, scope, why, source_date, source_url, checked              -> cause_labels.csv
-checked = yes when the page was opened and says what the row claims; no = it does not; unreachable = could not be opened.
+"""Files Grok's answers after plain checks. Grok does the research, in its own free scheduled automations (no scraping, no
+key, no paid service); Claude only collects the email, opens the sources and runs this.
+  python -m ecosystem.research ask --out DIR                         writes ask.md, the public list Grok explains
+  python -m ecosystem.research log --out DIR --file email.txt [--checks checks.json]
+The email holds one line per row, copied unchanged:
+  A | symbol | theme or individual | theme | others | up or down | fact | YYYY-MM-DD | link          -> early_calls.csv
+  S | symbol | bullish, bearish or split | early or crowded | what the crowd says | YYYY-MM-DD | link -> sentiment.csv
+  B | symbol | cause | yes or no (lasting) | theme or individual | why | YYYY-MM-DD | link            -> cause_labels.csv
+checks.json: {"A:MP": "yes", ...}; yes = the page was opened and says so, no = it does not, unreachable = would not open.
 Rows are added once and never edited."""
 import argparse, json, re, time
 from datetime import timedelta
@@ -14,6 +16,8 @@ import pandas as pd
 from ecosystem.engine import HERE, expected_session, rank_days
 CAUSES = ["EARNINGS", "DEAL", "ANALYST", "POLICY", "THEME", "OWNERSHIP", "NONE FOUND"]
 A_COLS = "day by symbol scope direction sign source_date source_url theme others checked".split()
+S_COLS = "day by symbol mood stage direction moved reason source_date source_url checked".split()
+FIELDS = {"A": "symbol scope theme others direction sign source_date source_url", "S": "symbol mood stage reason source_date source_url", "B": "symbol cause lasting scope why source_date source_url"}
 B_COLS = "day by symbol cause lasting scope source_date source_url why checked".split()
 
 
@@ -32,6 +36,19 @@ def ask_list(out, D):
     return a + [(r.symbol, f"{r.raw:+.1f}% over the 5 sessions to {D}") for r in mi.assign(a=mi.move.abs()).sort_values("a", ascending=False).itertuples() if r.symbol not in recent | have][:max(0, 8 - len(a))], set(ev.symbol)
 
 
+def parse(text):
+    """Rows by job from the email text. A line with the wrong number of fields is reported, not repaired."""
+    out, bad = {"A": [], "S": [], "B": []}, []
+    for ln in text.splitlines():
+        c = [x.strip(" *`") for x in ln.strip(" >*-`\t").strip("|").split("|")]
+        if c[0].strip() not in FIELDS or len(c) < 3: continue
+        f = FIELDS[c[0].strip()].split()
+        if c[0].strip() == "B" and len(c) > 2 and c[2].upper() == "NONE FOUND": c = [*c[:3], "", "individual", "", "", ""]
+        if len(c) - 1 != len(f): bad.append(ln.strip()[:80]); continue
+        r = dict(zip(f, c[1:])); m = re.search(r"https?://[^\s)\]>]+", r["source_url"]); r["source_url"] = m.group(0) if m else ""; out[c[0].strip()].append(r)
+    return out, bad
+
+
 def screen(rows, job, D, today, known, moved, asked):
     out, seen = [], set()
     for r in rows:
@@ -39,15 +56,17 @@ def screen(rows, job, D, today, known, moved, asked):
         r["direction"], r["scope"], r["cause"], r["checked"] = r.get("direction", "").lower(), r.get("scope", "").lower(), r.get("cause", "").upper(), r.get("checked", "").lower()
         if s in seen: w = "repeated"
         elif s not in known: w = "not a scored stock"
-        elif r["scope"] not in ("theme", "individual"): w = "scope missing"
+        elif job != "S" and r["scope"] not in ("theme", "individual"): w = "scope missing"
+        elif job == "S" and (r.get("mood", "").lower() not in ("bullish", "bearish", "split") or r.get("stage", "").lower() not in ("early", "crowded")): w = "mood or stage missing"
         elif job == "A" and s in moved: w = "already moved"
         elif job == "A" and r["direction"] not in ("up", "down"): w = "direction missing"
-        elif job == "A" and (pd.isna(d) or d > today or d < pd.Timestamp(D) - timedelta(days=7)): w = "source date missing, old or in the future"
+        elif job in "AS" and (pd.isna(d) or d > today or d < pd.Timestamp(D) - timedelta(days=7)): w = "source date missing, old or in the future"
         elif job == "B" and (s not in asked or r["cause"] not in CAUSES): w = "not asked for or unknown cause"
         elif job == "B" and r["cause"] != "NONE FOUND" and (pd.isna(d) or d > today): w = "no dated source"
         if not w and r["cause"] == "NONE FOUND" and job == "B": r.update(lasting="not known", source_date="", source_url="", checked="")
         elif not w and not re.match(r"https?://\S+\.\S+$", r.get("source_url", "")): w = "no link"
         elif not w and r["checked"] not in ("yes", "unreachable"): w = "source does not back it up" if r["checked"] == "no" else "source not checked"
+        if job == "S": r.update(mood=r.get("mood", "").lower(), stage=r.get("stage", "").lower(), moved=s in moved, direction={"bullish": "up", "bearish": "down"}.get(r.get("mood", "").lower(), ""))
         seen.add(s); out.append({**r, "drop": w})
     return out
 
@@ -56,28 +75,32 @@ def add(path, rows, cols):
     if rows: d = pd.DataFrame(rows).reindex(columns=cols); (pd.concat([pd.read_csv(path, dtype=str), d]) if path.exists() else d).to_csv(path, index=False)
 
 
-def brief(out, now):
-    D = ready(out, now); ask, moved = ask_list(out, D); u = pd.read_csv(HERE / "universe.csv").set_index("symbol"); th = pd.read_csv(out / "themes" / f"{D}.csv"); p = out / "early_calls.csv"
-    print(f"DAY {D}\n\nJOB B, find the cause:"); [print(f"  {s} ({u.name.get(s, '')}, {u.sub_industry.get(s, '')}): {m}") for s, m in ask]
-    print("\nJOB A, skip these, they already moved:", " ".join(sorted(moved)) or "none"); q = pd.read_csv(p) if p.exists() else None
-    print("Called in the last 2 weeks:", " ".join(sorted(set(q[pd.to_datetime(q.day) > pd.Timestamp(D) - timedelta(days=14)].symbol))) if q is not None else "none")
-    print("Leading or arriving themes:", "; ".join(th[th.state.isin(["LEADING", "ARRIVING"])].theme)); print("Scored tickers: column 1 of", HERE / "universe.csv")
+def ask(out, now):
+    D = ready(out, now); q, _ = ask_list(out, D); u = pd.read_csv(HERE / "universe.csv").set_index("symbol")
+    t = f"Date: {D}\n\nStocks to explain:\n" + "\n".join(f"{s} ({u.name.get(s, '')}): {m}" for s, m in q) + "\n"; (out / "ask.md").write_text(t); print(t)
 
 
-def log(out, now, by, job, file):
+def log(out, now, by, file, checks):
     D = ready(out, now); today = now.tz_localize(None).normalize(); rp = out / "research_runs.csv"; runs = pd.read_csv(rp) if rp.exists() else pd.DataFrame(columns=["day", "by", "job"])
-    if ((runs.day == D) & (runs.by == by) & (runs.job == job)).any(): raise SystemExit(f"already logged for {D} by {by}, job {job}; the record is not changed")
-    j = json.loads(Path(file).read_text()); rows = j["rows"] if isinstance(j, dict) else j; ask, moved = ask_list(out, D)
-    R = screen(rows, job, D, today, set(pd.read_csv(HERE / "universe.csv").symbol), moved, {s for s, _ in ask}); k = [{**r, "day": D, "by": by} for r in R if not r["drop"]]; bad = [f"{r['symbol']} ({r['drop']})" for r in R if r["drop"]]
-    if job == "A": add(out / "early_calls.csv", k, A_COLS); L = [f"**Early calls by {by}: {len(k)}**"] + [f"- {r['symbol']} {r['direction']} ({r['scope']}{': ' + r['theme'] if r.get('theme') else ''}): {r.get('sign', '')} [{r['source_date']}]({r['source_url']})" for r in k]
-    else: add(out / "cause_labels.csv", k, B_COLS); L = [f"**Causes by {by}: {len(k)} of {len(ask)} asked**"] + [f"- {r['symbol']}: {r['cause']}, {r['scope']}, lasting {r.get('lasting', '')}. {r.get('why', '')}" for r in k]
-    if bad: L.append("Left out: " + ", ".join(bad) + ".")
-    pd.concat([runs, pd.DataFrame([dict(day=D, by=by, job=job, rows=len(R), kept=len(k), checked=sum(r["checked"] == "yes" for r in k), utc=time.strftime("%Y-%m-%dT%H:%M", time.gmtime()))])] if len(runs) else [pd.DataFrame([dict(day=D, by=by, job=job, rows=len(R), kept=len(k), checked=sum(r["checked"] == "yes" for r in k), utc=time.strftime("%Y-%m-%dT%H:%M", time.gmtime()))])]).to_csv(rp, index=False)
-    n = out / "research" / f"{D}.md"; n.parent.mkdir(exist_ok=True); t = (n.read_text() if n.exists() else "\n## Research tonight\n") + "\n".join(L) + "\n\n"; n.write_text(t)
-    for p in (out / "LATEST.md", out / "reports" / f"{D}.md"): p.write_text(p.read_text().split("\n## Research tonight\n")[0] + t)
+    text = Path(file).read_text(); got, odd = parse(text); ck = {k.upper(): v for k, v in json.loads(Path(checks).read_text()).items()} if checks else {}; q, moved = ask_list(out, D); known = set(pd.read_csv(HERE / "universe.csv").symbol); L, new = [], []
+    raw = out / "research"; raw.mkdir(exist_ok=True); (raw / f"{D}_{by}.txt").open("a").write(text.rstrip() + "\n")
+    for job, file_, cols, name in (("A", "early_calls.csv", A_COLS, "Early calls"), ("S", "sentiment.csv", S_COLS, "Crowd mood"), ("B", "cause_labels.csv", B_COLS, "Causes")):
+        if not got[job]: continue
+        if ((runs.day == D) & (runs.by == by) & (runs.job == job)).any(): print(f"job {job} is already logged for {D}; not changed"); continue
+        rows = [{**r, "checked": ck.get(f"{job}:{r['symbol'].upper()}", "")} for r in got[job]]; Z = screen(rows, job, D, today, known, moved, {s for s, _ in q}); k = [{**r, "day": D, "by": by} for r in Z if not r["drop"]]; add(out / file_, k, cols); L.append(f"**{name} by {by}: {len(k)} kept of {len(Z)}**")
+        for r in k:
+            src = f" [{r['source_date']}]({r['source_url']})" if r["source_url"] else ""
+            L.append(f"- {r['symbol']} " + (f"{r['direction']} ({r['scope']}{': ' + r['theme'] if r['theme'] else ''}): {r['sign']}" if job == "A" else f"{r['mood']}, {r['stage']}: {r['reason']}" if job == "S" else f"{r['cause']}, {r['scope']}, lasting {r['lasting']}. {r['why']}") + src)
+        bad = [f"{r['symbol']} ({r['drop']})" for r in Z if r["drop"]]
+        if bad: L.append("Left out: " + ", ".join(bad) + ".")
+        L.append(""); new.append(dict(day=D, by=by, job=job, rows=len(Z), kept=len(k), checked=sum(r["checked"] == "yes" for r in k), utc=time.strftime("%Y-%m-%dT%H:%M", time.gmtime())))
+    if odd: L.append(f"{len(odd)} lines had the wrong number of fields and were left out.")
+    if not new: print("nothing new to file"); return
+    pd.concat([runs, pd.DataFrame(new)] if len(runs) else [pd.DataFrame(new)]).to_csv(rp, index=False); n = raw / f"{D}.md"; t = (n.read_text() if n.exists() else "\n## Grok\n") + "\n".join(L) + "\n"; n.write_text(t)
+    for p in (out / "LATEST.md", out / "reports" / f"{D}.md"): p.write_text(p.read_text().split("\n## Grok\n")[0] + t)
     print("\n".join(L))
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["brief", "log"]); ap.add_argument("--out", required=True); ap.add_argument("--by", default="claude", choices=["claude", "grok"]); ap.add_argument("--job", choices=["A", "B"]); ap.add_argument("--file"); a = ap.parse_args(); now = pd.Timestamp.now(tz="America/New_York")
-    brief(Path(a.out), now) if a.do == "brief" else log(Path(a.out), now, a.by, a.job, a.file)
+    ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["ask", "log"]); ap.add_argument("--out", required=True); ap.add_argument("--by", default="grok"); ap.add_argument("--file"); ap.add_argument("--checks"); a = ap.parse_args(); now = pd.Timestamp.now(tz="America/New_York")
+    ask(Path(a.out), now) if a.do == "ask" else log(Path(a.out), now, a.by, a.file, a.checks)
