@@ -1,102 +1,93 @@
-# Ecosystem engine · close of 2026-12-29
+# Ecosystem engine · close of 2026-12-30
 
-1149 stocks ranked · fundamentals snapshot: 2026-12-29 (1215 stocks) · paper research only
+1145 stocks ranked · fundamentals snapshot: 2026-12-30 (1025 stocks) · paper research only
 
 ## Changes since the last run
-- Electronic Equipment & Instruments: LEADING -> LEADING, LIKELY TO EXIT
-- Health Care Equipment: LEADING -> JUST LOST LEAD
-- Health Care Facilities: middle -> LEADING, LIKELY TO EXIT
-- Hotel & Resort REITs: JUST LOST LEAD -> LEADING, LIKELY TO EXIT
-- Hotels, Resorts & Cruise Lines: LEADING, LIKELY TO EXIT -> JUST LOST LEAD
-- IT Consulting & Other Services: LEADING, LIKELY TO EXIT -> LEADING
-- Managed Health Care: ARRIVING -> LEADING, LIKELY TO EXIT
-- Movies & Entertainment: LEADING -> ARRIVING
-- Oil & Gas Refining & Marketing: LAGGING -> ARRIVING
-- Oil & Gas Storage & Transportation: ARRIVING -> LEADING, LIKELY TO EXIT
-- Other Specialty Retail: middle -> JUST LOST LEAD
-- Soft Drinks & Non-alcoholic Beverages: LEADING, LIKELY TO EXIT -> LEADING
+- Aerospace & Defense: middle -> ARRIVING
+- Commercial & Residential Mortgage Finance: middle -> LEADING
+- Electronic Equipment & Instruments: LEADING, LIKELY TO EXIT -> JUST LOST LEAD
+- Financial Exchanges & Data: LEADING, LIKELY TO EXIT -> JUST LOST LEAD
+- Hotels, Resorts & Cruise Lines: JUST LOST LEAD -> LEADING, LIKELY TO EXIT
+- Life Sciences Tools & Services: LEADING -> LEADING, LIKELY TO EXIT
+- Property & Casualty Insurance: LEADING, LIKELY TO EXIT -> LEADING
+- Soft Drinks & Non-alcoholic Beverages: LEADING -> LEADING, LIKELY TO EXIT
 
 ## Themes (industry groups vs the average stock)
 | Theme | State | 63 sessions | 21 | 10 | Sessions leading | Chance it loses the lead in 10 |
 |---|---|---|---|---|---|---|
-| Research & Consulting Services | LEADING | +23.2% | +4.7% | -1.6% | 19 | 14% |
-| Environmental & Facilities Services | LEADING | +18.2% | +3.3% | -0.2% | 40 | 12% |
-| IT Consulting & Other Services | LEADING | +18.2% | +2.2% | +0.7% | 78 | 40% |
-| Insurance Brokers | LEADING | +16.4% | -4.2% | -0.9% | 10 | 34% |
-| Consumer Staples Merchandise Retail | LEADING | +12.8% | -1.0% | -3.0% | 38 | 30% |
-| Soft Drinks & Non-alcoholic Beverages | LEADING | +10.9% | +1.7% | -1.5% | 5 | 49% |
-| Restaurants | LEADING | +10.4% | -1.0% | -2.2% | 15 | 35% |
-| Health Care REITs | LEADING | +9.8% | +5.3% | -0.2% | 11 | 29% |
-| Leisure Facilities | LEADING | +9.7% | -10.2% | -5.9% | 2 | 49% |
-| Life Sciences Tools & Services | LEADING | +9.7% | +6.7% | +3.6% | 110 | 47% |
-| Movies & Entertainment | ARRIVING | +8.6% | +10.8% | +0.4% | - |  |
-| Steel | ARRIVING | +4.3% | +7.2% | +12.3% | - |  |
-| Systems Software | ARRIVING | -0.3% | +5.7% | +4.6% | - |  |
-| Technology Distributors | ARRIVING | -0.9% | +6.3% | +6.2% | - |  |
-| Communications Equipment | ARRIVING | -4.6% | +15.7% | +4.5% | - |  |
-| Construction & Engineering | ARRIVING | -8.5% | +9.3% | +3.5% | - |  |
-| Electronic Components | ARRIVING | -10.0% | +6.4% | +1.8% | - |  |
-| Electrical Components & Equipment | ARRIVING | -11.8% | +5.3% | +1.6% | - |  |
-| Oil & Gas Refining & Marketing | ARRIVING | -19.1% | +6.2% | +7.1% | - |  |
-| Electronic Manufacturing Services | ARRIVING | -19.6% | +10.5% | +6.4% | - |  |
-| Semiconductors | ARRIVING | -20.1% | +7.7% | +5.5% | - |  |
-| Internet Services & Infrastructure | ARRIVING | -20.5% | +18.0% | +6.7% | - |  |
-| Technology Hardware, Storage & Peripherals | ARRIVING | -24.4% | +11.1% | +11.3% | - |  |
-| Hotel & Resort REITs | LEADING, LIKELY TO EXIT | +10.6% | -0.2% | -4.1% | 1 | 74% |
-| Multi-Utilities | LEADING, LIKELY TO EXIT | +10.5% | +0.9% | +0.5% | 7 | 67% |
-| Electronic Equipment & Instruments | LEADING, LIKELY TO EXIT | +9.6% | +8.5% | +2.9% | 2 | 56% |
-| Oil & Gas Storage & Transportation | LEADING, LIKELY TO EXIT | +9.5% | +9.0% | +6.6% | 1 | 59% |
-| Transaction & Payment Processing Services | LEADING, LIKELY TO EXIT | +9.4% | -1.5% | +0.3% | 7 | 56% |
-| Managed Health Care | LEADING, LIKELY TO EXIT | +9.4% | +8.3% | +4.5% | 1 | 61% |
-| Property & Casualty Insurance | LEADING, LIKELY TO EXIT | +9.4% | -1.3% | +0.1% | 4 | 58% |
-| Health Care Facilities | LEADING, LIKELY TO EXIT | +9.3% | +4.2% | +0.2% | 1 | 59% |
-| Financial Exchanges & Data | LEADING, LIKELY TO EXIT | +9.3% | +0.8% | -1.5% | 3 | 68% |
-| Household Products | JUST LOST LEAD | +8.9% | -4.1% | -5.5% | - |  |
-| Hotels, Resorts & Cruise Lines | JUST LOST LEAD | +8.6% | +1.3% | -4.4% | - |  |
-| Health Care Equipment | JUST LOST LEAD | +7.6% | +0.6% | -0.6% | - |  |
-| Biotechnology | JUST LOST LEAD | +6.4% | +1.7% | -1.1% | - |  |
-| Health Care Technology | JUST LOST LEAD | +4.8% | +1.5% | +1.3% | - |  |
-| Apparel, Accessories & Luxury Goods | JUST LOST LEAD | +3.4% | -9.6% | -3.7% | - |  |
-| Other Specialty Retail | JUST LOST LEAD | +1.1% | -9.8% | -8.0% | - |  |
+| Research & Consulting Services | LEADING | +23.8% | +6.8% | -0.2% | 20 | 13% |
+| Environmental & Facilities Services | LEADING | +18.9% | +3.6% | -0.1% | 41 | 9% |
+| IT Consulting & Other Services | LEADING | +16.5% | +3.3% | +2.6% | 77 | 44% |
+| Insurance Brokers | LEADING | +15.5% | -2.5% | -1.5% | 11 | 39% |
+| Commercial & Residential Mortgage Finance | LEADING | +13.6% | +3.7% | -1.5% | 1 | 38% |
+| Consumer Staples Merchandise Retail | LEADING | +13.6% | +0.0% | -1.6% | 39 | 27% |
+| Property & Casualty Insurance | LEADING | +11.8% | +0.2% | -0.1% | 4 | 48% |
+| Restaurants | LEADING | +11.8% | -0.5% | -0.1% | 12 | 38% |
+| Health Care REITs | LEADING | +10.3% | +6.9% | -0.6% | 12 | 25% |
+| Movies & Entertainment | ARRIVING | +8.6% | +10.3% | +0.5% | - |  |
+| Aerospace & Defense | ARRIVING | +7.6% | +8.8% | +1.1% | - |  |
+| Steel | ARRIVING | +1.5% | +4.6% | +9.6% | - |  |
+| Technology Distributors | ARRIVING | +0.4% | +9.6% | +6.5% | - |  |
+| Systems Software | ARRIVING | +0.1% | +8.0% | +5.9% | - |  |
+| Communications Equipment | ARRIVING | -4.3% | +12.5% | +4.2% | - |  |
+| Construction & Engineering | ARRIVING | -7.3% | +7.9% | +3.7% | - |  |
+| Electronic Manufacturing Services | ARRIVING | -17.8% | +6.3% | +3.5% | - |  |
+| Technology Hardware, Storage & Peripherals | ARRIVING | -24.6% | +9.9% | +11.4% | - |  |
+| Soft Drinks & Non-alcoholic Beverages | LEADING, LIKELY TO EXIT | +11.1% | +2.2% | -3.8% | 6 | 52% |
+| Oil & Gas Storage & Transportation | LEADING, LIKELY TO EXIT | +10.6% | +9.7% | +6.9% | 2 | 54% |
+| Managed Health Care | LEADING, LIKELY TO EXIT | +10.5% | +8.5% | +3.8% | 2 | 55% |
+| Health Care Facilities | LEADING, LIKELY TO EXIT | +10.4% | +5.1% | +1.1% | 2 | 59% |
+| Hotel & Resort REITs | LEADING, LIKELY TO EXIT | +10.3% | +0.7% | -3.9% | 2 | 76% |
+| Life Sciences Tools & Services | LEADING, LIKELY TO EXIT | +10.1% | +5.6% | +3.3% | 111 | 53% |
+| Multi-Utilities | LEADING, LIKELY TO EXIT | +10.1% | +0.9% | -0.8% | 6 | 70% |
+| Transaction & Payment Processing Services | LEADING, LIKELY TO EXIT | +10.0% | -0.6% | +1.5% | 8 | 60% |
+| Hotels, Resorts & Cruise Lines | LEADING, LIKELY TO EXIT | +9.9% | +2.1% | -2.3% | 1 | 64% |
+| Household Products | JUST LOST LEAD | +9.4% | -3.8% | -5.9% | - |  |
+| Electronic Equipment & Instruments | JUST LOST LEAD | +8.9% | +7.1% | +2.5% | - |  |
+| Financial Exchanges & Data | JUST LOST LEAD | +8.7% | +1.3% | +0.6% | - |  |
+| Health Care Equipment | JUST LOST LEAD | +8.4% | +2.1% | -1.3% | - |  |
+| Biotechnology | JUST LOST LEAD | +5.3% | +2.0% | -1.7% | - |  |
+| Apparel, Accessories & Luxury Goods | JUST LOST LEAD | +3.1% | -7.6% | -2.2% | - |  |
+| Health Care Technology | JUST LOST LEAD | +3.0% | +2.2% | +0.6% | - |  |
 
 ## Paper list (max 2 per industry; votes: paused_leader, peers_moved_first, short_pause)
 | Stock | Industry | Theme state | Score | Growth rank | Closest movers |
 |---|---|---|---|---|---|
-| MXL | Semiconductors | ARRIVING | 97 | 98 | TER SITM COHU MKSI MTSI ONTO |
-| OSW | Leisure Facilities | LEADING | 97 | 47 | JLL NCLH EVR HAYW LH PPG |
-| MD | Health Care Services | middle | 96 | 11 | THC NHC CRVL BALL MCK MCD |
-| BSY | Application Software | middle | 94 | 75 | ADSK ROP TYL PTC MANH APPF |
-| TWLO | Systems Software | ARRIVING | 93 | 89 | OKTA FIVN DDOG RNG PLTR NTNX |
-| PENN | Casinos & Gaming | middle | 93 | 39 | BYD CHDN FTDR MCRI MGM RYAN |
-| EBAY | Broadline Retail | middle | 91 | 37 | MCD WMG ETSY BALL MO EG |
-| FIZZ | Soft Drinks & Non-alcoholic Beverages | LEADING | 89 | 22 | KO MDLZ PG CL FCPT MCD |
-| CRVL | Health Care Services | middle | 89 | 62 | ADP BRO AMH INVH JKHY IRT |
-| FTDR | Specialized Consumer Services | middle | 87 | 40 | FNF FA VNT VAC HMN PENN |
+| VSAT | Communications Equipment | ARRIVING | 99 |  | MRCY TDY FLEX VRT ECG SITM |
+| MD | Health Care Services | middle | 95 | 10 | THC NHC CRVL BALL MCK MCD |
+| BSY | Application Software | middle | 95 | 75 | ADSK ROP TYL PTC MANH APPF |
+| OSW | Leisure Facilities | middle | 93 | 47 | JLL NCLH EVR HAYW LH PPG |
+| TWLO | Systems Software | ARRIVING | 93 |  | OKTA FIVN DDOG RNG PLTR NTNX |
+| NSP | Human Resource & Employment Services | middle | 93 | 14 | KFY ADP BRO PLMR PAYX MRSH |
+| NPK | Aerospace & Defense | ARRIVING | 93 | 92 | ATI CW DXPE MRCY BTU CR |
+| EBAY | Broadline Retail | middle | 92 | 36 | MCD WMG ETSY BALL MO EG |
+| MGM | Casinos & Gaming | middle | 90 | 10 | GEN ROL ACAD PENN WYNN BYD |
+| GEO | Environmental & Facilities Services | LEADING | 89 | 24 | CXW ATEN MARA AROC IESC MSM |
 
 No list has 5 sessions of results yet.
 
 ## Signals (links are x100; +3 or more is what the test looks for)
 | Signal | Meaning | Replay | Verdict | Sessions | Evidence (drop at -1.6, confirm at +4.4) | 3 | 5 | 10 | 20 | 40 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| paused_leader | 12-month leader of its peers, resting in the last month | replay yes | collecting | 0 | +0.00 |  |  |  |  |  |
-| peers_moved_first | its closest movers ran, it has not yet | replay yes | collecting | 0 | +0.00 |  |  |  |  |  |
-| short_pause | fell behind peers in the last 5 sessions | replay yes | collecting | 0 | +0.00 |  |  |  |  |  |
-| growth | faster sales and earnings growth | untested | collecting | 0 | +0.00 |  |  |  |  |  |
-| growth_in_hot_themes | same, only inside the leading fifth of themes | untested | collecting | 0 | +0.00 |  |  |  |  |  |
-| margin | higher operating margin | untested | collecting | 0 | +0.00 |  |  |  |  |  |
-| estimates_up_7d | profit estimates raised in the last 7 days | untested | collecting | 0 | +0.00 |  |  |  |  |  |
-| estimates_up_30d | profit estimates raised in the last 30 days | untested | collecting | 0 | +0.00 |  |  |  |  |  |
-| analysts_agree | more analysts raising than cutting, 30 days | untested | collecting | 0 | +0.00 |  |  |  |  |  |
-| low_short_interest | fewer shares sold short | untested | collecting | 0 | +0.00 |  |  |  |  |  |
-| defended | held up on the market's down days | replay no | collecting | 0 | +0.00 |  |  |  |  |  |
-| buying_volume | more of its volume on up days | replay weak | collecting | 0 | +0.00 |  |  |  |  |  |
+| paused_leader | 12-month leader of its peers, resting in the last month | replay yes | collecting | 0 | +0.00 | +10.4 |  |  |  |  |
+| peers_moved_first | its closest movers ran, it has not yet | replay yes | collecting | 0 | +0.00 | -5.8 |  |  |  |  |
+| short_pause | fell behind peers in the last 5 sessions | replay yes | collecting | 0 | +0.00 | -8.2 |  |  |  |  |
+| growth | faster sales and earnings growth | untested | collecting | 0 | +0.00 | -0.1 |  |  |  |  |
+| growth_in_hot_themes | same, only inside the leading fifth of themes | untested | collecting | 0 | +0.00 | -0.3 |  |  |  |  |
+| margin | higher operating margin | untested | collecting | 0 | +0.00 | -16.0 |  |  |  |  |
+| estimates_up_7d | profit estimates raised in the last 7 days | untested | collecting | 0 | +0.00 | +8.2 |  |  |  |  |
+| estimates_up_30d | profit estimates raised in the last 30 days | untested | collecting | 0 | +0.00 | +6.8 |  |  |  |  |
+| analysts_agree | more analysts raising than cutting, 30 days | untested | collecting | 0 | +0.00 | +10.5 |  |  |  |  |
+| low_short_interest | fewer shares sold short | untested | collecting | 0 | +0.00 | +5.9 |  |  |  |  |
+| defended | held up on the market's down days | replay no | collecting | 0 | +0.00 | -4.0 |  |  |  |  |
+| buying_volume | more of its volume on up days | replay weak | collecting | 0 | +0.00 | +7.0 |  |  |  |  |
 
 ## Early read: does the move belong to the theme or to one stock?
 Big moves of the last two sessions vs the average stock. THEME = at least 70% of its 15 closest movers went with it. Past data: this read alone does not say what happens next; the cause has to.
 
 | Session | Stock | Industry | Move | Movers with it | Read | Volume vs usual | Closest movers |
 |---|---|---|---|---|---|---|---|
-| - | no big moves | | | | | | |
+| 1 | ABT | Health Care Equipment | +5.4% | 60% (+0.1%) | UNCLEAR (first look) | 1.4x | MDT BDX BSX BRO ERIE MDLZ |
 
 ## Early calls (made before the move)
 No calls logged yet.
@@ -109,26 +100,26 @@ Own move = after removing market, size, volatility, momentum, theme and sector.
 
 | Stock | Industry | Move | Own move | Closest movers |
 |---|---|---|---|---|
-| MP | Diversified Metals & Mining | +11.6% | +10.7% | LEU KTOS AOSL HLIT INTC ADEA |
-| CLF | Steel | +11.4% | +10.3% | STLD CMC JCI AVT KEYS LFUS |
-| INSW | Oil & Gas Storage & Transportation | +12.8% | +10.2% | PR DVN APA OXY EOG OVV |
-| OKTA | Application Software | +9.1% | +8.2% | PANW CRWD TENB QLYS DDOG NTNX |
-| LULU | Apparel, Accessories & Luxury Goods | +8.4% | +8.1% | NKE SBH DECK YETI CPB GWRE |
-| EXTR | Communications Equipment | +7.1% | +7.8% | AMD PENG LSCC AOSL KN ANET |
-| TPR | Apparel, Accessories & Luxury Goods | +8.4% | +7.6% | RL VNT CAH MWA BKNG ECL |
-| TENB | Application Software | +7.4% | +7.6% | QLYS OKTA PANW CRWD CVLT NTNX |
-| GNRC | Heavy Electrical Equipment | +7.7% | +7.3% | ETN AEIS LFUS TER VRT ECG |
-| MCHP | Semiconductors | +6.9% | +6.9% | TXN NXPI IPGP ONTO AOSL TER |
-| CDNS | Application Software | -11.4% | -11.6% | SNPS MTSI ANET LSCC IPGP MPWR |
-| HUBG | Air Freight & Logistics | -9.5% | -9.7% | SNDR ODFL WERN CHRW KNX LSTR |
-| KRMN | Aerospace & Defense | -9.6% | -9.6% | KTOS AVAV MRCY TDY CW VSAT |
-| SNPS | Application Software | -9.5% | -9.6% | CDNS MTSI CIEN KEYS LITE COHR |
-| FIVE | Other Specialty Retail | -8.6% | -9.2% | OLLI ULTA ROST DLTR TGT CAKE |
-| AVAV | Aerospace & Defense | -9.2% | -9.1% | KTOS KRMN MRCY VSAT TDY MP |
-| MTSI | Semiconductors | -7.9% | -7.6% | SITM KEYS LSCC COHR DIOD VIAV |
-| MXL | Semiconductors | -6.9% | -7.2% | TER SITM COHU MKSI MTSI ONTO |
-| CHWY | Other Specialty Retail | -7.3% | -7.1% | BKNG YELP EFX JKHY TRU LYFT |
-| SITM | Semiconductors | -7.4% | -7.1% | MTSI LSCC DIOD MXL COHU ONTO |
+| BHF | Life & Health Insurance | +10.4% | +13.2% | RGA AGO SPNT UNM CNXN FNF |
+| TENB | Application Software | +13.7% | +12.7% | QLYS OKTA PANW CRWD CVLT NTNX |
+| NWL | Housewares & Specialties | +8.8% | +11.1% | FBIN PZZA ROCK MTH WD GRBK |
+| OKTA | Application Software | +12.3% | +11.1% | PANW CRWD TENB QLYS DDOG NTNX |
+| EXTR | Communications Equipment | +9.0% | +9.6% | AMD PENG LSCC AOSL KN ANET |
+| TPR | Apparel, Accessories & Luxury Goods | +8.5% | +9.3% | RL VNT CAH MWA BKNG ECL |
+| GNRC | Heavy Electrical Equipment | +8.0% | +9.2% | ETN AEIS LFUS TER VRT ECG |
+| CVLT | Systems Software | +10.0% | +9.2% | OKTA TENB PLTR CRWD PANW QLYS |
+| INSW | Oil & Gas Storage & Transportation | +10.5% | +8.5% | PR DVN APA OXY EOG OVV |
+| ATEN | Systems Software | +8.0% | +8.3% | EXTR ANET DOCN DDOG MKSI MTRN |
+| GSHD | Insurance Brokers | -10.6% | -8.9% | BRO MRSH AJG RYAN TRUP AON |
+| QDEL | Health Care Supplies | -12.1% | -8.9% | DAVE GMED ORCL BRKR SXI ALGM |
+| MU | Semiconductors | -8.2% | -8.8% | SNDK TER AMAT MKSI MRVL INTC |
+| MTSI | Semiconductors | -8.1% | -8.2% | SITM KEYS LSCC COHR DIOD VIAV |
+| DLB | Application Software | -7.0% | -7.8% | SPSC BLKB MSA AMZN WY JKHY |
+| ETSY | Broadline Retail | -8.7% | -7.8% | DOCS LYFT EBAY CARG BKNG EFX |
+| AVAV | Aerospace & Defense | -7.8% | -6.8% | KTOS KRMN MRCY VSAT TDY MP |
+| CELH | Soft Drinks & Non-alcoholic Beverages | -7.2% | -6.3% | ABNB EL DOCS SHAK ELF MCO |
+| CDE | Gold | -7.7% | -6.2% | HL NEM RGLD FCX LEU NXT |
+| WHR | Household Appliances | -8.6% | -6.2% | MBC LGIH FND BC POOL DFH |
 
 ## Do causes matter?
 No labels yet.
