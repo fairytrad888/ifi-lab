@@ -27,3 +27,8 @@ Run by hand: `python -m ecosystem.engine --out DIR` (not between 9:30 and 16:30 
 signs (A), crowd mood on X (S) and causes of the engine's big moves (B, from the public `ask.md`). Claude only collects the
 email, opens the sources and files the rows with `research.py`, which leaves out anything unscored, undated, old, without a
 link or not backed by its source. Files: `early_calls.csv`, `sentiment.csv`, `cause_labels.csv`, `research_runs.csv`, `research/`.
+
+**Theme money flow (`flow.py`, `themes.csv`).** Grok reports headlines and shifts for 50 fixed themes a few times a day; prices
+and volume show what money is doing. `FLOW.md` on `eco-results` puts each theme in a state (for example NEWS, MONEY NOT IN YET or
+GOOD NEWS, MONEY LEAVING) and scores every state and six signals over the next 10 sessions, on return and on net money. Boards are
+written once per session. A feed that arrives after its board exists is refused, so nothing is back-dated.
