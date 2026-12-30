@@ -1,0 +1,50 @@
+name: Analysis job (manual)
+
+# On demand: python -m revlearn.<module> <args> -> analysis/ on `revlearn-results`.
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: "revlearn module (e.g. dips)"
+        required: true
+      args:
+        description: "Arguments"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - run: echo "REVLEARN_OUT=$RUNNER_TEMP/revlearn-results" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r revlearn/requirements.txt
+      - name: Results branch
+        run: |
+          git config user.name "revlearn-bot"
+          git config user.email "revlearn-bot@users.noreply.github.com"
+          git fetch --depth 1 origin revlearn-results
+          git worktree add "$REVLEARN_OUT" FETCH_HEAD
+          git -C "$REVLEARN_OUT" checkout -B revlearn-results
+      - name: Run
+        env:
+          MOD: ${{ inputs.module }}
+          ARGS: ${{ inputs.args }}
+        run: |
+          case "$MOD" in *[!a-z_]*|"") echo "bad module"; exit 1;; esac
+          python -m "revlearn.$MOD" $ARGS
+      - name: Push
+        run: |
+          cd "$REVLEARN_OUT"
+          git add -A analysis
+          git commit -qm "Analysis $MOD $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push origin revlearn-results
+        env:
+          MOD: ${{ inputs.module }}
