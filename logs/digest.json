@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-30 02:41",
+ "generated_utc": "2026-12-30 11:05",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-29",
@@ -11,13 +11,13 @@
  "allocation": {
   "E4_anchor_reclaim": {
    "risk": 0.0,
-   "p_edge": 0.0092,
-   "posterior_mean": -0.2844,
-   "live_n": 54,
-   "live_expectancy": -1.0473,
-   "live_total_r": -56.552,
+   "p_edge": 0.0104,
+   "posterior_mean": -0.2795,
+   "live_n": 53,
+   "live_expectancy": -1.0477,
+   "live_total_r": -55.529,
    "open_trades": 60,
-   "losing_streak": 54,
+   "losing_streak": 53,
    "streak_p": 0.0,
    "streak_flag": true,
    "streak_method": "block",
@@ -47,20 +47,20 @@
  },
  "health": {
   "E4_anchor_reclaim": {
-   "live_signals": 183,
-   "skip_live": 0.3607,
-   "skip_pre": 0.4806,
+   "live_signals": 182,
+   "skip_live": 0.3626,
+   "skip_pre": 0.4781,
    "stop_width_live": 0.0707,
-   "stop_width_pre": 0.071,
+   "stop_width_pre": 0.0712,
    "ks_p": 0.0,
    "ks_flag": true
   },
   "E1_trigger_with_trend": {
    "live_signals": 20,
    "skip_live": 0.15,
-   "skip_pre": 0.0667,
+   "skip_pre": 0.0674,
    "stop_width_live": 0.0515,
-   "stop_width_pre": 0.0383,
+   "stop_width_pre": 0.0386,
    "ks_p": null,
    "ks_flag": false
   }
@@ -1784,7 +1784,7 @@
     "tag_dist_anchor_atr": 0.1999,
     "tag_stop_width": 0.0579,
     "tag_spy_trend200": true,
-    "tag_signals_same_day": 9,
+    "tag_signals_same_day": 8,
     "f1_view": "take"
    },
    {
@@ -1810,41 +1810,13 @@
     "f1_view": "take"
    }
   ],
-  "live_closed_n": 64,
-  "live_signals_n": 203,
-  "universe_rows": 963
+  "live_closed_n": 63,
+  "live_signals_n": 202,
+  "universe_rows": 954
  },
- "playbook_new": [
-  {
-   "symbol": "XLE",
-   "tf": "daily",
-   "event": "Playbook E4 anchor reclaim",
-   "close": 63.11,
-   "stop": 60.3016,
-   "target": 71.5352,
-   "cancel_if_open_below": 60.89
-  }
- ],
- "alerts_this_run": [
-  "Paper fill: VZ E4 @ 46.74 stop 42.9806 target 58.0182",
-  "Paper skipped: VZ E4 (a trade from this setup is already open)",
-  "Paper skipped: VZ E4 (a trade from this setup is already open)",
-  "Paper fill: CVX E4 @ 213.95 stop 198.3278 target 260.8167",
-  "\u2605 XLE daily: Playbook E4 anchor reclaim | entry ~63.11 stop 60.3016 target 71.5352 | 66 sh | cancel if open < 60.89",
-  "RSP daily: Stage 3 -> 2 | stage 2 score 3 | stop 212.3793 size 37",
-  "RSP daily: Anchor lost | stage 2 score 3 | stop 212.3793 size 37",
-  "XLE daily: Stage 2 -> 3 | stage 3 score 2 | stop 60.3016 size 66",
-  "XLE daily: Anchor reclaimed | stage 3 score 2 | stop 60.3016 size 66",
-  "XLP daily: Stage 0 -> 3 | stage 3 score 1 | stop 87.0231 size 84",
-  "RSP h4: Stage 3 -> 2 | stage 2 score 4 | stop 214.3564 size 71",
-  "RSP h4: Anchor lost | stage 2 score 4 | stop 214.3564 size 71",
-  "RSP h4: Stage 2 -> 3 | stage 3 score 5 | stop 215.6004 size 104",
-  "RSP h4: Anchor reclaimed | stage 3 score 5 | stop 215.6004 size 104",
-  "XLE h4: Stage 2 -> 3 | stage 3 score 4 | stop 61.0639 size 94",
-  "XLE h4: Anchor reclaimed | stage 3 score 4 | stop 61.0639 size 94",
-  "XLP h4: Stage 0 -> 2 | stage 2 score 2 | stop 88.09 size 165"
- ],
- "alerts_last_7d": 72,
+ "playbook_new": [],
+ "alerts_this_run": [],
+ "alerts_last_7d": 71,
  "candidates": [
   {
    "id": "L1",
@@ -1950,17 +1922,17 @@
    "slice": "E1 all",
    "n": 10,
    "mean_r": -1.0648,
-   "n_random": 539,
-   "random_r": -0.6868,
-   "edge": -0.378
+   "n_random": 538,
+   "random_r": -0.6862,
+   "edge": -0.3786
   },
   {
    "slice": "E1 etfs",
    "n": 8,
    "mean_r": -1.0695,
-   "n_random": 193,
-   "random_r": -0.762,
-   "edge": -0.3075
+   "n_random": 192,
+   "random_r": -0.7606,
+   "edge": -0.3089
   },
   {
    "slice": "E1 stocks",
@@ -1972,19 +1944,19 @@
   },
   {
    "slice": "E4 all",
-   "n": 54,
-   "mean_r": -1.0473,
-   "n_random": 539,
-   "random_r": -0.6868,
-   "edge": -0.3605
+   "n": 53,
+   "mean_r": -1.0477,
+   "n_random": 538,
+   "random_r": -0.6862,
+   "edge": -0.3615
   },
   {
    "slice": "E4 etfs",
-   "n": 30,
-   "mean_r": -1.058,
-   "n_random": 193,
-   "random_r": -0.762,
-   "edge": -0.296
+   "n": 29,
+   "mean_r": -1.0592,
+   "n_random": 192,
+   "random_r": -0.7606,
+   "edge": -0.2985
   },
   {
    "slice": "E4 stocks",
@@ -1996,11 +1968,11 @@
   },
   {
    "slice": "all setups, core symbols",
-   "n": 23,
-   "mean_r": -1.0257,
-   "n_random": 243,
-   "random_r": -0.7377,
-   "edge": -0.2879
+   "n": 22,
+   "mean_r": -1.0258,
+   "n_random": 242,
+   "random_r": -0.7365,
+   "edge": -0.2892
   },
   {
    "slice": "all setups, extended symbols",
@@ -2012,18 +1984,18 @@
   },
   {
    "slice": "all setups",
-   "n": 64,
-   "mean_r": -1.05,
-   "n_random": 539,
-   "random_r": -0.6868,
-   "edge": -0.3632
+   "n": 63,
+   "mean_r": -1.0504,
+   "n_random": 538,
+   "random_r": -0.6862,
+   "edge": -0.3643
   }
  ],
  "shadow_books": {
   "B0": {
    "name": "5 slots x 0.75% (current)",
    "taken": 7,
-   "skipped": 123,
+   "skipped": 122,
    "open": 5,
    "ret": 0.0094,
    "heat": 0.0375,
@@ -2034,10 +2006,10 @@
   "C1": {
    "name": "every signal at 0.10%, cash-limited",
    "taken": 101,
-   "skipped": 29,
-   "open": 56,
-   "ret": -0.0212,
-   "heat": 0.056,
+   "skipped": 28,
+   "open": 57,
+   "ret": -0.0196,
+   "heat": 0.057,
    "sessions": 52,
    "months": 2,
    "sharpe_monthly": null
@@ -2045,7 +2017,7 @@
   "S20": {
    "name": "20 slots x 0.1875%",
    "taken": 33,
-   "skipped": 97,
+   "skipped": 96,
    "open": 20,
    "ret": -0.0064,
    "heat": 0.0375,
@@ -2058,13 +2030,13 @@
   {
    "id": "R1",
    "what": "E4 prior check: live E4 mean R vs the 0.13R prior, and live edge over random entries. If live R sits below the prior's lower range, review the haircut.",
-   "progress": "54/100 closed",
+   "progress": "53/100 closed",
    "due": false
   },
   {
    "id": "R2",
    "what": "Construction: shadow books C1 and S20 vs B0 (monthly Sharpe and bad-market months). If one leads on both, pre-register an adoption decision; else close for this cycle.",
-   "progress": "64/150 closed \u00b7 date 2027-10-16",
+   "progress": "63/150 closed \u00b7 date 2027-10-16",
    "due": false
   },
   {
