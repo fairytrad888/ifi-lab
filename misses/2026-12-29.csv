@@ -1,0 +1,21 @@
+symbol,name,sub_industry,raw,move,paused_leader,peers_moved_first,short_pause,defended,peers
+MP,MP Materials,Diversified Metals & Mining,11.6,10.7,46.0,49.0,98.0,24.0,LEU KTOS AOSL HLIT INTC ADEA
+CLF,Cleveland-Cliffs,Steel,11.4,10.3,15.0,9.0,0.0,70.0,STLD CMC JCI AVT KEYS LFUS
+INSW,"International Seaways, Inc.",Oil & Gas Storage & Transportation,12.8,10.2,50.0,13.0,3.0,77.0,PR DVN APA OXY EOG OVV
+OKTA,"Okta, Inc.",Application Software,9.1,8.2,100.0,99.0,32.0,36.0,PANW CRWD TENB QLYS DDOG NTNX
+LULU,Lululemon Athletica,"Apparel, Accessories & Luxury Goods",8.4,8.1,43.0,40.0,77.0,13.0,NKE SBH DECK YETI CPB GWRE
+EXTR,"Extreme Networks, Inc.",Communications Equipment,7.1,7.8,33.0,47.0,29.0,52.0,AMD PENG LSCC AOSL KN ANET
+TPR,"Tapestry, Inc.","Apparel, Accessories & Luxury Goods",8.4,7.6,23.0,17.0,17.0,14.0,RL VNT CAH MWA BKNG ECL
+TENB,"Tenable, Inc.",Application Software,7.4,7.6,45.0,37.0,70.0,81.0,QLYS OKTA PANW CRWD CVLT NTNX
+GNRC,Generac,Heavy Electrical Equipment,7.7,7.3,63.0,14.0,58.0,39.0,ETN AEIS LFUS TER VRT ECG
+MCHP,Microchip Technology,Semiconductors,6.9,6.9,11.0,8.0,29.0,6.0,TXN NXPI IPGP ONTO AOSL TER
+CDNS,Cadence Design Systems,Application Software,-11.4,-11.6,60.0,99.0,98.0,30.0,SNPS MTSI ANET LSCC IPGP MPWR
+HUBG,"Hub Group, Inc.",Air Freight & Logistics,-9.5,-9.7,46.0,83.0,81.0,3.0,SNDR ODFL WERN CHRW KNX LSTR
+KRMN,Karman Holdings,Aerospace & Defense,-9.6,-9.6,1.0,3.0,3.0,53.0,KTOS AVAV MRCY TDY CW VSAT
+SNPS,Synopsys,Application Software,-9.5,-9.6,54.0,98.0,99.0,24.0,CDNS MTSI CIEN KEYS LITE COHR
+FIVE,Five Below,Other Specialty Retail,-8.6,-9.2,95.0,98.0,90.0,3.0,OLLI ULTA ROST DLTR TGT CAKE
+AVAV,AeroVironment,Aerospace & Defense,-9.2,-9.1,0.0,39.0,39.0,55.0,KTOS KRMN MRCY VSAT TDY MP
+MTSI,MACOM Technology Solutions,Semiconductors,-7.9,-7.6,16.0,73.0,50.0,6.0,SITM KEYS LSCC COHR DIOD VIAV
+MXL,"MaxLinear, Inc.",Semiconductors,-6.9,-7.2,96.0,89.0,4.0,1.0,TER SITM COHU MKSI MTSI ONTO
+CHWY,Chewy,Other Specialty Retail,-7.3,-7.1,2.0,0.0,25.0,83.0,BKNG YELP EFX JKHY TRU LYFT
+SITM,SiTime,Semiconductors,-7.4,-7.1,3.0,21.0,5.0,1.0,MTSI LSCC DIOD MXL COHU ONTO

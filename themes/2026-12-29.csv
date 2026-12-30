@@ -1,0 +1,91 @@
+theme,members,r5,r10,r21,r63,rank63,rank21,rank10,days_leading,was_leading,p_exit10,state
+Aerospace & Defense,21,-1.9639,-0.2653,9.4365,5.8149,0.6556,0.9444,0.5333,0,False,,middle
+Agricultural & Farm Machinery,5,1.1806,-2.6895,-5.4034,-10.7571,0.1333,0.1,0.1556,0,False,,LAGGING
+Air Freight & Logistics,6,0.2706,-0.3532,0.4869,2.8271,0.5,0.4778,0.5111,0,False,,middle
+Apparel Retail,9,0.3224,-3.7274,-8.9002,-4.4954,0.2778,0.0778,0.0889,0,False,,middle
+"Apparel, Accessories & Luxury Goods",10,1.6466,-3.6779,-9.6373,3.3746,0.5444,0.0556,0.1,0,True,,JUST LOST LEAD
+Application Software,39,-0.4101,-0.6598,-1.9159,3.5241,0.5556,0.3111,0.4444,0,False,,middle
+Asset Management & Custody Banks,22,-0.0089,-0.1556,-4.3783,-6.1399,0.2444,0.1444,0.5667,0,False,,middle
+Automotive Parts & Equipment,11,1.3291,0.8234,-1.3889,-4.7275,0.2556,0.3556,0.7111,0,False,,middle
+Automotive Retail,12,0.539,-0.9096,0.8961,7.5397,0.7222,0.5333,0.4111,0,False,,middle
+Biotechnology,22,0.0615,-1.0988,1.6794,6.3513,0.6778,0.6333,0.3778,0,True,,JUST LOST LEAD
+Broadline Retail,5,0.411,-1.7597,-4.2205,0.7855,0.4222,0.1778,0.2889,0,False,,middle
+Building Products,18,-0.7804,-2.4041,-4.8408,-1.6822,0.3444,0.1333,0.1778,0,False,,middle
+Cargo Ground Transportation,11,1.2431,0.7977,1.0046,0.2236,0.4111,0.5667,0.7,0,False,,middle
+Casinos & Gaming,8,-0.6164,-1.9501,0.471,2.6455,0.4889,0.4667,0.2667,0,False,,middle
+Commercial & Residential Mortgage Finance,5,0.1469,0.3948,2.3067,9.2963,0.7889,0.7,0.6333,0,False,,middle
+Communications Equipment,10,-4.9194,4.4946,15.6839,-4.5795,0.2667,0.9889,0.8889,0,False,,ARRIVING
+Construction & Engineering,14,-1.5706,3.4641,9.2649,-8.4527,0.1556,0.9333,0.8556,0,False,,ARRIVING
+Construction Machinery & Heavy Transportation Equipment,11,1.0784,0.8943,-0.0867,-3.8388,0.2889,0.4222,0.7444,0,False,,middle
+Construction Materials,7,0.8445,-3.2418,-3.9433,4.0364,0.5778,0.2222,0.1222,0,False,,middle
+Consumer Finance,9,-2.4288,-0.5283,-3.9968,-14.1488,0.0889,0.2111,0.5,0,False,,LAGGING
+Consumer Staples Merchandise Retail,6,1.0355,-3.0478,-1.0101,12.8048,0.9556,0.3778,0.1333,38,True,0.2994,LEADING
+Diversified Banks,7,0.7791,2.6308,-4.3141,-8.3315,0.1667,0.1667,0.8222,0,False,,LAGGING
+Diversified Support Services,10,0.7968,-1.044,4.0392,9.0172,0.7778,0.7556,0.3889,0,False,,middle
+Education Services,6,-2.0264,-2.828,0.9021,-7.1771,0.1889,0.5444,0.1444,0,False,,LAGGING
+Electric Utilities,18,0.9251,1.1062,1.7879,6.579,0.6889,0.6556,0.7556,0,False,,middle
+Electrical Components & Equipment,16,-2.494,1.6009,5.3328,-11.7713,0.1222,0.8111,0.8,0,False,,ARRIVING
+Electronic Components,6,-5.0122,1.7763,6.3985,-9.981,0.1444,0.8556,0.8111,0,False,,ARRIVING
+Electronic Equipment & Instruments,12,-1.3895,2.9106,8.4823,9.6197,0.8667,0.9111,0.8333,2,True,0.5575,"LEADING, LIKELY TO EXIT"
+Electronic Manufacturing Services,7,-4.8174,6.4457,10.5115,-19.6301,0.0556,0.9556,0.9333,0,False,,ARRIVING
+Environmental & Facilities Services,8,2.2654,-0.1834,3.2918,18.2416,0.9889,0.7222,0.5556,40,True,0.1193,LEADING
+Financial Exchanges & Data,10,0.7653,-1.4531,0.8304,9.338,0.8,0.5111,0.3444,3,True,0.6819,"LEADING, LIKELY TO EXIT"
+Food Retail,5,-0.7123,-2.4684,1.9801,5.468,0.6444,0.6778,0.1667,0,False,,middle
+Gas Utilities,8,1.3737,-1.666,-2.6685,2.9054,0.5111,0.2778,0.3111,0,False,,middle
+Health Care Equipment,25,-0.5452,-0.6448,0.6476,7.5755,0.7333,0.5,0.4556,0,True,,JUST LOST LEAD
+Health Care Facilities,6,-0.3463,0.25,4.1854,9.3489,0.8111,0.7778,0.6,1,True,0.5895,"LEADING, LIKELY TO EXIT"
+Health Care REITs,7,1.542,-0.2322,5.3122,9.843,0.9,0.8,0.5444,11,True,0.287,LEADING
+Health Care Services,19,-1.6493,-0.758,1.0031,0.829,0.4333,0.5556,0.4333,0,False,,middle
+Health Care Supplies,10,-1.3328,-0.5678,-2.5739,-3.4005,0.3111,0.2889,0.4778,0,False,,middle
+Health Care Technology,5,-0.1585,1.2959,1.5017,4.7862,0.6111,0.6111,0.7778,0,True,,JUST LOST LEAD
+Homebuilding,11,1.023,-8.4822,-17.6875,-16.1713,0.0778,0.0111,0.0111,0,False,,LAGGING
+Hotel & Resort REITs,7,2.5919,-4.0845,-0.2443,10.6035,0.9333,0.4111,0.0778,1,True,0.7395,"LEADING, LIKELY TO EXIT"
+"Hotels, Resorts & Cruise Lines",11,-1.8967,-4.4042,1.2983,8.633,0.7444,0.5889,0.0667,0,True,,JUST LOST LEAD
+Household Products,10,-0.7197,-5.4719,-4.1408,8.9323,0.7667,0.2,0.0556,0,True,,JUST LOST LEAD
+Human Resource & Employment Services,6,1.2313,-0.5551,-5.262,5.0657,0.6222,0.1222,0.4889,0,False,,middle
+IT Consulting & Other Services,10,0.7306,0.7002,2.1965,18.2193,0.9778,0.6889,0.6889,78,True,0.3953,LEADING
+Industrial Machinery & Supplies & Components,32,-0.1488,0.0045,1.8855,1.507,0.4556,0.6667,0.5778,0,False,,middle
+Industrial REITs,6,1.689,0.2581,4.0056,-0.239,0.4,0.7444,0.6111,0,False,,middle
+Insurance Brokers,8,0.4946,-0.9456,-4.1662,16.4239,0.9667,0.1889,0.4,10,False,0.3395,LEADING
+Interactive Media & Services,9,-3.6265,-0.6359,3.8367,-2.3485,0.3222,0.7333,0.4667,0,False,,middle
+Internet Services & Infrastructure,5,1.3918,6.7212,17.9854,-20.4536,0.0333,1.0,0.9556,0,False,,ARRIVING
+Investment Banking & Brokerage,11,-1.5933,-1.7091,-4.3482,-12.0438,0.1,0.1556,0.3,0,False,,LAGGING
+Leisure Facilities,5,-1.1852,-5.8505,-10.2002,9.7347,0.8889,0.0333,0.0333,2,False,0.4939,LEADING
+Leisure Products,8,1.1635,-2.1828,-3.6543,5.302,0.6333,0.2333,0.2,0,False,,middle
+Life & Health Insurance,12,1.6718,0.8725,-9.1396,-6.6262,0.2111,0.0667,0.7333,0,False,,middle
+Life Sciences Tools & Services,10,-0.4176,3.5934,6.6644,9.6959,0.8778,0.8667,0.8667,110,True,0.4736,LEADING
+Managed Health Care,5,2.0329,4.4656,8.3014,9.4227,0.8333,0.9,0.8778,1,False,0.605,"LEADING, LIKELY TO EXIT"
+Mortgage REITs,6,-0.2249,-0.3353,2.8346,-6.2558,0.2222,0.7111,0.5222,0,False,,middle
+Movies & Entertainment,8,1.2709,0.4294,10.8212,8.6352,0.7556,0.9667,0.6556,0,False,,ARRIVING
+Multi-Utilities,14,1.3948,0.4718,0.8939,10.5176,0.9222,0.5222,0.6667,7,False,0.6661,"LEADING, LIKELY TO EXIT"
+Multi-line Insurance,8,2.3562,1.2652,-5.3606,3.0192,0.5222,0.1111,0.7667,0,False,,middle
+Office REITs,7,1.0948,0.3997,1.2782,3.7834,0.5667,0.5778,0.6444,0,False,,middle
+Office Services & Supplies,6,1.2235,0.4903,0.4634,-1.394,0.3556,0.4556,0.6778,0,False,,middle
+Oil & Gas Equipment & Services,12,1.8546,7.0736,1.4643,-7.3547,0.1778,0.6,0.9667,0,False,,LAGGING
+Oil & Gas Exploration & Production,22,3.1418,3.2888,-2.3025,-1.9886,0.3333,0.3,0.8444,0,False,,middle
+Oil & Gas Refining & Marketing,6,4.0584,7.1017,6.25,-19.0995,0.0667,0.8333,0.9778,0,False,,ARRIVING
+Oil & Gas Storage & Transportation,8,3.2969,6.571,9.0013,9.4634,0.8556,0.9222,0.9444,1,False,0.5927,"LEADING, LIKELY TO EXIT"
+Other Specialized REITs,7,0.508,0.8485,4.0576,7.2011,0.7111,0.7667,0.7222,0,False,,middle
+Other Specialty Retail,11,-2.7799,-7.9501,-9.7534,1.0569,0.4444,0.0444,0.0222,0,True,,JUST LOST LEAD
+Packaged Foods & Meats,17,3.1746,-1.4405,-1.7519,7.1869,0.7,0.3222,0.3556,0,False,,middle
+Paper & Plastic Packaging Products & Materials,6,2.6785,-3.3338,-5.5369,2.5592,0.4778,0.0889,0.1111,0,False,,middle
+Passenger Airlines,6,-1.0412,-5.497,-2.8248,-6.7354,0.2,0.2556,0.0444,0,False,,LAGGING
+Pharmaceuticals,18,-0.4417,-2.1753,1.5448,2.5128,0.4667,0.6222,0.2222,0,False,,middle
+Property & Casualty Insurance,17,1.2727,0.0648,-1.3144,9.3844,0.8222,0.3667,0.5889,4,False,0.5835,"LEADING, LIKELY TO EXIT"
+Regional Banks,61,0.2005,-2.1793,-11.0666,-11.9349,0.1111,0.0222,0.2111,0,False,,LAGGING
+Reinsurance,5,2.7398,1.5673,-2.827,3.0315,0.5333,0.2444,0.7889,0,False,,middle
+Research & Consulting Services,6,1.0475,-1.5584,4.7294,23.2396,1.0,0.7889,0.3222,19,True,0.1369,LEADING
+Restaurants,12,1.2943,-2.1722,-0.9585,10.4104,0.9111,0.3889,0.2333,15,True,0.3496,LEADING
+Retail REITs,15,1.7855,-1.8844,0.083,6.333,0.6667,0.4444,0.2778,0,False,,middle
+Semiconductor Materials & Equipment,14,-8.3558,-0.777,-0.7032,-46.6357,0.0111,0.4,0.4222,0,False,,LAGGING
+Semiconductors,24,-6.1296,5.5264,7.6544,-20.1013,0.0444,0.8889,0.9111,0,False,,ARRIVING
+Single-Family Residential REITs,5,1.3553,-2.0085,0.5362,4.5458,0.6,0.4889,0.2556,0,False,,middle
+Soft Drinks & Non-alcoholic Beverages,7,1.001,-1.5113,1.7303,10.8604,0.9444,0.6444,0.3333,5,True,0.4906,LEADING
+Specialized Consumer Services,5,-1.6715,-2.2045,0.0666,-0.5829,0.3778,0.4333,0.1889,0,False,,middle
+Specialty Chemicals,17,-0.8994,-2.091,-2.7467,-6.1399,0.2333,0.2667,0.2444,0,False,,middle
+Steel,6,5.0735,12.3039,7.1925,4.3174,0.5889,0.8778,1.0,0,False,,ARRIVING
+Systems Software,12,1.3608,4.5803,5.7097,-0.2812,0.3889,0.8222,0.9,0,False,,ARRIVING
+Technology Distributors,5,0.7856,6.2325,6.3448,-0.9492,0.3667,0.8444,0.9222,0,False,,ARRIVING
+"Technology Hardware, Storage & Peripherals",9,-0.9781,11.3052,11.1495,-24.413,0.0222,0.9778,0.9889,0,False,,ARRIVING
+Trading Companies & Distributors,9,0.3227,-1.157,-1.424,-3.5711,0.3,0.3444,0.3667,0,False,,middle
+Transaction & Payment Processing Services,19,0.1822,0.344,-1.4509,9.4296,0.8444,0.3333,0.6222,7,False,0.5607,"LEADING, LIKELY TO EXIT"
