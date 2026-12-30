@@ -41,6 +41,8 @@ def ask_list(out, D):
 def parse(text, today):
     """Rows by job from the email text. A line with the wrong number of fields, or cut off, is reported and not repaired."""
     out, bad = {"A": [], "S": [], "B": []}, []
+    sy = r"\s?\|\s?[A-Za-z.\-]{1,6}\s?\|\s?"                                   # Gmail's plain text can join the lines, so split at each row start
+    text = re.sub(rf"(?:^|\s)(?=(?:A{sy}(?:T|I|theme|individual)\s?\||S{sy}(?:bull|bear|split)|B{sy}(?:{'|'.join(CAUSES)})))", "\n", text)
     for ln in text.splitlines():
         c = [x.strip(" *`") for x in ln.strip(" >*-`\t").strip("|").split("|")]; k = c[0].upper()
         if k not in FIELDS or len(c) < 2: continue
