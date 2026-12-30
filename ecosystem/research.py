@@ -80,14 +80,17 @@ def ask(out, now):
     t = f"Date: {D}\n\nStocks to explain:\n" + "\n".join(f"{s} ({u.name.get(s, '')}): {m}" for s, m in q) + "\n"; (out / "ask.md").write_text(t); print(t)
 
 
-def log(out, now, by, file, checks):
-    D = ready(out, now); today = now.tz_localize(None).normalize(); rp = out / "research_runs.csv"; runs = pd.read_csv(rp) if rp.exists() else pd.DataFrame(columns=["day", "by", "job"])
+def log(out, now, by, file, checks, test=False):
+    D = rank_days(out)[-1] if test else ready(out, now); today = now.tz_localize(None).normalize(); rp = out / "research_runs.csv"; runs = pd.read_csv(rp) if rp.exists() else pd.DataFrame(columns=["day", "by", "job"])
     text = Path(file).read_text(); got, odd = parse(text); ck = {k.upper(): v for k, v in json.loads(Path(checks).read_text()).items()} if checks else {}; q, moved = ask_list(out, D); known = set(pd.read_csv(HERE / "universe.csv").symbol); L, new = [], []
-    raw = out / "research"; raw.mkdir(exist_ok=True); (raw / f"{D}_{by}.txt").open("a").write(text.rstrip() + "\n")
+    raw = out / "research"; raw.mkdir(exist_ok=True)
+    if not test: (raw / f"{D}_{by}.txt").open("a").write(text.rstrip() + "\n")
     for job, file_, cols, name in (("A", "early_calls.csv", A_COLS, "Early calls"), ("S", "sentiment.csv", S_COLS, "Crowd mood"), ("B", "cause_labels.csv", B_COLS, "Causes")):
         if not got[job]: continue
-        if ((runs.day == D) & (runs.by == by) & (runs.job == job)).any(): print(f"job {job} is already logged for {D}; not changed"); continue
-        rows = [{**r, "checked": ck.get(f"{job}:{r['symbol'].upper()}", "")} for r in got[job]]; Z = screen(rows, job, D, today, known, moved, {s for s, _ in q}); k = [{**r, "day": D, "by": by} for r in Z if not r["drop"]]; add(out / file_, k, cols); L.append(f"**{name} by {by}: {len(k)} kept of {len(Z)}**")
+        if ((runs.day == D) & (runs.by == by) & (runs.job == job)).any() and not test: print(f"job {job} is already logged for {D}; not changed"); continue
+        rows = [{**r, "checked": ck.get(f"{job}:{r['symbol'].upper()}", "")} for r in got[job]]; Z = screen(rows, job, D, today, known, moved, {s for s, _ in q}); k = [{**r, "day": D, "by": by} for r in Z if not r["drop"]]
+        if not test: add(out / file_, k, cols)
+        L.append(f"**{name} by {by}: {len(k)} kept of {len(Z)}**")
         for r in k:
             src = f" [{r['source_date']}]({r['source_url']})" if r["source_url"] else ""
             L.append(f"- {r['symbol']} " + (f"{r['direction']} ({r['scope']}{': ' + r['theme'] if r['theme'] else ''}): {r['sign']}" if job == "A" else f"{r['mood']}, {r['stage']}: {r['reason']}" if job == "S" else f"{r['cause']}, {r['scope']}, lasting {r['lasting']}. {r['why']}") + src)
@@ -95,6 +98,7 @@ def log(out, now, by, file, checks):
         if bad: L.append("Left out: " + ", ".join(bad) + ".")
         L.append(""); new.append(dict(day=D, by=by, job=job, rows=len(Z), kept=len(k), checked=sum(r["checked"] == "yes" for r in k), utc=time.strftime("%Y-%m-%dT%H:%M", time.gmtime())))
     if odd: L.append(f"{len(odd)} lines had the wrong number of fields and were left out.")
+    if test: print("TEST: nothing was written\n\n" + "\n".join(L)); return
     if not new: print("nothing new to file"); return
     pd.concat([runs, pd.DataFrame(new)] if len(runs) else [pd.DataFrame(new)]).to_csv(rp, index=False); n = raw / f"{D}.md"; t = (n.read_text() if n.exists() else "\n## Grok\n") + "\n".join(L) + "\n"; n.write_text(t)
     for p in (out / "LATEST.md", out / "reports" / f"{D}.md"): p.write_text(p.read_text().split("\n## Grok\n")[0] + t)
@@ -102,5 +106,5 @@ def log(out, now, by, file, checks):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["ask", "log"]); ap.add_argument("--out", required=True); ap.add_argument("--by", default="grok"); ap.add_argument("--file"); ap.add_argument("--checks"); a = ap.parse_args(); now = pd.Timestamp.now(tz="America/New_York")
-    ask(Path(a.out), now) if a.do == "ask" else log(Path(a.out), now, a.by, a.file, a.checks)
+    ap = argparse.ArgumentParser(); ap.add_argument("do", choices=["ask", "log"]); ap.add_argument("--out", required=True); ap.add_argument("--by", default="grok"); ap.add_argument("--file"); ap.add_argument("--checks"); ap.add_argument("--test", action="store_true", help="check an answer at any hour and write nothing"); a = ap.parse_args(); now = pd.Timestamp.now(tz="America/New_York")
+    ask(Path(a.out), now) if a.do == "ask" else log(Path(a.out), now, a.by, a.file, a.checks, a.test)
