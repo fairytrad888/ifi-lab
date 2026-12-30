@@ -3,7 +3,7 @@
   python -m revlearn.dips RACK COOL AIS HUMM [--out DIR]
 
 For each benchmark (SPY, SMH) it finds minor dips on daily closes: a fall of at least `thr` from the running peak
-(SPY 3%, SMH 6%) and less than `cap` (SPY 10%, SMH 20%), the trough being the lowest close before the benchmark
+(SPY 3%, SMH 5%) and less than `cap` (SPY 10%, SMH 20%), the trough being the lowest close before the benchmark
 gets back above that peak (or the latest close, if it hasn't). For every ETF with data over a dip it reports:
   - downside capture: ETF return peak->trough / benchmark return peak->trough (below 1 = fell less);
   - the ETF's own trough date vs the benchmark's (negative = the ETF bottomed first);
@@ -23,7 +23,7 @@ import pandas as pd
 
 from .run import out_dir
 
-BENCH = {"SPY": (0.03, 0.10), "SMH": (0.06, 0.20)}
+BENCH = {"SPY": (0.03, 0.10), "SMH": (0.05, 0.20)}
 
 
 def load(tickers: list[str], period: str = "5y") -> dict[str, pd.DataFrame]:
@@ -129,7 +129,7 @@ def run(etfs: list[str], out: Path) -> dict:
     L = [f"# Thematic ETFs in minor SPY / SMH dips · {day}", "",
          "History: " + "; ".join(f"{e} {data[e].index[0].date()} → {data[e].index[-1].date()} ({len(data[e])} days)"
                                  if e in data else f"{e} no data" for e in etfs + list(BENCH)), "",
-         "Minor dip = SPY −3% to −10%, SMH −6% to −20%, peak close to lowest close before recovery. "
+         "Minor dip = SPY −3% to −10%, SMH −5% to −20%, peak close to lowest close before recovery. "
          "Down capture < 1 = fell less than the benchmark. Lag < 0 = the ETF bottomed before the benchmark. "
          "Rebound capture = ETF 10-day gain after the benchmark's trough / the benchmark's.", ""]
     if len(sf):
@@ -158,6 +158,27 @@ def run(etfs: list[str], out: Path) -> dict:
                 L.append(f"| {e} | {int(r['n'])} | {r['down']:.2f} | {r['lag']:+.0f} | {r['first']:.0%} | "
                          f"{'' if r['reb'] != r['reb'] else f'{r['reb']:.2f}'} |")
         L.append("")
+    L += ["## Current pullback (from each benchmark's highest close in the last 30 sessions)", "",
+          "| vs | peak | bench since peak | ETF | ETF since peak | capture | ETF off its own 30-day high | ETF last 5d vs bench |",
+          "|---|---|---|---|---|---|---|---|"]
+    for bn in BENCH:
+        if bn not in data:
+            continue
+        bc = data[bn]["close"]
+        pk = bc.tail(30).idxmax()
+        bm = bc.iloc[-1] / bc.loc[pk] - 1
+        b5 = bc.iloc[-1] / bc.iloc[-6] - 1
+        for e in etfs:
+            if e not in data or pk not in data[e].index:
+                continue
+            c = data[e]["close"]
+            em = c.iloc[-1] / c.loc[pk] - 1
+            own = c.iloc[-1] / c.tail(30).max() - 1
+            e5 = c.iloc[-1] / c.iloc[-6] - 1
+            L.append(f"| {bn} | {pk.date()} | {pct(bm)} | {e} | {pct(em)} | {em / bm:.2f} | {pct(own)} | "
+                     f"{pct(e5)} vs {pct(b5)} ({100 * (e5 - b5):+.1f} pp) |" if bm else
+                     f"| {bn} | {pk.date()} | 0 (at peak) | {e} | {pct(em)} | – | {pct(own)} | {pct(e5)} vs {pct(b5)} |")
+    L.append("")
     (d / "REPORT.md").write_text("\n".join(L))
     res = {"etfs": {e: (str(data[e].index[0].date()), len(data[e])) if e in data else None for e in etfs},
            "dip_rows": len(df)}
