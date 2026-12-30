@@ -2,7 +2,7 @@
 
 History: RACK 2026-06-02 → 2026-12-30 (147 days); COOL 2026-08-13 → 2026-12-30 (97 days); AIS 2024-12-03 → 2026-12-30 (520 days); HUMM 2026-09-17 → 2026-12-30 (73 days); SPY 2021-12-30 → 2026-12-30 (1255 days); SMH 2021-12-30 → 2026-12-30 (1255 days)
 
-Minor dip = SPY −3% to −10%, SMH −6% to −20%, peak close to lowest close before recovery. Down capture < 1 = fell less than the benchmark. Lag < 0 = the ETF bottomed before the benchmark. Rebound capture = ETF 10-day gain after the benchmark's trough / the benchmark's.
+Minor dip = SPY −3% to −10%, SMH −5% to −20%, peak close to lowest close before recovery. Down capture < 1 = fell less than the benchmark. Lag < 0 = the ETF bottomed before the benchmark. Rebound capture = ETF 10-day gain after the benchmark's trough / the benchmark's.
 
 ## Daily sensitivity
 
@@ -36,18 +36,34 @@ Minor dip = SPY −3% to −10%, SMH −6% to −20%, peak close to lowest close
 | COOL | 1 | 1.01 | -17 | 100% | 6.37 |
 | RACK | 2 | 2.76 | -0 | 50% | 6.21 |
 
-## SMH minor dips (5 covered)
+## SMH minor dips (8 covered)
 
 | peak → trough | bench | ETF | ETF move | down capture | ETF trough lag | bench +10d | ETF +10d | rebound capture | |
 |---|---|---|---|---|---|---|---|---|---|
+| 2025-08-14 → 2025-09-03 | -5.1% | AIS | -0.9% | 0.18 | -9 | +6.6% | +11.8% | 1.80 |  |
+| 2025-10-08 → 2025-10-10 | -6.0% | AIS | -5.6% | 0.93 | +0 | +7.9% | +10.2% | 1.29 |  |
 | 2025-10-29 → 2025-11-20 | -11.8% | AIS | -15.7% | 1.33 | +1 | +12.1% | +9.0% | 0.74 |  |
 | 2025-12-10 → 2025-12-17 | -9.3% | AIS | -9.8% | 1.05 | +0 | +10.4% | +12.6% | 1.22 |  |
 | 2026-01-29 → 2026-02-05 | -8.7% | AIS | -6.5% | 0.74 | +0 | +8.9% | +10.1% | 1.13 |  |
 | 2026-02-25 → 2026-03-30 | -14.9% | AIS | -15.8% | 1.06 | +0 | +24.7% | +30.2% | 1.23 |  |
+| 2026-05-14 → 2026-05-19 | -5.9% | AIS | -8.2% | 1.38 | +0 | +17.3% | +26.3% | 1.52 |  |
 | 2026-06-03 → 2026-06-05 | -10.7% | RACK | -9.6% | 0.90 | +3 | +17.4% | +13.7% | 0.79 |  |
 | 2026-06-03 → 2026-06-05 | -10.7% | AIS | -14.2% | 1.33 | +3 | +17.4% | +24.8% | 1.43 |  |
 
 | ETF | dips | median down capture | median trough lag | bottomed first | median rebound capture |
 |---|---|---|---|---|---|
-| AIS | 5 | 1.06 | +0 | 0% | 1.22 |
+| AIS | 8 | 1.05 | +0 | 12% | 1.26 |
 | RACK | 1 | 0.90 | +3 | 0% | 0.79 |
+
+## Current pullback (from each benchmark's highest close in the last 30 sessions)
+
+| vs | peak | bench since peak | ETF | ETF since peak | capture | ETF off its own 30-day high | ETF last 5d vs bench |
+|---|---|---|---|---|---|---|---|
+| SPY | 2026-12-24 | -1.4% | RACK | -3.0% | 2.19 | -4.0% | -1.1% vs +0.2% (-1.3 pp) |
+| SPY | 2026-12-24 | -1.4% | COOL | -1.5% | 1.10 | -10.5% | -0.1% vs +0.2% (-0.3 pp) |
+| SPY | 2026-12-24 | -1.4% | AIS | -3.0% | 2.15 | -8.8% | -2.8% vs +0.2% (-3.0 pp) |
+| SPY | 2026-12-24 | -1.4% | HUMM | -1.3% | 0.92 | -6.2% | +0.8% vs +0.2% (+0.6 pp) |
+| SMH | 2026-12-18 | -6.8% | RACK | -4.0% | 0.59 | -4.0% | -1.1% vs -1.4% (+0.3 pp) |
+| SMH | 2026-12-18 | -6.8% | COOL | -4.5% | 0.66 | -10.5% | -0.1% vs -1.4% (+1.3 pp) |
+| SMH | 2026-12-18 | -6.8% | AIS | -7.3% | 1.08 | -8.8% | -2.8% vs -1.4% (-1.4 pp) |
+| SMH | 2026-12-18 | -6.8% | HUMM | -4.2% | 0.62 | -6.2% | +0.8% vs -1.4% (+2.2 pp) |
