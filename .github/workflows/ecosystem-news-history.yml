@@ -14,18 +14,17 @@ concurrency:
 jobs:
   download:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pandas==3.0.6 "requests>=2.31"
-      - run: python -m ecosystem.news_history --out "$RUNNER_TEMP/news"
-      - name: Push
+      - name: Results branch
         run: |
-          mkdir "$RUNNER_TEMP/b" && cd "$RUNNER_TEMP/b" && git init -q -b eco-news
-          cp "$RUNNER_TEMP"/news/*.csv* . && git add -A
-          git config user.name "ecosystem-bot"; git config user.email "ecosystem-bot@users.noreply.github.com"
-          git commit -qm "GDELT news history $(date -u +%F)"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" eco-news
+          git config --global user.name "ecosystem-bot"; git config --global user.email "ecosystem-bot@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git clone -q --depth 1 -b eco-news "$U" "$RUNNER_TEMP/news" || { mkdir "$RUNNER_TEMP/news" && cd "$RUNNER_TEMP/news" && git init -q -b eco-news && git remote add origin "$U"; }
+          printf 'cd "%s" && git add -A && git commit -qm "GDELT news history" && git push -q origin eco-news\n' "$RUNNER_TEMP/news" > "$RUNNER_TEMP/save.sh"
+      - run: python -m ecosystem.news_history --out "$RUNNER_TEMP/news" --after "bash $RUNNER_TEMP/save.sh"
