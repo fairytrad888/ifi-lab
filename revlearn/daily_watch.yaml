@@ -79,9 +79,34 @@
   since: 2026-12-28
   mode: level
   close_above: 448.58       # Dec 28 (owner): flag the daily close relative to 448.58
+  selling_easing: true      # Dec 30 (owner): monitor daily for selling easing / bottoming / buyers defending
 - symbol: KRE
   added: 2026-12-29
   since: 2026-12-29
   mode: fin_gate
   ratio_vs: SPY
   note: "Dec 29 (owner): FIS and all financials on hold until KRE/SPY strengthens (KRE green on a SPY red day) and the yield curve stops flattening"
+- symbol: RACK
+  added: 2026-12-30
+  since: 2026-12-30
+  mode: ratio
+  ratio_vs: SMH
+  strength_vs: [SPY, SMH]   # Dec 30 (owner): flag even incremental strength vs SPY and SMH (AI supply-chain rotation)
+- symbol: COOL
+  added: 2026-12-30
+  since: 2026-12-30
+  mode: ratio
+  ratio_vs: SMH
+  strength_vs: [SPY, SMH]   # Dec 30 (owner): flag even incremental strength vs SPY and SMH (AI supply-chain rotation)
+- symbol: AIS
+  added: 2026-12-30
+  since: 2026-12-30
+  mode: ratio
+  ratio_vs: SMH
+  strength_vs: [SPY, SMH]   # Dec 30 (owner): flag even incremental strength vs SPY and SMH (AI supply-chain rotation)
+- symbol: HUMM
+  added: 2026-12-30
+  since: 2026-12-30
+  mode: ratio
+  ratio_vs: SMH
+  strength_vs: [SPY, SMH]   # Dec 30 (owner): flag even incremental strength vs SPY and SMH (AI supply-chain rotation)

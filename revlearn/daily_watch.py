@@ -35,6 +35,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -287,6 +288,64 @@ def fin_gate(kre: pd.DataFrame, spy: pd.DataFrame, e: dict) -> tuple[str, str, s
     return status, det, extra
 
 
+def selling_easing(d: pd.DataFrame) -> tuple[str, str]:
+    """Is selling easing / are buyers defending? Last 5 sessions vs the 5 before, plus today's candle."""
+    x = d.tail(30).copy()
+    x["red"] = x["close"] < x["open"]
+    x["rng"] = (x["high"] - x["low"]) / x["close"]
+    x["cl"] = ((x["close"] - x["low"]) / (x["high"] - x["low"]).replace(0, np.nan)).fillna(0.5)
+    v20 = d["volume"].rolling(20).mean()
+    a, b = x.iloc[-5:], x.iloc[-10:-5]
+    rv_a = (a["volume"][a["red"]] / v20.reindex(a.index)[a["red"]]).mean()
+    rv_b = (b["volume"][b["red"]] / v20.reindex(b.index)[b["red"]]).mean()
+    hi20 = d["close"].tail(20).max()
+    dd = float(d["close"].iloc[-1] / hi20 - 1)
+    low10_prior = float(d["low"].iloc[-11:-1].min())
+    t = d.iloc[-1]
+    tv = float(t["volume"] / v20.iloc[-1])
+    tcl = float((t["close"] - t["low"]) / (t["high"] - t["low"])) if t["high"] > t["low"] else 0.5
+    new_lows = int(sum(d["close"].iloc[-k] <= d["close"].iloc[-k - 10:-k].min() for k in range(1, 6)))
+    checks = {
+        "red-day volume falling": bool(rv_a == rv_a and rv_b == rv_b and rv_a < 0.85 * rv_b) or (rv_a != rv_a),
+        "ranges contracting": float(a["rng"].mean()) < 0.85 * float(b["rng"].mean()),
+        "closing off the lows": float(a["cl"].mean()) >= 0.5,
+        "no new 10-day closing low in 3 sessions": all(d["close"].iloc[-k] > d["close"].iloc[-k - 10:-k].min() for k in (1, 2, 3)),
+    }
+    spring = bool(t["low"] < low10_prior and t["close"] > low10_prior and tcl >= 0.6)
+    defend = bool(t["close"] > t["open"] and tcl >= 0.6 and tv >= 1.0 and (t["low"] <= low10_prior * 1.01))
+    n = sum(checks.values())
+    status = ("BUYERS DEFENDING (green, top of range, ≥ avg volume at the 10-day low)" if defend else
+              "spring: undercut the 10-day low and closed back above" if spring else
+              f"selling easing ({n}/4)" if n >= 3 else f"selling active ({n}/4 easing signs)")
+    det = (f"{dd:+.1%} from the 20-day high close {hi20:.2f}; red-day volume last 5 "
+           f"{'none' if rv_a != rv_a else f'{rv_a:.2f}×'} vs prior 5 {'none' if rv_b != rv_b else f'{rv_b:.2f}×'}; "
+           f"avg range {a['rng'].mean():.1%} vs {b['rng'].mean():.1%}; avg close location {a['cl'].mean():.2f}; "
+           f"new 10-day closing lows in last 5 sessions: {new_lows}; prior 10-day low {low10_prior:.2f}; today "
+           f"{'green' if t['close'] > t['open'] else 'red'}, close location {tcl:.2f}, {tv:.2f}× volume · "
+           + ", ".join(f"{k} {'✓' if v else '✗'}" for k, v in checks.items()))
+    return status, det
+
+
+def strength_vs(d: pd.DataFrame, benches: list[str], daily: dict) -> str:
+    """Incremental strength flags vs each benchmark: today, 5 days, and the ratio vs its 20-day average."""
+    parts, beat1, beat5 = [], [], []
+    for b in benches:
+        if b not in daily:
+            continue
+        j = pd.concat([d["close"], daily[b]["close"]], axis=1, join="inner").dropna()
+        a1 = j.iloc[-1, 0] / j.iloc[-2, 0] - j.iloc[-1, 1] / j.iloc[-2, 1]
+        a5 = j.iloc[-1, 0] / j.iloc[-6, 0] - j.iloc[-1, 1] / j.iloc[-6, 1]
+        r = j.iloc[:, 0] / j.iloc[:, 1]
+        up = r.iloc[-1] >= r.rolling(20, min_periods=10).mean().iloc[-1]
+        beat1.append(a1 > 0)
+        beat5.append(a5 > 0)
+        parts.append(f"vs {b}: today {100 * a1:+.2f} pp, 5d {100 * a5:+.2f} pp, ratio {'above' if up else 'below'} 20d avg")
+    flag = ("LEADING both today and over 5 days" if all(beat1) and all(beat5) else
+            "leading both today" if all(beat1) else "leading both over 5 days" if all(beat5) else
+            "beating one of " + "/".join(benches) + " today" if any(beat1) else "lagging")
+    return f"{flag} · " + "; ".join(parts)
+
+
 def grade(d: pd.DataFrame, e: dict) -> dict:
     avg = d["volume"].shift(1).rolling(20, min_periods=10).mean()
     s = d[d.index >= pd.Timestamp(e["since"])]
@@ -387,6 +446,7 @@ def main() -> int:
     watches = yaml.safe_load(FILE.read_text()) or []
     import time
     syms = sorted({e["symbol"] for e in watches} | {k for e in watches for k in e.get("compare", [])}
+                  | {k for e in watches for k in e.get("strength_vs", [])}
                   | {e.get("ratio_vs", "SPY") for e in watches if e.get("mode") in ("ratio", "fin_gate")})
     daily, missing = md.daily(syms, "3y")
     for attempt in range(3):                      # yfinance's cache can lock under threads; retry one by one
@@ -421,6 +481,17 @@ def main() -> int:
                 r["status"], r["detail"], r["ratio_peaks"] = fin_gate(daily[e["symbol"]], daily[bn], e)
             except Exception as x:  # noqa: BLE001
                 r["status"], r["detail"] = "gate failed", str(x)
+        if e.get("selling_easing") and e["symbol"] in daily:
+            try:
+                st, dt = selling_easing(daily[e["symbol"]])
+                r["easing"] = f"{st} — {dt}"
+            except Exception as x:  # noqa: BLE001
+                r["easing"] = f"failed: {x}"
+        if e.get("strength_vs") and e["symbol"] in daily:
+            try:
+                r["strength"] = strength_vs(daily[e["symbol"]], e["strength_vs"], daily)
+            except Exception as x:  # noqa: BLE001
+                r["strength"] = f"failed: {x}"
         if e.get("compare") and e["symbol"] in daily:
             try:
                 r["relative"] = relative(daily[e["symbol"]], e, daily)
@@ -447,10 +518,12 @@ def main() -> int:
                                                              r.get("ifi_weekly") and f"IFI {r['ifi_weekly']}",
                                                              r.get("relative") and f"vs indexes: {r['relative']}",
                                                              r.get("vol_check") and f"today vs owner's levels: {r['vol_check']}",
+                                                             r.get("easing") and f"selling / bottoming: {r['easing']}",
+                                                             r.get("strength") and f"theme strength: {r['strength']}",
                                                              r.get("ratio_peaks") and f"{'financials hold' if r['symbol'] == 'KRE' else 'divergence check'}: {r['ratio_peaks']}",
                                                              r.get("iv_term") and f"options term structure: {r['iv_term']}",
                                                              r.get("manual") and f"manual check: {r['manual']}") if x)
-             for r in rows if any(r.get(k) for k in ("rsi_vs_level", "week_close", "ifi_weekly", "relative", "vol_check", "ratio_peaks", "iv_term", "manual"))]
+             for r in rows if any(r.get(k) for k in ("rsi_vs_level", "week_close", "ifi_weekly", "relative", "vol_check", "easing", "strength", "ratio_peaks", "iv_term", "manual"))]
     for r in rows:
         L.append(f"| {r['symbol']} | {r.get('close', float('nan')):.2f} | **{r['status']}** | {r.get('detail', '')} | "
                  f"{r.get('today', '')} | {r.get('rsi', '')} | {r.get('green_vol', '')} | {'yes' if r.get('expanding_green_vol') else 'no'} |")
@@ -465,7 +538,7 @@ def main() -> int:
     with f.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["date", "symbol", "close", "status", "detail", "today", "green_vol",
                                            "expanding_green_vol", "green_days", "rsi", "rsi_vs_level", "week_close", "ifi_weekly",
-                                           "relative", "vol_check", "ratio_peaks", "iv_term"],
+                                           "relative", "vol_check", "easing", "strength", "ratio_peaks", "iv_term"],
                            extrasaction="ignore")
         if new:
             w.writeheader()
