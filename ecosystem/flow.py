@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from ecosystem.engine import HERE, expected_session, fetch, nw_sd
 warnings.filterwarnings("ignore")
+WATCH = [("DEFN", "OILG"), ("CYBR", "DEFN"), ("DRON", "DEFN"), ("CYBR", "DRON"), ("CYBR", "OILG"), ("DRON", "OILG")]   # conflict group
 LINK, UP, DOWN, MIN_N, H = .15, np.log(.8 / .01), np.log(.2 / .99), 15, 10
 SIGNALS = {"news": "headlines improving, last days count most", "fresh_news": "new facts today only", "news_ahead_of_money": "headlines better than what money has done", "crowd": "X attention moving in", "crowd_without_news": "crowd arriving without news (expected to fail, so scored upside down)", "quiet_buying": "money in while price lags (weak yes on past data)"}
 TH = pd.read_csv(HERE / "themes.csv"); CODES = list(TH.code); NAME = dict(zip(TH.code, TH.name)); MEM = {r.code: r.members.split() for r in TH.itertuples()}
@@ -32,7 +33,7 @@ def parse(text):
         f = [x.strip(" *`") for x in ln.strip(" >*`\t").split("|")]
         if f[0] not in ("T", "C") or len(f) < 2: continue
         cut = ln.rstrip().endswith(("...", "\u2026"))
-        if f[0] == "T" and len(f) == 7 and not cut and f[1] in CODES and re.fullmatch(r"[+-]?[0-2]", f[2]) and f[3].lower() in ("new", "old"): T.append(dict(code=f[1], score=int(f[2]), fresh=f[3].lower(), who=f[4], what=f[5], source=f[6]))
+        if f[0] == "T" and len(f) in (7, 8) and not cut and f[1] in CODES and re.fullmatch(r"[+-]?[0-2]", f[2]) and f[3].lower() in ("new", "old"): T.append(dict(code=f[1], score=int(f[2]), fresh=f[3].lower(), who=f[4], what="; ".join(f[5:-1]), source=f[-1]))
         elif f[0] == "C" and len(f) == 5 and not cut and f[1] in CODES and f[2].lower() in ("in", "out") and f[3].lower() in ("bull", "bear"): C.append(dict(code=f[1], way=f[2].lower(), mood=f[3].lower(), why=f[4]))
         else: bad.append(ln.strip()[:90])
     return T, C, bad
@@ -61,6 +62,23 @@ def money(X):
     x, D, S = f(lambda m: e[m].mean(axis=1)), f(lambda m: dv[m].sum(axis=1)), f(lambda m: (np.sign(e[m].fillna(0)) * dv[m]).sum(axis=1)); sh = lambda n: D.rolling(n).sum().div(dv.sum(axis=1).rolling(n).sum(), axis=0)
     up = f(lambda m: (C[m] > C[m].rolling(21).mean()).where(C[m].notna()).mean(axis=1))
     return dict(x=x, net=S.rolling(10).sum() / D.rolling(10).sum(), att=np.log(sh(5) / sh(63)), up=up, ix=ix)
+
+
+def links(x, i):
+    """How closely each pair of themes moves together, against the average theme stock: last 20 sessions against the 60 before.
+    A change is only called when it is larger than chance usually gives for one pair (about 1 in 10). Watch only: not a scored signal."""
+    a, b = x.iloc[i - 19:i + 1].corr(), x.iloc[i - 79:i - 19].corr(); z = (np.arctanh(a.clip(-.99, .99)) - np.arctanh(b.clip(-.99, .99))) / (1 / 17 + 1 / 57) ** .5
+    d = pd.DataFrame([(p, q, a.loc[p, q], b.loc[p, q], z.loc[p, q]) for k, p in enumerate(CODES) for q in CODES[k + 1:]], columns=["a", "b", "now", "before", "z"])
+    d["change"] = np.select([d.z >= 1.64, d.z <= -1.64], ["growing", "shrinking"], "steady"); return d
+
+
+def link_lines(d, b):
+    g = {frozenset((r.a, r.b)): r for r in d.itertuples()}; s = lambda r, q: f"{NAME[q]} {r.now:+.2f} (was {r.before:+.2f}, {r.change})"; L = ["", "## Links between themes (last 20 sessions against the 60 before; watch only)", "+1 is moving in step, 0 is unrelated, -1 is opposite. Most small changes are chance.", "", "Conflict group:"]
+    L += [f"- {NAME[p]} with {s(g[frozenset((p, q))], q)}" for p, q in WATCH] + ["", "| Theme with money in or news | Moves most closely with | Links that grew | Links that shrank |", "|---|---|---|---|"]
+    for c in b[(b.state != "quiet") & (b.state != "LEADER LOSING MONEY")].sort_values("money", ascending=False).code:
+        t = [(r, r.b if r.a == c else r.a) for r in d[(d.a == c) | (d.b == c)].itertuples()]; f = lambda q: "; ".join(s(*k) for k in q[:3]) or "none"
+        L.append(f"| {NAME[c]} | {f(sorted(t, key=lambda k: -k[0].now))} | {f(sorted([k for k in t if k[0].change == 'growing' and k[0].now >= .3], key=lambda k: -k[0].z))} | {f(sorted([k for k in t if k[0].change == 'shrinking' and k[0].before >= .3], key=lambda k: k[0].z))} |")
+    return L
 
 
 def label(b):
@@ -131,6 +149,9 @@ def board(out, X=None, day=None):
     for r in b[b.state != "quiet"].assign(o=lambda q: q.state.map(od.index)).sort_values(["o", "money"], ascending=[True, False]).rename(columns={"name": "name_"}).itertuples():
         w = hd[(hd.code == r.code) & hd.day.isin(days[max(0, i - 4):i + 1])].tail(1) if hd is not None else []; w = f"{w.what.iloc[0]} ({w.source.iloc[0]}, {w.day.iloc[0]})" if len(w) else ""
         L.append(f"| {r.name_} | {r.state} | {r.news:+.1f} | {r.crowd:+.1f} | {100 * r.net:+.0f}% ({100 * r.money:.0f}) | {100 * r.attention:.0f} | {r.r5:+.1f}% | {r.r10:+.1f}% | {r.r21:+.1f}% | {r.r63:+.1f}% | {w} |")
+    lk = d / "links" / f"{want}.csv"; lk.parent.mkdir(exist_ok=True); k = links(x, i)
+    if not lk.exists(): k.round(3).to_csv(lk, index=False)
+    L += link_lines(k, b)
     L += ["", f"## What followed each state ({H} sessions, against the average theme)"]; g = ev[(ev.h == H) & (ev.state != "quiet")]
     L += (["| State | Cases | Return | Money still coming in after |", "|---|---|---|---|"] + [f"| {k} | {len(q)} | {q.ret.mean():+.2f}% | {100 * q.money_in.astype(float).mean():.0f}% |" for k, q in g.groupby("state")]) if len(g) else ["No board is 10 sessions old yet."]
     L += ["", "## Signals (links x100; the test looks for 15)", "| Signal | Meaning | Return: verdict | sessions | link | Money: verdict | link |", "|---|---|---|---|---|---|---|"]
