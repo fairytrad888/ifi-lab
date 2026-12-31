@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-31 02:37",
+ "generated_utc": "2026-12-31 11:25",
  "what": "IFI Lab nightly digest (public repo: tickers and statistics only)",
  "freshness": {
   "expected": "2026-12-30",
@@ -1735,24 +1735,8 @@
   "universe_rows": 963
  },
  "playbook_new": [],
- "alerts_this_run": [
-  "Paper exit: XLF E4 stop -1.02R",
-  "Paper fill: COP E4 @ 138.79 stop 132.4297 target 157.8708",
-  "Paper fill: EOG E4 @ 149.93 stop 143.1862 target 170.1612",
-  "Paper fill: XLE E4 @ 62.77 stop 60.3016 target 70.1751",
-  "XBI daily: Anchor lost | stage 0 score 3 | stop 149.249 size 55",
-  "XLE daily: Stage 3 -> 2 | stage 2 score 1 | stop 60.3215 size 79",
-  "XLE daily: Anchor lost | stage 2 score 1 | stop 60.3215 size 79",
-  "XLP daily: Anchor lost | stage -1 score 0 | stop 87.4254 size 277",
-  "RSP h4: Stage 3 -> 2 | stage 2 score 4 | stop 214.7284 size 205",
-  "RSP h4: Anchor lost | stage 2 score 4 | stop 214.7284 size 205",
-  "XLU h4: Anchor lost | stage 0 score 3 | stop 42.8643 size 763",
-  "DUK h4: Stage 3 -> 2 | stage 2 score 4 | stop 127.2472 size 266",
-  "DUK h4: Anchor lost | stage 2 score 4 | stop 127.2472 size 266",
-  "SO h4: Stage 3 -> 2 | stage 2 score 4 | stop 92.8826 size 319",
-  "SO h4: Anchor lost | stage 2 score 4 | stop 92.8826 size 319"
- ],
- "alerts_last_7d": 76,
+ "alerts_this_run": [],
+ "alerts_last_7d": 66,
  "candidates": [
   {
    "id": "L1",
