@@ -1,21 +1,21 @@
 symbol,name,sub_industry,raw,move,paused_leader,peers_moved_first,short_pause,defended,peers
-BHF,Brighthouse Financial,Life & Health Insurance,10.4,13.2,52.0,70.0,100.0,0.0,RGA AGO SPNT UNM CNXN FNF
-TENB,"Tenable, Inc.",Application Software,13.7,12.7,47.0,41.0,75.0,76.0,QLYS OKTA PANW CRWD CVLT NTNX
+BHF,Brighthouse Financial,Life & Health Insurance,10.4,13.2,52.0,69.0,100.0,0.0,RGA AGO SPNT UNM CNXN FNF
+TENB,"Tenable, Inc.",Application Software,13.7,12.7,47.0,40.0,74.0,76.0,QLYS OKTA PANW CRWD CVLT NTNX
 NWL,Newell Brands,Housewares & Specialties,8.8,11.1,92.0,92.0,17.0,72.0,FBIN PZZA ROCK MTH WD GRBK
-OKTA,"Okta, Inc.",Application Software,12.3,11.1,98.0,97.0,49.0,64.0,PANW CRWD TENB QLYS DDOG NTNX
+OKTA,"Okta, Inc.",Application Software,12.3,11.0,98.0,97.0,49.0,64.0,PANW CRWD TENB QLYS DDOG NTNX
 EXTR,"Extreme Networks, Inc.",Communications Equipment,9.0,9.6,38.0,59.0,5.0,76.0,AMD PENG LSCC AOSL KN ANET
 TPR,"Tapestry, Inc.","Apparel, Accessories & Luxury Goods",8.5,9.3,19.0,21.0,18.0,15.0,RL VNT CAH MWA BKNG ECL
 GNRC,Generac,Heavy Electrical Equipment,8.0,9.2,77.0,17.0,47.0,21.0,ETN AEIS LFUS TER VRT ECG
 CVLT,CommVault Systems,Systems Software,10.0,9.2,16.0,58.0,31.0,83.0,OKTA TENB PLTR CRWD PANW QLYS
-INSW,"International Seaways, Inc.",Oil & Gas Storage & Transportation,10.5,8.5,49.0,9.0,2.0,87.0,PR DVN APA OXY EOG OVV
-ATEN,"A10 Networks, Inc.",Systems Software,8.0,8.3,36.0,24.0,3.0,97.0,EXTR ANET DOCN DDOG MKSI MTRN
-GSHD,"Goosehead Insurance, Inc.",Insurance Brokers,-10.6,-8.9,50.0,94.0,51.0,20.0,BRO MRSH AJG RYAN TRUP AON
+INSW,"International Seaways, Inc.",Oil & Gas Storage & Transportation,10.5,8.4,49.0,10.0,2.0,87.0,PR DVN APA OXY EOG OVV
+ATEN,"A10 Networks, Inc.",Systems Software,8.0,8.3,36.0,25.0,3.0,97.0,EXTR ANET DOCN DDOG MKSI MTRN
+GSHD,"Goosehead Insurance, Inc.",Insurance Brokers,-10.6,-9.0,51.0,92.0,50.0,20.0,BRO MRSH AJG RYAN TRUP AON
 QDEL,QuidelOrtho,Health Care Supplies,-12.1,-8.9,41.0,95.0,4.0,100.0,DAVE GMED ORCL BRKR SXI ALGM
 MU,Micron Technology,Semiconductors,-8.2,-8.8,53.0,5.0,85.0,5.0,SNDK TER AMAT MKSI MRVL INTC
 MTSI,MACOM Technology Solutions,Semiconductors,-8.1,-8.2,14.0,63.0,14.0,6.0,SITM KEYS LSCC COHR DIOD VIAV
-DLB,Dolby,Application Software,-7.0,-7.8,78.0,91.0,90.0,22.0,SPSC BLKB MSA AMZN WY JKHY
-ETSY,Etsy,Broadline Retail,-8.7,-7.8,94.0,69.0,45.0,16.0,DOCS LYFT EBAY CARG BKNG EFX
-AVAV,AeroVironment,Aerospace & Defense,-7.8,-6.8,0.0,47.0,49.0,57.0,KTOS KRMN MRCY VSAT TDY MP
-CELH,Celsius Holdings,Soft Drinks & Non-alcoholic Beverages,-7.2,-6.3,3.0,26.0,80.0,83.0,ABNB EL DOCS SHAK ELF MCO
-CDE,Coeur Mining,Gold,-7.7,-6.2,10.0,6.0,98.0,97.0,HL NEM RGLD FCX LEU NXT
+DLB,Dolby,Application Software,-7.0,-7.9,80.0,72.0,90.0,22.0,SPSC BLKB MSA AMZN WY JKHY
+ETSY,Etsy,Broadline Retail,-8.7,-7.8,94.0,71.0,45.0,16.0,DOCS LYFT EBAY CARG BKNG EFX
+AVAV,AeroVironment,Aerospace & Defense,-7.8,-6.8,0.0,46.0,49.0,57.0,KTOS KRMN MRCY VSAT TDY MP
+CELH,Celsius Holdings,Soft Drinks & Non-alcoholic Beverages,-7.2,-6.3,3.0,28.0,80.0,83.0,ABNB EL DOCS SHAK ELF MCO
 WHR,Whirlpool Corporation,Household Appliances,-8.6,-6.2,26.0,61.0,2.0,2.0,MBC LGIH FND BC POOL DFH
+CDE,Coeur Mining,Gold,-7.7,-6.2,10.0,6.0,98.0,97.0,HL NEM RGLD FCX LEU NXT
