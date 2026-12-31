@@ -78,6 +78,13 @@ def decide(x, k):
     return st, l
 
 
+def ask_text(b, day):
+    """The public list Grok opens: where money moved and no reason is known."""
+    f = lambda st, up: [f"{r.code} ({r.name_}): money {'coming in' if up else 'leaving'}" for r in b[b.state == st].sort_values("money", ascending=not up).head(4).rename(columns={"name": "name_"}).itertuples()]
+    q = f("MONEY IN, NO NEWS FOUND", True) + f("LEADER LOSING MONEY", False)
+    return f"Themes where money moved with no known reason, close of {day}:\n" + ("\n".join(q) or "none") + "\n"
+
+
 def board(out, X=None, day=None):
     d = out / "flow"; (d / "boards").mkdir(parents=True, exist_ok=True); s = ["SPY", *sorted({m for v in MEM.values() for m in v})]
     if X is None: n = pd.Timestamp.now(tz="America/New_York"); X = fetch(s, str((n - pd.Timedelta(days=260)).date()), str((n + pd.Timedelta(days=1)).date())); want = expected_session(n)
@@ -130,6 +137,7 @@ def board(out, X=None, day=None):
     for k, say in SIGNALS.items():
         q = sc[(sc.signal == k) & (sc.h == H)]; a, c = q.ret_link.dropna().values, q.money_link.dropna().values; (v1, l1), (v2, l2) = decide(a, len(CODES)), decide(c, len(CODES))
         L.append(f"| {k} | {say} | {v1[0]} | {len(a)} | {f'{100 * a.mean():+.0f}' if len(a) else ''} | {v2[0]} | {f'{100 * c.mean():+.0f}' if len(c) else ''} |")
+    (out / "ASK.md").write_text(ask_text(b, want))
     t = "\n".join(L) + "\n"; (out / "FLOW.md").write_text(t); print(t); return b
 
 
