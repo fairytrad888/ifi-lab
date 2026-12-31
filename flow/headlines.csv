@@ -1,0 +1,13 @@
+day,sent,code,score,fresh,who,what,source,checked
+2026-12-31,2026-12-31 08:27,OILG,2,new,ALL,Trump weighs fresh major Iran strikes,New York Times,yes
+2026-12-31,2026-12-31 08:27,AIPW,2,new,NRG,Signs 15-year 1.2GW AI gas plant deal,Reuters,yes
+2026-12-31,2026-12-31 08:27,COPR,1,new,ALL,15% refined copper tariff from Jan 2027,White House,
+2026-12-31,2026-12-31 08:27,MEMO,1,new,SKHY,Orders $6.9B ASML DUV tools to 2028,Reuters,
+2026-12-31,2026-12-31 08:27,AIRL,-1,new,ALL,Oil jump raises airline fuel costs,Reuters,
+2026-12-31,2026-12-31 08:27,SEMI,-1,old,NVDA,Google set to match 2027 chip volumes,Reuters,
+2026-12-31,2026-12-31 08:27,SEQP,1,new,ASML,Receives large SK Hynix tool order,Reuters,
+2026-12-31,2026-12-31 12:33,OILG,2,new,ALL,Trump weighs renewed Iran strikes; oil supply risk,NYT,yes
+2026-12-31,2026-12-31 12:33,COPR,2,new,ALL,15% refined copper tariff set; US refining boost,White House,yes
+2026-12-31,2026-12-31 12:33,SEMI,-1,old,NVDA,Google matches Nvidia chip volumes; customer rivalry grows,Reuters,
+2026-12-31,2026-12-31 12:33,CYBR,1,new,ALL,Google Gemini code theft disclosed; AI attack fears rise,Reuters,
+2026-12-31,2026-12-31 12:33,MEMO,1,new,MU,SK hynix starts HBM4E output; AI memory demand holds,SK hynix,
