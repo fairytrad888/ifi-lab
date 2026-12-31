@@ -1,0 +1,21 @@
+symbol,name,sub_industry,raw,move,paused_leader,peers_moved_first,short_pause,defended,peers
+MP,MP Materials,Diversified Metals & Mining,11.9,15.8,3.0,22.0,0.0,95.0,LEU KTOS AOSL HLIT INTC ADEA
+FCX,Freeport-McMoRan,Copper,8.8,12.4,54.0,88.0,8.0,60.0,HL CDE NEM AOSL MRVL MU
+TENB,"Tenable, Inc.",Application Software,10.8,12.0,55.0,55.0,32.0,76.0,QLYS OKTA PANW CRWD CVLT NTNX
+CVLT,CommVault Systems,Systems Software,9.8,11.0,12.0,58.0,54.0,83.0,OKTA TENB PLTR CRWD PANW QLYS
+OKTA,"Okta, Inc.",Application Software,7.5,8.9,99.0,98.0,20.0,64.0,PANW CRWD TENB QLYS DDOG NTNX
+TPR,"Tapestry, Inc.","Apparel, Accessories & Luxury Goods",6.1,8.5,36.0,22.0,31.0,15.0,RL VNT CAH MWA BKNG ECL
+AKAM,Akamai Technologies,Internet Services & Infrastructure,4.4,7.5,2.0,60.0,88.0,94.0,DOCN SNX ATEN ANET HPE DDOG
+GNRC,Generac,Heavy Electrical Equipment,3.0,7.4,49.0,14.0,51.0,21.0,ETN AEIS LFUS TER VRT ECG
+LULU,Lululemon Athletica,"Apparel, Accessories & Luxury Goods",3.1,6.6,22.0,20.0,10.0,21.0,NKE SBH DECK YETI CPB GWRE
+INSW,"International Seaways, Inc.",Oil & Gas Storage & Transportation,7.8,6.5,52.0,9.0,3.0,87.0,PR DVN APA OXY EOG OVV
+MXL,"MaxLinear, Inc.",Semiconductors,-12.4,-10.2,99.0,96.0,43.0,0.0,TER SITM COHU MKSI MTSI ONTO
+MU,Micron Technology,Semiconductors,-11.1,-8.6,64.0,11.0,96.0,5.0,SNDK TER AMAT MKSI MRVL INTC
+HOOD,Robinhood Markets,Investment Banking & Brokerage,-11.6,-7.7,4.0,0.0,3.0,85.0,COIN MARA GS LEU PLTR HIMS
+PENG,"Penguin Solutions, Inc.",Semiconductors,-10.1,-7.6,100.0,99.0,6.0,5.0,KEYS MTSI FLEX AEIS LSCC SITM
+DLB,Dolby,Application Software,-7.4,-7.2,83.0,91.0,93.0,21.0,SPSC BLKB MSA AMZN WY JKHY
+CNMD,CONMED Corporation,Health Care Equipment,-9.8,-6.9,99.0,96.0,76.0,38.0,ZBH SYK BAX GMED MMSI BDX
+SIG,Signet Jewelers,Other Specialty Retail,-9.6,-6.6,72.0,11.0,91.0,65.0,M TRIP WSM ASO ANF FND
+PBH,Prestige Consumer Healthcare,Pharmaceuticals,-8.3,-6.2,44.0,78.0,19.0,53.0,NWSA INVA MZTI BKE CHD DLTR
+CELH,Celsius Holdings,Soft Drinks & Non-alcoholic Beverages,-9.0,-6.2,2.0,22.0,62.0,82.0,ABNB EL DOCS SHAK ELF MCO
+WRBY,Warby Parker,"Apparel, Accessories & Luxury Goods",-10.5,-5.9,73.0,97.0,87.0,1.0,PRKS PRSU RCL GOLF WSM CCL
