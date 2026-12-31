@@ -10,6 +10,7 @@ Paper research only. Rows are added once; boards are written once per session an
 import argparse, json, re, warnings
 from pathlib import Path
 import numpy as np, pandas as pd
+from ecosystem import lead
 from ecosystem.engine import HERE, expected_session, fetch, nw_sd
 warnings.filterwarnings("ignore")
 WATCH = [("DEFN", "OILG"), ("CYBR", "DEFN"), ("DRON", "DEFN"), ("CYBR", "DRON"), ("CYBR", "OILG"), ("DRON", "OILG")]   # conflict group
@@ -64,22 +65,6 @@ def money(X):
     return dict(x=x, net=S.rolling(10).sum() / D.rolling(10).sum(), att=np.log(sh(5) / sh(63)), up=up, ix=ix)
 
 
-CHIPS = ["SEMI", "MEMO", "SEQP", "OPTC", "SERV"]
-
-
-def chosen(X, days, i):
-    """Rules fixed Dec 31, 2026. RED: SMH closes down 1% or more and a theme outside chips is in the day's top 3, up 1% or more, with 75% of
-    its stocks up. GAP: SMH opens down 1% or more and the theme's opening gap is in the top 3 and 1.5% or more, on 1.5x its usual dollar volume."""
-    if "SMH" not in X["Close"]: return []
-    C, O, V = (X[k].loc[X["Close"]["SPY"].dropna().index].astype(float) for k in ("Close", "Open", "Volume")); f = lambda q: pd.Series({c: q.reindex(MEM[c]).mean() for c in CODES})
-    r, g, dv = 100 * (C.iloc[i] / C.iloc[i - 1] - 1), 100 * (O.iloc[i] / C.iloc[i - 1] - 1), C * V; R, G, U, W = f(r), f(g), f((r > 0).astype(float).where(r.notna())), f(dv.iloc[i] / dv.iloc[i - 20:i].mean()); w = []
-    for c in CODES:
-        if c in CHIPS: continue
-        if r.SMH <= -1 and R.rank(ascending=False)[c] <= 3 and R[c] >= 1 and U[c] >= .75: w.append(dict(day=days[i], rule="RED", code=c, theme=round(R[c], 2), smh=round(r.SMH, 2)))
-        if g.SMH <= -1 and G.rank(ascending=False)[c] <= 3 and G[c] >= 1.5 and W[c] >= 1.5: w.append(dict(day=days[i], rule="GAP", code=c, theme=round(G[c], 2), smh=round(g.SMH, 2)))
-    return w
-
-
 def links(x, i):
     """How closely each pair of themes moves together, against the average theme stock: last 20 sessions against the 60 before.
     A change is only called when it is larger than chance usually gives for one pair (about 1 in 10). Watch only: not a scored signal."""
@@ -120,8 +105,8 @@ def ask_text(b, day):
 
 
 def board(out, X=None, day=None):
-    d = out / "flow"; (d / "boards").mkdir(parents=True, exist_ok=True); s = ["SPY", "SMH", *sorted({m for v in MEM.values() for m in v})]
-    if X is None: n = pd.Timestamp.now(tz="America/New_York"); X = fetch(s, str((n - pd.Timedelta(days=260)).date()), str((n + pd.Timedelta(days=1)).date())); want = expected_session(n)
+    d = out / "flow"; (d / "boards").mkdir(parents=True, exist_ok=True); s = ["SPY", *lead.MACRO, *sorted({m for v in MEM.values() for m in v})]
+    if X is None: n = pd.Timestamp.now(tz="America/New_York"); X = fetch(s, str((n - pd.Timedelta(days=1900)).date()), str((n + pd.Timedelta(days=1)).date())); want = expected_session(n)
     else: want = day
     M = money(X); ix = M["ix"]
     if want not in ix.strftime("%Y-%m-%d"): raise SystemExit(f"no {want} prices yet; board not written")
@@ -160,19 +145,14 @@ def board(out, X=None, day=None):
     fd = rd("feeds.csv"); fd = fd[fd.day == want] if fd is not None else None; L += [f"Grok feeds in this board: {len(fd)} ({', '.join(x[-5:] for x in fd.sent)} ET)" if fd is not None and len(fd) else "Grok feeds in this board: none. Money read only.", ""]
     if prev:
         o = pd.read_csv(prev[-1]).set_index("code").state; ch = b[(b.state != b.code.map(o)) & (b.state != "quiet")]; L += ["## Changed since the last board", *([f"- {r.name_}: {o.get(r.code)} -> **{r.state}**" for r in ch.rename(columns={"name": "name_"}).itertuples()] or ["- none"]), ""]
+    lp = d / "lead" / f"{want}.csv"; lp.parent.mkdir(exist_ok=True); before = sorted(q for q in lp.parent.glob("*.csv") if q.stem < want); T = lead.read(X, MEM, NAME, want)
+    if not lp.exists(): T.round(3).to_csv(lp, index=False)
+    L += lead.lines(T, pd.read_csv(before[-1]) if before else None) + [""]
     L += ["## Themes that are not quiet", "| Theme | State | News | Crowd | Net money (rank) | Share of volume (rank) | 5 | 10 | 21 | 63 sessions | Latest from Grok |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     od = ["NEWS, MONEY NOT IN YET", "NEWS AND MONEY IN", "MONEY IN, NO NEWS FOUND", "BAD NEWS ABSORBED", "GOOD NEWS, MONEY LEAVING", "LEADER LOSING MONEY", "BAD NEWS, MONEY UNDECIDED", "BAD NEWS, MONEY OUT"]
     for r in b[b.state != "quiet"].assign(o=lambda q: q.state.map(od.index)).sort_values(["o", "money"], ascending=[True, False]).rename(columns={"name": "name_"}).itertuples():
         w = hd[(hd.code == r.code) & hd.day.isin(days[max(0, i - 4):i + 1])].tail(1) if hd is not None else []; w = f"{w.what.iloc[0]} ({w.source.iloc[0]}, {w.day.iloc[0]})" if len(w) else ""
         L.append(f"| {r.name_} | {r.state} | {r.news:+.1f} | {r.crowd:+.1f} | {100 * r.net:+.0f}% ({100 * r.money:.0f}) | {100 * r.attention:.0f} | {r.r5:+.1f}% | {r.r10:+.1f}% | {r.r21:+.1f}% | {r.r63:+.1f}% | {w} |")
-    ch_p = d / "chosen.csv"; old = pd.read_csv(ch_p) if ch_p.exists() else pd.DataFrame(columns=["day"])
-    if want not in set(old.day.astype(str)): add(ch_p, chosen(X, days, i))
-    old = pd.read_csv(ch_p) if ch_p.exists() else pd.DataFrame(columns=["day", "rule", "code", "theme", "smh"]); L += ["", "## Themes chosen while chips fell (logged from Dec 31, 2026; watch only)", "RED: top 3 theme on a day SMH closed down 1% or more. GAP: gapped up on heavy volume while SMH gapped down.", ""]
-    L += [f"- {r.day} {r.rule}: {NAME[r.code]} {r.theme:+.1f}%, SMH {r.smh:+.1f}%" for r in old.tail(8).itertuples()] or ["- none yet"]; done = []
-    for r in old.itertuples():
-        if r.day in days and days.index(r.day) + H < len(ix):
-            j = days.index(r.day); y = 100 * (C.loc[ix[j + H]].astype(float) / O.loc[ix[j + 1]].astype(float) - 1); t = pd.Series({c: y.reindex(MEM[c]).mean() for c in CODES}); done.append((r.rule, r.code == "CYBR", t[r.code] - t.mean(), t[r.code] - y.get("SMH", np.nan)))
-    if done: z = pd.DataFrame(done, columns=["rule", "cyb", "avg", "smh"]); L += ["", f"After {H} sessions: " + "; ".join(f"{k} {len(q)} cases, {q.avg.mean():+.1f}% against the average theme, {q.smh.mean():+.1f}% against SMH" for k, q in [*z.groupby("rule"), ("Cybersecurity RED", z[z.cyb & (z.rule == "RED")])] if len(q))]
     lk = d / "links" / f"{want}.csv"; lk.parent.mkdir(exist_ok=True); k = links(x, i)
     if not lk.exists(): k.round(3).to_csv(lk, index=False)
     L += link_lines(k, b)
