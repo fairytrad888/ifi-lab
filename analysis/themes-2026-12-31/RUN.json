@@ -1,0 +1,13 @@
+{
+ "close": "2026-12-31",
+ "leader": "RACK",
+ "lagger": "AIS",
+ "divergence_start": "2026-10-02",
+ "gap": 0.21959002645004122,
+ "rank": [
+  "RACK",
+  "HUMM",
+  "COOL",
+  "AIS"
+ ]
+}
