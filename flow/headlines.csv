@@ -11,3 +11,15 @@ day,sent,code,score,fresh,who,what,source,checked
 2026-12-31,2026-12-31 12:33,SEMI,-1,old,NVDA,Google matches Nvidia chip volumes; customer rivalry grows,Reuters,
 2026-12-31,2026-12-31 12:33,CYBR,1,new,ALL,Google Gemini code theft disclosed; AI attack fears rise,Reuters,
 2026-12-31,2026-12-31 12:33,MEMO,1,new,MU,SK hynix starts HBM4E output; AI memory demand holds,SK hynix,
+2027-01-04,2027-01-01 08:36,OILG,2,old,ALL,Oil jumps 6-7% on Iran strike reports,Reuters,yes
+2027-01-04,2027-01-01 08:36,COPR,1,new,ALL,15% refined copper tariff starts today,White House,
+2027-01-04,2027-01-01 08:36,SEMI,-1,old,NVDA AMD,Export law bans advanced chips to China,AP,
+2027-01-04,2027-01-01 08:36,GOLD,1,old,ALL,Gold silver rebound on final trading day,Market reports,
+2027-01-04,2027-01-01 08:36,NUCL,-1,old,OKLO SMR,Nuclear slides amid AI power demand doubts,X @anchrResearch,
+2027-01-04,2027-01-01 12:32,SEMI,-2,new,NVDA ASML,US law bans Blackwell exports to China,PolicyQuant,yes
+2027-01-04,2027-01-01 12:32,UTIL,2,new,XEL,20-year 4.4GW AI data center power deal,Bloomberg,yes
+2027-01-04,2027-01-01 12:32,COPR,1,new,ALL,15% refined copper tariff starts today,White House,
+2027-01-04,2027-01-01 12:32,MEMO,-1,new,SKHY,China fab equipment licenses expire unrenewed,Electronic Times,
+2027-01-04,2027-01-01 12:32,MEMO,1,old,SKHY,HBM4E mass production starts early,Korea Herald,
+2027-01-04,2027-01-01 12:32,SEQP,-1,new,ASML,New law tightens China equipment controls,PolicyQuant,
+2027-01-04,2027-01-01 12:32,AIPW,1,new,XEL,Hyperscaler power deal adds 4.4GW capacity,Reuters,
