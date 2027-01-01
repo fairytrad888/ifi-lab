@@ -937,7 +937,7 @@
   "daily|XLC|2026-12-16 00:00|Playbook E4 anchor reclaim": "skipped",
   "daily|AVGO|2026-12-17 00:00|Playbook E4 anchor reclaim": "open",
   "daily|CEG|2026-12-17 00:00|Playbook E4 anchor reclaim": "open",
-  "daily|MU|2026-12-17 00:00|Playbook E4 anchor reclaim": "open",
+  "daily|MU|2026-12-17 00:00|Playbook E4 anchor reclaim": "closed",
   "daily|AMD|2026-12-18 00:00|Playbook E4 anchor reclaim": "open",
   "daily|COP|2026-12-18 00:00|Playbook E1 trigger with trend": "open",
   "daily|CVX|2026-12-18 00:00|Playbook E1 trigger with trend": "open",
@@ -972,5 +972,5 @@
   "E4_anchor_reclaim": true,
   "E1_trigger_with_trend": false
  },
- "updated": "2026-12-31T11:27:23.498605+00:00"
+ "updated": "2027-01-01T02:44:01.460711+00:00"
 }
