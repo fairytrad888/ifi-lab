@@ -35,6 +35,7 @@ Own move: how far the last 5 sessions went beyond what SPY, oil, yields, the dol
 | Theme | Weeks above weekly trend | Weekly count | From trend / from high | Gains against SPY come | Breadth now (10 sessions ago) | 20-session pace against own year | Volume share against own year | Week vs SPY | Of that, own move | Macro link |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Large defense | 7 | +9 | +6% / -1% | mixed | 100% (100%) | 60 | 53 | +2.0% | +0.3 | none clear |
+| Real estate | 9 | -3 | +1% / -7% | mostly when SPY falls | 67% (100%) | 60 | 92 | -0.7% | -0.2 | yields -0.5, dollar -0.6, chips -0.6 |
 | Restaurants | 9 | -2 | +4% / -5% | mostly when SPY falls | 86% (100%) | 36 | 39 | +0.6% | +0.1 | oil -0.5, yields -0.5, dollar -0.4, chips -0.6 |
 
 **Rebuilding: more of its stocks turning up, not yet a proven leader**
@@ -42,24 +43,24 @@ Own move: how far the last 5 sessions went beyond what SPY, oil, yields, the dol
 | Theme | Weeks above weekly trend | Weekly count | From trend / from high | Gains against SPY come | Breadth now (10 sessions ago) | 20-session pace against own year | Volume share against own year | Week vs SPY | Of that, own move | Macro link |
 |---|---|---|---|---|---|---|---|---|---|---|
 | AI servers and assembly | 3 | +3 | +2% / -24% | mostly when SPY rises | 67% (33%) | 53 | 12 | -1.1% | +0.4 | dollar +0.5, chips +0.8 |
-| Oil services | 0 | -7 | -3% / -15% | mixed | 33% (17%) | 47 | 61 | +1.5% | +0.1 | oil +0.6 |
-| Oil producers | 1 | +1 | +3% / -10% | mostly when SPY falls | 71% (0%) | 44 | 71 | +4.0% | +0.7 | oil +0.7, yields +0.4 |
+| Oil services | 0 | -7 | -3% / -15% | mixed | 33% (17%) | 47 | 61 | +1.5% | +0.0 | oil +0.6 |
+| Oil producers | 1 | +1 | +3% / -10% | mostly when SPY falls | 71% (0%) | 44 | 71 | +4.0% | +0.6 | oil +0.7, yields +0.4 |
 
 **Shelter: gains only when SPY falls, usually given back in a rebound**
 
 | Theme | Weeks above weekly trend | Weekly count | From trend / from high | Gains against SPY come | Breadth now (10 sessions ago) | 20-session pace against own year | Volume share against own year | Week vs SPY | Of that, own move | Macro link |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Biotech | 28 | -1 | +20% / -4% | mostly when SPY falls | 57% (100%) | 37 | 88 | +1.2% | +0.6 | chips -0.5 |
-| Medical devices | 1 | +1 | +0% / -4% | mostly when SPY falls | 71% (100%) | 67 | 52 | +1.1% | -0.2 | oil -0.4, yields -0.4, dollar -0.5, chips -0.7 |
-| Real estate | 9 | -3 | +1% / -7% | mostly when SPY falls | 50% (100%) | 58 | 92 | -0.9% | -0.4 | yields -0.5, dollar -0.6, chips -0.6 |
-| Oil producers | 1 | +1 | +3% / -10% | mostly when SPY falls | 71% (0%) | 44 | 71 | +4.0% | +0.7 | oil +0.7, yields +0.4 |
+| Medical devices | 1 | +1 | +0% / -4% | mostly when SPY falls | 71% (100%) | 67 | 52 | +1.2% | -0.2 | oil -0.4, dollar -0.5, chips -0.7 |
+| Real estate | 9 | -3 | +1% / -7% | mostly when SPY falls | 67% (100%) | 60 | 92 | -0.7% | -0.2 | yields -0.5, dollar -0.6, chips -0.6 |
+| Oil producers | 1 | +1 | +3% / -10% | mostly when SPY falls | 71% (0%) | 44 | 71 | +4.0% | +0.6 | oil +0.7, yields +0.4 |
 | Restaurants | 9 | -2 | +4% / -5% | mostly when SPY falls | 86% (100%) | 36 | 39 | +0.6% | +0.1 | oil -0.5, yields -0.5, dollar -0.4, chips -0.6 |
 | Insurers | 2 | -4 | +3% / -8% | mostly when SPY falls | 50% (67%) | 41 | 90 | +2.1% | +0.1 | dollar -0.4, chips -0.7 |
 | Regulated utilities | 1 | -3 | +0% / -7% | mostly when SPY falls | 43% (100%) | 35 | 53 | +0.6% | +0.0 | chips -0.7 |
+| Food, drinks and household | 0 | -3 | -2% / -10% | mostly when SPY falls | 29% (86%) | 37 | 96 | +0.6% | -0.3 | dollar -0.5, chips -0.8 |
 | Large retailers | 10 | -3 | +2% / -8% | mostly when SPY falls | 43% (100%) | 38 | 66 | +0.4% | +0.1 | oil -0.4, yields -0.4, dollar -0.4, chips -0.6 |
-| Food, drinks and household | 0 | -3 | -2% / -10% | mostly when SPY falls | 29% (86%) | 37 | 96 | +0.5% | -0.4 | dollar -0.5, chips -0.8 |
+| Large drug makers | 28 | -3 | +3% / -7% | mostly when SPY falls | 17% (67%) | 18 | 55 | +1.4% | +0.2 | dollar -0.4, chips -0.7 |
 | Natural gas and pipelines | 0 | -3 | -1% / -5% | mostly when SPY falls | 50% (50%) | 28 | 100 | +0.1% | -0.6 | oil +0.6, yields +0.4 |
-| Large drug makers | 28 | -3 | +3% / -7% | mostly when SPY falls | 17% (67%) | 18 | 55 | +1.2% | +0.2 | dollar -0.4, chips -0.7 |
 
 **Riding rebounds: gains only when SPY rises, untested in a drop**
 
@@ -72,7 +73,7 @@ Own move: how far the last 5 sessions went beyond what SPY, oil, yields, the dol
 | AI and other chips | 0 | +3 | -4% / -26% | mostly when SPY rises | 12% (25%) | 41 | 32 | -3.2% | +0.3 | dollar +0.5, chips +1.0 |
 | Power for data centers | 3 | +3 | +3% / -10% | mostly when SPY rises | 78% (78%) | 44 | 2 | -2.3% | -0.1 | oil +0.4, dollar +0.4, chips +0.7 |
 
-**Moved today beyond what macro explains:** Copper +8.7% vs SPY (+5.0); Homebuilders -0.2% vs SPY (+2.3); Gold and silver miners +2.2% vs SPY (+2.1); Natural gas and pipelines +0.0% vs SPY (-2.1); Oil producers +1.3% vs SPY (-2.5)
+**Moved today beyond what macro explains:** Copper +8.7% vs SPY (+5.0); Homebuilders -0.2% vs SPY (+2.3); Gold and silver miners +2.2% vs SPY (+2.1); Natural gas and pipelines +0.0% vs SPY (-2.1); Oil producers +1.3% vs SPY (-2.6)
 
 ## Themes that are not quiet
 | Theme | State | News | Crowd | Net money (rank) | Share of volume (rank) | 5 | 10 | 21 | 63 sessions | Latest from Grok |
@@ -113,15 +114,15 @@ Conflict group:
 | Oil producers | Regional banks +0.85 (was +0.51, growing); Natural gas and pipelines +0.85 (was +0.86, steady); Insurers +0.84 (was +0.63, growing) | Regional banks +0.85 (was +0.51, growing); Insurers +0.84 (was +0.63, growing) | Chemicals +0.22 (was +0.62, shrinking); Machinery +0.01 (was +0.47, shrinking) |
 | Drones and defense tech | Space +0.76 (was +0.75, steady); Quantum computing +0.53 (was +0.70, steady); Crypto-linked +0.50 (was +0.39, steady) | none | Nuclear and uranium +0.29 (was +0.65, shrinking) |
 | Cybersecurity | IT services +0.60 (was -0.02, growing); Quantum computing +0.32 (was +0.15, steady); Large defense +0.25 (was -0.14, steady) | IT services +0.60 (was -0.02, growing) | none |
-| Steel and aluminum | Trucking and freight +0.54 (was +0.06, growing); Large banks +0.46 (was -0.04, growing); Oil services +0.44 (was +0.39, steady) | Trucking and freight +0.54 (was +0.06, growing); Homebuilders +0.36 (was -0.15, growing); Large banks +0.46 (was -0.04, growing) | none |
-| Large defense | Restaurants +0.85 (was +0.46, growing); IT services +0.76 (was +0.48, growing); Large drug makers +0.74 (was +0.63, steady) | Restaurants +0.85 (was +0.46, growing); Cars and parts +0.59 (was +0.13, growing); IT services +0.76 (was +0.48, growing) | Chemicals -0.01 (was +0.60, shrinking) |
+| Steel and aluminum | Trucking and freight +0.55 (was +0.06, growing); Large banks +0.45 (was -0.04, growing); Oil services +0.44 (was +0.39, steady) | Trucking and freight +0.55 (was +0.06, growing); Homebuilders +0.37 (was -0.15, growing); Large banks +0.45 (was -0.04, growing) | none |
+| Large defense | Restaurants +0.85 (was +0.46, growing); IT services +0.76 (was +0.48, growing); Large drug makers +0.73 (was +0.63, steady) | Restaurants +0.85 (was +0.46, growing); Cars and parts +0.59 (was +0.13, growing); IT services +0.76 (was +0.48, growing) | Chemicals -0.01 (was +0.60, shrinking) |
 | Rare earths and lithium | Chemicals +0.39 (was -0.33, growing); Crypto-linked +0.39 (was +0.22, steady); Drones and defense tech +0.28 (was +0.26, steady) | Chemicals +0.39 (was -0.33, growing) | Quantum computing -0.18 (was +0.55, shrinking); Nuclear and uranium +0.21 (was +0.69, shrinking); Space -0.00 (was +0.44, shrinking) |
-| Copper | Gold and silver miners +0.55 (was +0.54, steady); Chemicals +0.41 (was -0.35, growing); Chip equipment +0.26 (was +0.46, steady) | Chemicals +0.41 (was -0.35, growing) | Space -0.18 (was +0.35, shrinking); Quantum computing -0.12 (was +0.33, shrinking) |
+| Copper | Gold and silver miners +0.55 (was +0.54, steady); Chemicals +0.41 (was -0.35, growing); Chip equipment +0.25 (was +0.46, steady) | Chemicals +0.41 (was -0.35, growing) | Space -0.18 (was +0.35, shrinking); Quantum computing -0.12 (was +0.33, shrinking) |
 | Crypto-linked | AI cloud and data centers +0.63 (was +0.84, shrinking); Drones and defense tech +0.50 (was +0.39, steady); Nuclear and uranium +0.43 (was +0.43, steady) | Brokers and asset managers +0.30 (was -0.27, growing) | Chip equipment +0.03 (was +0.63, shrinking); Memory and storage +0.09 (was +0.66, shrinking); Optical and networking +0.25 (was +0.66, shrinking) |
 | Power for data centers | AI servers and assembly +0.84 (was +0.78, steady); Memory and storage +0.76 (was +0.63, steady); Optical and networking +0.70 (was +0.79, steady) | none | none |
 | Quantum computing | Space +0.67 (was +0.76, steady); Drones and defense tech +0.53 (was +0.70, steady); AI cloud and data centers +0.47 (was +0.60, steady) | none | Rare earths and lithium -0.18 (was +0.55, shrinking); Crypto-linked +0.15 (was +0.57, shrinking); Nuclear and uranium +0.45 (was +0.75, shrinking) |
 | AI and other chips | Optical and networking +0.96 (was +0.84, growing); Chip equipment +0.90 (was +0.82, steady); Memory and storage +0.80 (was +0.85, steady) | Optical and networking +0.96 (was +0.84, growing) | Space +0.23 (was +0.66, shrinking); Crypto-linked +0.28 (was +0.64, shrinking) |
-| Airlines | Travel and hotels +0.48 (was +0.52, steady); Construction and engineering +0.47 (was -0.36, growing); Restaurants +0.45 (was +0.33, steady) | Construction and engineering +0.47 (was -0.36, growing); Machinery +0.32 (was -0.17, growing) | Brokers and asset managers -0.32 (was +0.55, shrinking) |
+| Airlines | Travel and hotels +0.48 (was +0.52, steady); Construction and engineering +0.47 (was -0.36, growing); Restaurants +0.45 (was +0.33, steady) | Construction and engineering +0.47 (was -0.36, growing); Machinery +0.31 (was -0.17, growing) | Brokers and asset managers -0.31 (was +0.55, shrinking) |
 | Chip equipment | AI and other chips +0.90 (was +0.82, steady); Optical and networking +0.89 (was +0.88, steady); Memory and storage +0.77 (was +0.85, steady) | Solar +0.35 (was -0.14, growing) | Space +0.01 (was +0.62, shrinking); Crypto-linked +0.03 (was +0.63, shrinking); AI cloud and data centers +0.46 (was +0.75, shrinking) |
 | Memory and storage | Optical and networking +0.86 (was +0.85, steady); AI servers and assembly +0.85 (was +0.81, steady); AI and other chips +0.80 (was +0.85, steady) | none | Space +0.02 (was +0.63, shrinking); Crypto-linked +0.09 (was +0.66, shrinking) |
 

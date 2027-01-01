@@ -1,3 +1,3 @@
 session,symbol,name,sub_industry,direction,move,movers_with_it,movers_avg,volume,read,peers
-2,ABT,Abbott Laboratories,Health Care Equipment,up,4.92,66.67,0.25,1.44,UNCLEAR,MDT BDX BSX BRO ERIE MDLZ
-1,FCX,Freeport-McMoRan,Copper,up,13.37,40.0,0.43,3.47,INDIVIDUAL,HL CDE NEM AOSL MRVL MU
+2,ABT,Abbott Laboratories,Health Care Equipment,up,4.88,80.0,0.37,1.44,UNCLEAR,MDT BDX BSX BRO ERIE MDLZ
+1,FCX,Freeport-McMoRan,Copper,up,13.33,40.0,0.39,3.47,INDIVIDUAL,HL CDE NEM AOSL MRVL MU
