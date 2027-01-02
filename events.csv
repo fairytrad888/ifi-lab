@@ -1659,3 +1659,62 @@ week,symbol,event
 2026-12-25,BFH,"released: group turned bullish, 1 week after the accumulation"
 2026-12-25,SHOO,suppressed (alerted 2026-12-18): signal this week in a bullish group
 2026-12-25,NOW,released: signal this week in a bullish group
+2027-01-01,TEX,expired after 8 weeks
+2027-01-01,MGM,expired after 8 weeks
+2027-01-01,CAR,expired after 8 weeks
+2027-01-01,VC,expired after 8 weeks
+2027-01-01,BNL,expired after 8 weeks
+2027-01-01,STWD,disarmed: weekly close below the accumulation low
+2027-01-01,GNL,disarmed: weekly close below the accumulation low
+2027-01-01,RCUS,disarmed: weekly close below the accumulation low
+2027-01-01,FCX,release window closed (4 weeks): not released
+2027-01-01,HOOD,release window closed (4 weeks): not released
+2027-01-01,NEU,disarmed: weekly close below the accumulation low
+2027-01-01,KALU,release window closed (4 weeks): not released
+2027-01-01,SKYW,disarmed: weekly close below the accumulation low
+2027-01-01,QDEL,disarmed: weekly close below the accumulation low
+2027-01-01,YETI,disarmed: weekly close below the accumulation low
+2027-01-01,HE,disarmed: weekly close below the accumulation low
+2027-01-01,MC,disarmed: weekly close below the accumulation low
+2027-01-01,PIPR,disarmed: weekly close below the accumulation low
+2027-01-01,SHOO,disarmed: weekly close below the accumulation low
+2027-01-01,CBT,disarmed: weekly close below the accumulation low
+2027-01-01,CNM,disarmed: weekly close below the accumulation low
+2027-01-01,GEF,disarmed: weekly close below the accumulation low
+2027-01-01,ABCB,disarmed: weekly close below the accumulation low
+2027-01-01,CVBF,disarmed: weekly close below the accumulation low
+2027-01-01,FFBC,disarmed: weekly close below the accumulation low
+2027-01-01,INDB,disarmed: weekly close below the accumulation low
+2027-01-01,SBCF,disarmed: weekly close below the accumulation low
+2027-01-01,UPWK,disarmed: weekly close below the accumulation low
+2027-01-01,AMAT,armed: red accumulation + down9
+2027-01-01,FICO,armed: red accumulation + signals_trigger
+2027-01-01,FIS,"armed: red accumulation + signals_trigger, down9, accumulation_exit"
+2027-01-01,LRCX,armed: red accumulation + down9
+2027-01-01,CRM,armed: red accumulation + down9
+2027-01-01,CBT,armed: red accumulation + accumulation_exit
+2027-01-01,GEF,armed: red accumulation + accumulation_exit
+2027-01-01,HIMS,"armed: red accumulation + signals_trigger, down9, accumulation_exit"
+2027-01-01,HUBS,armed: red accumulation + down9
+2027-01-01,YETI,armed: red accumulation + accumulation_exit
+2027-01-01,ABCB,armed: red accumulation + accumulation_exit
+2027-01-01,ACMR,armed: red accumulation + ad_divergence
+2027-01-01,CC,armed: red accumulation + ad_divergence
+2027-01-01,CENTA,"armed: red accumulation + ad_divergence, matrix_divergence, accumulation_exit"
+2027-01-01,FFBC,armed: red accumulation + accumulation_exit
+2027-01-01,GNL,armed: red accumulation + ad_divergence
+2027-01-01,GRBK,armed: red accumulation + accumulation_exit
+2027-01-01,INDB,armed: red accumulation + accumulation_exit
+2027-01-01,MC,armed: red accumulation + accumulation_exit
+2027-01-01,PIPR,armed: red accumulation + accumulation_exit
+2027-01-01,SBCF,armed: red accumulation + accumulation_exit
+2027-01-01,SHOO,"armed: red accumulation + down9, accumulation_exit"
+2027-01-01,UPWK,armed: red accumulation + accumulation_exit
+2027-01-01,CENTA,suppressed (alerted 2026-12-11): signal this week in a bullish group
+2027-01-01,HIMS,suppressed (alerted 2026-12-18): signal this week in a bullish group
+2027-01-01,FICO,released: signal this week in a bullish group
+2027-01-01,CRM,released: signal this week in a bullish group
+2027-01-01,HUBS,released: signal this week in a bullish group
+2027-01-01,YETI,suppressed (alerted 2026-12-18): signal this week in a bullish group
+2027-01-01,GNL,suppressed (alerted 2026-11-20): signal this week in a bullish group
+2027-01-01,SHOO,suppressed (alerted 2026-12-18): signal this week in a bullish group

@@ -1,0 +1,4 @@
+week,symbol,group,group_state,reason,armed_week,acc_low,close,signals,pushed,leader,sector,sub_industry,sector_etf,sector_state,breadth_acc,breadth_stage2,stop_pct,score,earnings_soon
+2027-01-01,FICO,IGV,bullish,signal this week in a bullish group,2027-01-01,590.5,599.3200073242188,['signals_trigger'],True,False,Information Technology,Application Software,XLK,bearish,0.1896551724137931,0.39655172413793105,0.014716690943787103,4.526,False
+2027-01-01,CRM,IGV,bullish,signal this week in a bullish group,2027-01-01,150.11000061035156,152.52999877929688,['down9'],True,False,Information Technology,Application Software,XLK,bearish,0.1896551724137931,0.39655172413793105,0.01586571945396083,4.526,False
+2027-01-01,HUBS,IGV,bullish,signal this week in a bullish group,2027-01-01,155.4199981689453,159.32000732421875,['down9'],True,False,Information Technology,Application Software,XLK,bearish,0.1896551724137931,0.39655172413793105,0.024479092241923243,4.526,False
